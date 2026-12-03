@@ -50,6 +50,51 @@ class EvidenceCategory(str, Enum):
     IP_REPUTATION = "IP_REPUTATION"
     CONTENT_ANOMALY = "CONTENT_ANOMALY"
     PROMPT_INJECTION = "PROMPT_INJECTION"
+    BEC_IMPERSONATION = "BEC_IMPERSONATION"
+    PAYMENT_FRAUD = "PAYMENT_FRAUD"
+    FINANCIAL_RECORD = "FINANCIAL_RECORD"
+    LOOKALIKE_DOMAIN = "LOOKALIKE_DOMAIN"
+    DOMAIN_INTELLIGENCE = "DOMAIN_INTELLIGENCE"
+    NETWORK_GEOLOCATION = "NETWORK_GEOLOCATION"
+
+
+class GeoStateEnum(str, Enum):
+    OK = "OK"
+    NO_PUBLIC_IPS = "NO_PUBLIC_IPS"
+    DB_NOT_CONFIGURED = "DB_NOT_CONFIGURED"
+    LOOKUP_FAILED = "LOOKUP_FAILED"
+    PARTIAL = "PARTIAL"
+
+
+class GeoDatabaseInfo(BaseModel):
+    database_type: str = "Unknown"
+    build_date: Optional[str] = None
+    record_count: Optional[int] = None
+
+
+class GeoStatus(BaseModel):
+    state: GeoStateEnum = GeoStateEnum.DB_NOT_CONFIGURED
+    public_ips_found: int = 0
+    private_or_reserved_skipped: int = 0
+    lookups_attempted: int = 0
+    lookups_succeeded: int = 0
+    database: Optional[Dict[str, Optional[GeoDatabaseInfo]]] = None
+    database_age_warning: bool = False
+    caveat: str = ""
+
+
+class GeoLocationResult(BaseModel):
+    ip: str
+    country: Optional[str] = None
+    country_code: Optional[str] = None
+    region: Optional[str] = None
+    city: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    accuracy_radius_km: Optional[int] = None
+    asn: Optional[str] = None
+    network_operator: Optional[str] = None
+    is_country_level: bool = False
 
 
 class EvidenceItem(BaseModel):

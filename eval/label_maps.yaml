@@ -1,0 +1,66 @@
+# Explicit Label Mappings for Email Evaluation Datasets
+#
+# Rules:
+# - Never silently convert SPAM labels into PHISHING labels.
+# - Canonical 4-class agent task space: PHISHING, SPAM, SUSPICIOUS, LEGITIMATE.
+# - Any raw label not listed in raw_to_canonical is flagged as unmapped (never guessed).
+# - Any canonical label outside {PHISHING, SPAM, SUSPICIOUS, LEGITIMATE} (for example
+#   GENERIC_THREAT or FRAUD) triggers an explicit label-mismatch report instead of
+#   producing a misleading multi-class accuracy number.
+
+label_maps:
+  four_class_canonical:
+    description: "Four-class canonical email threat taxonomy matching Agent 1 and Agent 3."
+    raw_to_canonical:
+      phishing: "PHISHING"
+      spam: "SPAM"
+      suspicious: "SUSPICIOUS"
+      legitimate: "LEGITIMATE"
+      ham: "LEGITIMATE"
+      benign: "LEGITIMATE"
+    compatible_agents: ["ml", "laya"]
+
+  binary_phishing_vs_legitimate:
+    description: "Binary phishing vs legitimate dataset (0=LEGITIMATE, 1=PHISHING)."
+    raw_to_canonical:
+      "0": "LEGITIMATE"
+      "1": "PHISHING"
+      legitimate: "LEGITIMATE"
+      safe: "LEGITIMATE"
+      "safe email": "LEGITIMATE"
+      phishing: "PHISHING"
+      "phishing email": "PHISHING"
+    compatible_agents: ["ml", "laya"]
+
+  binary_spam_vs_legitimate:
+    description: "Binary spam vs legitimate corpus (0=LEGITIMATE, 1=SPAM). Does NOT map SPAM to PHISHING."
+    raw_to_canonical:
+      "0": "LEGITIMATE"
+      "1": "SPAM"
+      ham: "LEGITIMATE"
+      legitimate: "LEGITIMATE"
+      spam: "SPAM"
+    compatible_agents: ["ml", "laya"]
+
+  phishing_only:
+    description: "Single-class phishing corpus (e.g., Nazario). Only positive PHISHING labels present."
+    raw_to_canonical:
+      "1": "PHISHING"
+      phishing: "PHISHING"
+    compatible_agents: ["ml", "laya"]
+
+  phishfuzzer_three_class:
+    description: "PhishFuzzer 3-class taxonomy (Phishing->PHISHING, Spam->SPAM, Valid->LEGITIMATE). Spam labels are known to be hard and noisy."
+    raw_to_canonical:
+      phishing: "PHISHING"
+      spam: "SPAM"
+      valid: "LEGITIMATE"
+    compatible_agents: ["ml", "laya"]
+
+  generic_threat_binary:
+    description: "Ambiguous binary dataset merging spam, fraud, and phishing into a single positive label."
+    raw_to_canonical:
+      "0": "LEGITIMATE"
+      "1": "GENERIC_THREAT"
+    # Not compatible with strict 4-class phishing/spam scoring: triggers explicit mismatch report.
+    compatible_agents: []

@@ -1,0 +1,48 @@
+# Evaluation Configuration for Offline Agent 1 (ML) & Agent 3 (Laya) Baseline Runs
+# Never modify these parameters after locking a test split unless creating a new split version.
+
+config_version: "1.0.0"
+
+split:
+  seed: 42
+  test_fraction: 0.20
+  split_file: "eval/splits/locked_test_split.json"
+  # Stratified cap per source (locked into split hash once generated).
+  max_test_examples_per_source: 200
+
+near_duplicate:
+  # Character k-shingle Jaccard similarity across train-reserved vs test splits.
+  # Candidate pairs are discovered via deterministic MinHash LSH banding and
+  # verified with exact shingle Jaccard similarity >= threshold.
+  method: "char_ngram_jaccard"
+  shingle_size: 5
+  num_perm: 64
+  bands: 16
+  threshold: 0.85
+
+bootstrap:
+  n_resamples: 1000
+  confidence_level: 0.95
+  seed: 42
+
+calibration:
+  ece_bins: 10
+
+limited_thresholds:
+  # Results are automatically flagged as LIMITED if any condition holds.
+  min_test_examples: 200
+  min_per_class_examples: 30
+  max_age_years: 5
+  flag_synthetic: true
+  flag_same_source_as_training: true
+
+laya:
+  # Lock Laya's question-set config version before evaluation.
+  # Any future change to the question set requires bumping the config version
+  # AND creating a brand-new held-out test split.
+  questions_config_path: "config/laya_questions.v1.json"
+  expected_questions_version: "1.0.0"
+
+outputs:
+  runs_dir: "eval/runs"
+  reports_dir: "eval/reports"

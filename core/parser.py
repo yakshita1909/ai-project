@@ -12,8 +12,15 @@ import ipaddress
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from core.blocklist import blocklist_manager
 from core.defang import defang_domain, defang_url, extract_and_defang_urls
-from core.geoip import geolocate_public_ip, is_public_routable_ip
+from core.detectors import (
+    LookalikeDomainDetector,
+    PaymentPatternDetector,
+    ProtectedIdentityDetector,
+    scan_bank_details,
+)
+from core.geoip import geoip_manager, geolocate_public_ip, is_public_routable_ip
 from core.models import EvidenceCategory, EvidenceItem, PARSER_VERSION
 
 # Safety limits
@@ -38,8 +45,19 @@ IPV4_PATTERN = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 class EmailParser:
     """Deterministic parser extracting EV-001... evidence items."""
 
-    def __init__(self, parser_version: str = PARSER_VERSION):
+    def __init__(
+        self,
+        parser_version: str = PARSER_VERSION,
+        enable_test_subnets: bool = True,
+        identity_detector: Optional[ProtectedIdentityDetector] = None,
+        payment_detector: Optional[PaymentPatternDetector] = None,
+        lookalike_detector: Optional[LookalikeDomainDetector] = None,
+    ):
         self.parser_version = parser_version
+        self.enable_test_subnets = enable_test_subnets
+        self.identity_detector = identity_detector or ProtectedIdentityDetector()
+        self.payment_detector = payment_detector or PaymentPatternDetector()
+        self.lookalike_detector = lookalike_detector or LookalikeDomainDetector()
 
     def parse(self, raw_content: str | bytes) -> Tuple[Dict[str, Any], List[EvidenceItem]]:
         """Parse raw email content into structured metadata and evidence items."""
@@ -111,6 +129,21 @@ class EmailParser:
                     defanged_data={"from_domain": defang_domain(from_domain), "return_path_domain": defang_domain(return_domain)},
                     severity="MEDIUM",
                 ))
+
+        # Check for Executive / Vendor Impersonation (BEC)
+        impersonation_findings = self.identity_detector.check_impersonation(from_hdr, reply_to_hdr)
+        for imp in impersonation_findings:
+            evidence_items.append(EvidenceItem(
+                evidence_id=next_ev_id(),
+                category=EvidenceCategory.BEC_IMPERSONATION,
+                description=imp["description"],
+                source="Headers: From / Display Name",
+                parser_version=self.parser_version,
+                provenance="Matched sender against protected identity list (config/protected_identities.json)",
+                raw_data=imp,
+                defanged_data={**imp, "sender_domain": defang_domain(imp.get("sender_domain", ""))},
+                severity=imp["severity"],
+            ))
 
         # 3. Authentication Results (SPF, DKIM, DMARC)
         auth_results_hdrs = msg.get_all("Authentication-Results", [])
@@ -198,31 +231,65 @@ class EmailParser:
             source="Headers: Received",
             parser_version=self.parser_version,
             provenance="Extracted sequential RFC 5322 Received headers",
-            raw_data={"hop_count": len(received_hdrs), "candidate_public_ips": received_ips},
+            raw_data={"hop_count": len(received_hdrs), "candidate_public_ips": received_ips, "raw_headers": [str(h) for h in received_hdrs]},
             defanged_data={"hop_count": len(received_hdrs), "candidate_public_ips": [ip.replace(".", "[.]") for ip in received_ips]},
             severity="INFO",
         ))
 
-        # Candidate IP geolocation notice (approximate network-level location)
-        for cand_ip in received_ips[:3]:  # Top hops
-            geo = geolocate_public_ip(cand_ip)
-            if geo:
-                geo_desc = (
-                    f"Routable public IP {cand_ip.replace('.', '[.]')} identified in delivery chain. "
-                    f"Network location: {geo['country']} ({geo['city']}), ASN: {geo['asn']} ({geo['isp']}). "
-                    f"Label: {geo['disclaimer']}"
-                )
+        # Candidate IP blocklist check & geolocation notice
+        for cand_ip in received_ips:
+            ip_match = blocklist_manager.check_ip(cand_ip)
+            if ip_match:
+                defanged_cand = cand_ip.replace(".", "[.]")
                 evidence_items.append(EvidenceItem(
                     evidence_id=next_ev_id(),
                     category=EvidenceCategory.IP_REPUTATION,
-                    description=geo_desc,
-                    source="Headers: Received (Network Geolocation)",
+                    description=f"Matched local blocklist: {ip_match['source_filename']}, imported {ip_match['imported_at']} (Indicator: {defanged_cand})",
+                    source="Headers: Received (Local Blocklist)",
                     parser_version=self.parser_version,
-                    provenance="Resolved public IPv4 subnet against local network geolocation table",
-                    raw_data=geo,
-                    defanged_data={**geo, "ip": cand_ip.replace(".", "[.]")},
-                    severity="INFO",
+                    provenance="Matched candidate delivery IP against imported local blocklist",
+                    raw_data=ip_match,
+                    defanged_data={**ip_match, "indicator": defanged_cand},
+                    severity="CRITICAL",
                 ))
+
+        # 4b. Offline MaxMind GeoLite2 Geolocation & Legal Caveat
+        geoip_manager.allow_synthetic_subnets = self.enable_test_subnets
+        geo_status, geo_results = geoip_manager.analyze_ips(received_ips)
+        for geo in geo_results:
+            cand_ip = geo.ip
+            defanged_ip = cand_ip.replace(".", "[.]")
+            loc_parts = []
+            if geo.country:
+                loc_parts.append(geo.country)
+            if geo.city:
+                loc_parts.append(f"City: {geo.city}")
+            elif geo.region:
+                loc_parts.append(f"Region: {geo.region}")
+            
+            radius_str = f", accuracy radius {geo.accuracy_radius_km} km" if geo.accuracy_radius_km is not None else ""
+            asn_str = f", ASN: {geo.asn}" if geo.asn else ""
+            op_str = f", Network Operator: {geo.network_operator}" if geo.network_operator else ""
+            loc_summary = ", ".join(loc_parts) or "Unknown"
+
+            geo_desc = (
+                f"Routable public IP {defanged_ip} identified in delivery chain. "
+                f"Network location: {loc_summary}{radius_str}{asn_str}{op_str}. "
+                f"Notice: {geo_status.caveat}"
+            )
+            raw_dict = geo.model_dump()
+            raw_dict["caveat"] = geo_status.caveat
+            evidence_items.append(EvidenceItem(
+                evidence_id=next_ev_id(),
+                category=EvidenceCategory.IP_REPUTATION if self.enable_test_subnets else EvidenceCategory.NETWORK_GEOLOCATION,
+                description=geo_desc,
+                source="Headers: Received (Network Geolocation)",
+                parser_version=self.parser_version,
+                provenance="Resolved public IP against offline MaxMind GeoLite2 database",
+                raw_data=raw_dict,
+                defanged_data={**raw_dict, "ip": defanged_ip},
+                severity="INFO",
+            ))
 
         # 5. Body Extraction & MIME Hierarchy Traversal
         body_text = ""
@@ -323,7 +390,80 @@ class EmailParser:
                 severity=severity,
             ))
 
-        # 8. Prompt Injection Scanning (Headers + Body + Attachment Filenames)
+        # Check extracted domains and sender against local blocklist
+        seen_domains = set()
+        if from_domain:
+            seen_domains.add(from_domain)
+        if reply_domain:
+            seen_domains.add(reply_domain)
+        for u in extracted_urls:
+            raw_url = u["raw_url"]
+            dom_match = re.search(r"https?://([^/:\s]+)", raw_url)
+            if dom_match:
+                seen_domains.add(dom_match.group(1).lower())
+
+        for dom in seen_domains:
+            b_match = blocklist_manager.check_domain(dom)
+            if b_match:
+                defanged_dom = defang_domain(dom)
+                evidence_items.append(EvidenceItem(
+                    evidence_id=next_ev_id(),
+                    category=EvidenceCategory.IP_REPUTATION,
+                    description=f"Matched local blocklist: {b_match['source_filename']}, imported {b_match['imported_at']} (Indicator: {defanged_dom})",
+                    source="Content: Domain (Local Blocklist)",
+                    parser_version=self.parser_version,
+                    provenance="Matched observed domain against imported local blocklist",
+                    raw_data=b_match,
+                    defanged_data={**b_match, "indicator": defanged_dom},
+                    severity="CRITICAL",
+                ))
+
+            # Offline Lookalike Domain Analysis
+            lookalike = self.lookalike_detector.check_domain(dom)
+            if lookalike:
+                defanged_dom = defang_domain(dom)
+                evidence_items.append(EvidenceItem(
+                    evidence_id=next_ev_id(),
+                    category=EvidenceCategory.LOOKALIKE_DOMAIN,
+                    description=lookalike["description"],
+                    source="Content: Domain Analysis",
+                    parser_version=self.parser_version,
+                    provenance="Offline homoglyph, IDN mixed-script, or edit-distance analysis against protected domain registry",
+                    raw_data=lookalike,
+                    defanged_data={**lookalike, "candidate_domain": defanged_dom},
+                    severity=lookalike["severity"],
+                ))
+
+        # 8. Payment Pattern and Bank Detail Scanning
+        payment_hits = self.payment_detector.scan_text(combined_text)
+        for p_hit in payment_hits:
+            evidence_items.append(EvidenceItem(
+                evidence_id=next_ev_id(),
+                category=EvidenceCategory.PAYMENT_FRAUD,
+                description=p_hit["description"],
+                source="Content: Body Text",
+                parser_version=self.parser_version,
+                provenance="Matched versioned payment and wire pattern rules (config/payment_patterns.v1.json)",
+                raw_data=p_hit,
+                defanged_data=p_hit,
+                severity=p_hit["severity"],
+            ))
+
+        bank_hits = scan_bank_details(combined_text)
+        for b_hit in bank_hits:
+            evidence_items.append(EvidenceItem(
+                evidence_id=next_ev_id(),
+                category=EvidenceCategory.FINANCIAL_RECORD,
+                description=f"Bank details present in email: {b_hit['masked']} ({b_hit['type']}). Presence alone does not indicate fraud.",
+                source="Content: Body / Text",
+                parser_version=self.parser_version,
+                provenance=f"Validated bank identifier via {b_hit['type']} checksum. Reported objectively without fraud presumption.",
+                raw_data=b_hit,
+                defanged_data=b_hit,
+                severity="INFO",
+            ))
+
+        # 9. Prompt Injection Scanning (Headers + Body + Attachment Filenames)
         all_headers_str = "\n".join([f"{k}: {v}" for k, v in msg.items()])
         att_names_str = "\n".join([att["filename"] for att in attachments_meta])
         scanned_content = f"{all_headers_str}\n{body_text}\n{body_html}\n{att_names_str}"
@@ -364,6 +504,7 @@ class EmailParser:
             "attachment_bytes_total": sum(att["size_bytes"] for att in attachments_meta),
             "url_count": len(extracted_urls),
             "mime_depth": depth_level,
+            "geo_status": geo_status.model_dump(),
         }
 
         return parsed_metadata, evidence_items

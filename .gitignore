@@ -35,6 +35,23 @@ frontend/dist/
 .env
 *.local
 *.key
+*.mmdb
+data/geoip/
+data/raw/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+eval/cache/
+eval/tmp/
+eval/**/*.eml
+eval/**/*.raw.json
+eval/**/*.raw.jsonl
+models/ml/*/
+models/laya/*/
+models/**/*.safetensors
+models/**/*.joblib
+models/**/checkpoint*
+training/tmp/
 
 # IDE
 .vscode/

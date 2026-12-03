@@ -154,6 +154,22 @@ def test_decision_table_rule_09_default_fallback():
     assert result.final_verdict == ConsensusVerdict.NEEDS_REVIEW
 
 
+def test_decision_table_rule_10_bec_payment_fraud():
+    engine = ThreatInvestigationEngine(agents=[])
+    # Executive Impersonation + Payment Pattern Evidence
+    evidence = [
+        make_evidence("EV-001", EvidenceCategory.BEC_IMPERSONATION, "HIGH"),
+        make_evidence("EV-002", EvidenceCategory.PAYMENT_FRAUD, "HIGH"),
+    ]
+    reports = [
+        make_report("ml", Verdict.SUSPICIOUS),
+    ]
+    result = engine.synthesize_consensus(evidence, reports)
+    assert result.matched_rule_id == "RULE-10"
+    assert result.final_verdict == ConsensusVerdict.PHISHING
+    assert result.confidence >= 0.90
+
+
 def test_prompt_injection_banner_preservation():
     engine = ThreatInvestigationEngine(agents=[])
     evidence = [

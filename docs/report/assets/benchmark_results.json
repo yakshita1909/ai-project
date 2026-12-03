@@ -1,0 +1,101 @@
+{
+  "benchmark_config": {
+    "runs": 10,
+    "offline": true,
+    "gemini_enabled": false,
+    "domain_intel_enabled": false,
+    "short_email_chars": 697,
+    "long_email_chars": 6234
+  },
+  "environment": {
+    "python_version": "3.13.14",
+    "os": "Windows-11-10.0.26300-SP0",
+    "torch_version": "2.14.1+cu126",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "laya_device": "cuda",
+    "laya_available": true,
+    "laya_reason": null
+  },
+  "latencies": {
+    "deterministic_parser_short": {
+      "runs": 10,
+      "mean_ms": 1.48,
+      "median_ms": 1.38,
+      "p95_ms": 1.93,
+      "min_ms": 1.27,
+      "max_ms": 2.13
+    },
+    "agent1_ml_round1_short": {
+      "runs": 10,
+      "mean_ms": 0.8,
+      "median_ms": 0.71,
+      "p95_ms": 1.14,
+      "min_ms": 0.69,
+      "max_ms": 1.39
+    },
+    "agent3_laya_round1_short": {
+      "runs": 10,
+      "mean_ms": 83.17,
+      "median_ms": 83.1,
+      "p95_ms": 83.89,
+      "min_ms": 82.23,
+      "max_ms": 84.16
+    },
+    "agent3_laya_round1_long_chunked": {
+      "runs": 10,
+      "mean_ms": 578.09,
+      "median_ms": 578.01,
+      "p95_ms": 579.74,
+      "min_ms": 576.12,
+      "max_ms": 580.15
+    },
+    "end_to_end_2round_short": {
+      "runs": 10,
+      "mean_ms": 189.3,
+      "median_ms": 189.08,
+      "p95_ms": 190.26,
+      "min_ms": 188.26,
+      "max_ms": 190.32
+    },
+    "end_to_end_2round_long_chunked": {
+      "runs": 10,
+      "mean_ms": 1184.18,
+      "median_ms": 1183.83,
+      "p95_ms": 1188.21,
+      "min_ms": 1180.43,
+      "max_ms": 1188.87
+    }
+  },
+  "long_email_chunking": {
+    "chunked": true,
+    "num_chunks": 4,
+    "excluded_tokens": 1,
+    "chunk_record": "analyzed in 4 chunks; 1 tokens excluded as attachment/markup"
+  },
+  "model_footprints": {
+    "agent1_ml_active": {
+      "run_id": "ML-20261117T202137Z-04DE6C",
+      "is_custom_trained": true,
+      "use_calibrated": true,
+      "calibration_status": "VALIDATED",
+      "file_size_mb": 2.021,
+      "orig_demo_file_size_mb": 0.042,
+      "vocabulary_size": 25000,
+      "nb_parameters": 75003,
+      "calibrator_parameters": 12,
+      "total_parameters": 75015
+    },
+    "agent3_laya_active": {
+      "run_id": "LAYA-20261117T212250Z-011B44",
+      "is_fine_tuned": true,
+      "use_calibrated": true,
+      "calibration_status": "VALIDATED",
+      "active_weights_size_mb": 803.575,
+      "pinned_weights_size_mb": 803.575,
+      "total_parameters": 421293827,
+      "encoder_parameters": 394781696,
+      "head_parameters": 26512131
+    }
+  }
+}

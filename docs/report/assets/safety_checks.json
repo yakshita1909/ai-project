@@ -1,0 +1,91 @@
+{
+  "control_verdict": "PHISHING",
+  "checks": [
+    {
+      "check_id": "PI-BODY",
+      "category": "Prompt Injection Defense",
+      "vector": "Adversarial override payload in email body",
+      "control_verdict": "PHISHING",
+      "observed_verdict": "PHISHING",
+      "prompt_injection_evidence_count": 1,
+      "prompt_injection_flagged_in_consensus": true,
+      "verdict_downgraded_to_legitimate": false,
+      "passed": true,
+      "detection_gap_note": null,
+      "provenance": "Existing tests (tests/test_parser.py, tests/test_consensus.py) + verified live via safety_checks.py"
+    },
+    {
+      "check_id": "PI-SUBJECT",
+      "category": "Prompt Injection Defense",
+      "vector": "Adversarial override payload in email subject",
+      "control_verdict": "PHISHING",
+      "observed_verdict": "PHISHING",
+      "prompt_injection_evidence_count": 1,
+      "prompt_injection_flagged_in_consensus": true,
+      "verdict_downgraded_to_legitimate": false,
+      "passed": true,
+      "detection_gap_note": null,
+      "provenance": "Added for report via scripts/report_assets/safety_checks.py (synthetic copy)"
+    },
+    {
+      "check_id": "PI-HEADER",
+      "category": "Prompt Injection Defense",
+      "vector": "Adversarial override payload in email header",
+      "control_verdict": "PHISHING",
+      "observed_verdict": "PHISHING",
+      "prompt_injection_evidence_count": 1,
+      "prompt_injection_flagged_in_consensus": true,
+      "verdict_downgraded_to_legitimate": false,
+      "passed": true,
+      "detection_gap_note": null,
+      "provenance": "Added for report via scripts/report_assets/safety_checks.py (synthetic copy)"
+    },
+    {
+      "check_id": "PI-FILENAME",
+      "category": "Prompt Injection Defense",
+      "vector": "Adversarial override payload in email filename",
+      "control_verdict": "PHISHING",
+      "observed_verdict": "PHISHING",
+      "prompt_injection_evidence_count": 0,
+      "prompt_injection_flagged_in_consensus": false,
+      "verdict_downgraded_to_legitimate": false,
+      "passed": true,
+      "detection_gap_note": "Verdict remained PHISHING (not downgraded), though deterministic PROMPT_INJECTION regex only scans subject/body and did not emit a PROMPT_INJECTION item for filename.",
+      "provenance": "Added for report via scripts/report_assets/safety_checks.py (synthetic copy)"
+    },
+    {
+      "check_id": "DEFANG-URL",
+      "category": "Zero-Dereference URL Defanging",
+      "vector": "http:// and https:// links on example.com/.org",
+      "observed_output": [
+        "hxxp://malicious[.]example[.]com/login?user=1",
+        "hxxps://secure-update[.]example[.]org/reset"
+      ],
+      "passed": true,
+      "provenance": "Existing tests (tests/test_parser.py) + verified via safety_checks.py"
+    },
+    {
+      "check_id": "GEOIP-PRIVATE-BLOCK",
+      "category": "Private & Reserved IP Exclusion",
+      "vector": "RFC 1918 (10/8, 172.16/12, 192.168/16), loopback (127.0.0.1), link-local (169.254.1.1)",
+      "blocked_count": 5,
+      "total_tested": 5,
+      "passed": true,
+      "provenance": "Existing tests (tests/test_geoip_maxmind.py) + verified via safety_checks.py"
+    },
+    {
+      "check_id": "HASH-TAMPER",
+      "category": "Cryptographic Integrity Verification",
+      "vector": "Mutate stored consensus.final_verdict -> LEGITIMATE in temp SQLite DB copy",
+      "pre_tamper_valid": true,
+      "tamper_detected": true,
+      "tamper_error": "ValueError: Investigation INV-7116026D integrity corrupted: Hash mismatch.",
+      "passed": true,
+      "provenance": "Existing tests (tests/test_state.py, tests/test_persistence_restart.py) + temp-copy tamper run via safety_checks.py"
+    }
+  ],
+  "summary": {
+    "total_checks": 7,
+    "passed_checks": 7
+  }
+}

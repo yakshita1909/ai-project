@@ -158,7 +158,7 @@ async def test_email_with_large_base64_attachment():
     - No silent truncation
     """
     parser = EmailParser()
-    agent = LayaAgent(auto_load=True)
+    agent = LayaAgent(auto_load=True, active_models_config="")
 
     # Generate ~6 KB base64 fake binary payload
     fake_binary = b"MZ\x90\x00\x03\x00\x00\x00" + (b"A" * 6000)
@@ -226,7 +226,7 @@ async def test_email_with_very_long_html_body():
     - No silent truncation
     """
     parser = EmailParser()
-    agent = LayaAgent(auto_load=True)
+    agent = LayaAgent(auto_load=True, active_models_config="")
 
     # Build 10 distinct paragraphs of HTML totaling > 1,500 words with embedded CSS
     css_block = (
@@ -311,7 +311,7 @@ async def test_normal_short_email_no_truncation():
     - Standard verdict and calibrated unvalidated status
     """
     parser = EmailParser()
-    agent = LayaAgent(auto_load=True)
+    agent = LayaAgent(auto_load=True, active_models_config="")
 
     raw_email = (
         "From: Colleague <sarah@legit-company.com>\r\n"

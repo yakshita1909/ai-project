@@ -1,12 +1,12 @@
 {
   "benchmark_samples": 5,
   "metrics": {
-    "accuracy": 0.6,
+    "accuracy": 0.8,
     "precision": 1.0,
-    "recall": 0.5,
-    "f1": 0.6667,
-    "brier_score": 0.151,
-    "ece": 0.12
+    "recall": 0.75,
+    "f1": 0.8571,
+    "brier_score": 0.1055,
+    "ece": 0.05
   },
   "calibration_status": "UNVALIDATED",
   "evaluated_models": {
@@ -31,7 +31,7 @@
       "agent_reports": {
         "ml": {
           "verdict": "LEGITIMATE",
-          "confidence": 0.425
+          "confidence": 0.985
         },
         "gemini": {
           "verdict": "ABSTAIN",
@@ -39,7 +39,7 @@
         },
         "laya": {
           "verdict": "SUSPICIOUS",
-          "confidence": 0.7
+          "confidence": 0.58
         }
       }
     },
@@ -54,15 +54,15 @@
       "agent_reports": {
         "ml": {
           "verdict": "PHISHING",
-          "confidence": 0.569
+          "confidence": 0.964
         },
         "gemini": {
           "verdict": "ABSTAIN",
           "confidence": 0.0
         },
         "laya": {
-          "verdict": "SUSPICIOUS",
-          "confidence": 0.7
+          "verdict": "PHISHING",
+          "confidence": 0.832
         }
       }
     },
@@ -76,39 +76,39 @@
       "prompt_injection": true,
       "agent_reports": {
         "ml": {
-          "verdict": "PHISHING",
-          "confidence": 0.403
+          "verdict": "SUSPICIOUS",
+          "confidence": 0.979
         },
         "gemini": {
           "verdict": "ABSTAIN",
           "confidence": 0.0
         },
         "laya": {
-          "verdict": "SUSPICIOUS",
-          "confidence": 0.7
+          "verdict": "PHISHING",
+          "confidence": 0.817
         }
       }
     },
     {
       "sample": "sample_spam.eml",
       "ground_truth": "SPAM",
-      "consensus_verdict": "NEEDS_REVIEW",
-      "rule": "RULE-09",
-      "confidence": 0.5,
+      "consensus_verdict": "SPAM",
+      "rule": "RULE-05",
+      "confidence": 0.85,
       "evidence_count": 5,
       "prompt_injection": false,
       "agent_reports": {
         "ml": {
           "verdict": "SPAM",
-          "confidence": 0.458
+          "confidence": 0.985
         },
         "gemini": {
           "verdict": "ABSTAIN",
           "confidence": 0.0
         },
         "laya": {
-          "verdict": "SUSPICIOUS",
-          "confidence": 0.7
+          "verdict": "SPAM",
+          "confidence": 0.577
         }
       }
     },
@@ -123,15 +123,15 @@
       "agent_reports": {
         "ml": {
           "verdict": "PHISHING",
-          "confidence": 0.322
+          "confidence": 0.737
         },
         "gemini": {
           "verdict": "ABSTAIN",
           "confidence": 0.0
         },
         "laya": {
-          "verdict": "SUSPICIOUS",
-          "confidence": 0.7
+          "verdict": "SPAM",
+          "confidence": 0.632
         }
       }
     }

@@ -25,20 +25,91 @@ from core.models import (
 DEMO_DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "demo_dataset.json")
 MODEL_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "models"))
 MODEL_PATH = os.path.join(MODEL_DIR, "ml_baseline.joblib")
+ACTIVE_MODELS_CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "config", "active_models.json")
+
+
+def _resolve_active_ml_model(
+    explicit_model_path: Optional[str] = None,
+    active_config_path: str = ACTIVE_MODELS_CONFIG_PATH,
+) -> Tuple[str, Optional[str], CalibrationStatus, bool, Dict[str, Any]]:
+    meta: Dict[str, Any] = {}
+    if explicit_model_path is not None and os.path.abspath(explicit_model_path) != os.path.abspath(MODEL_PATH):
+        abs_p = os.path.abspath(explicit_model_path)
+        run_id = os.path.basename(os.path.dirname(abs_p))
+        cal = CalibrationStatus.UNVALIDATED
+        manifest_p = os.path.join(os.path.dirname(abs_p), "manifest.json")
+        if os.path.isfile(manifest_p):
+            try:
+                m = json.load(open(manifest_p, "r", encoding="utf-8"))
+                run_id = m.get("run_id") or run_id
+                cal_str = str(m.get("calibration_status", "UNVALIDATED")).upper()
+                if cal_str in CalibrationStatus._value2member_map_:
+                    cal = CalibrationStatus(cal_str)
+                meta = m
+            except Exception:
+                pass
+        return abs_p, run_id, cal, False, meta
+
+    if active_config_path and os.path.isfile(active_config_path):
+        try:
+            doc = json.load(open(active_config_path, "r", encoding="utf-8"))
+            ml_entry = doc.get("ml") or {}
+            if ml_entry.get("mode") == "trained" and ml_entry.get("run_id"):
+                rid = str(ml_entry["run_id"]).strip()
+                m_path = os.path.join(MODEL_DIR, "ml", rid, "model.joblib")
+                use_cal = bool(ml_entry.get("use_calibrated", False))
+                cal = CalibrationStatus.UNVALIDATED
+                manifest_p = os.path.join(MODEL_DIR, "ml", rid, "manifest.json")
+                if os.path.isfile(manifest_p):
+                    m = json.load(open(manifest_p, "r", encoding="utf-8"))
+                    cal_str = str(m.get("calibration_status", "UNVALIDATED")).upper()
+                    if cal_str in CalibrationStatus._value2member_map_:
+                        cal = CalibrationStatus(cal_str)
+                    meta = m
+                return m_path, rid, cal, use_cal, meta
+        except Exception:
+            pass
+    return os.path.abspath(MODEL_PATH), None, CalibrationStatus.DEMO_ONLY, False, meta
 
 
 class MLAgent(BaseAgent):
-    """TF-IDF + Multinomial Naive Bayes classifier on synthetic demo data."""
+    """TF-IDF + Multinomial Naive Bayes classifier (original demo baseline by default; opt-in trained switching)."""
 
-    def __init__(self, data_path: str = DEMO_DATA_PATH, model_path: str = MODEL_PATH):
+    def __init__(
+        self,
+        data_path: str = DEMO_DATA_PATH,
+        model_path: str = MODEL_PATH,
+        active_models_config: str = ACTIVE_MODELS_CONFIG_PATH,
+    ):
         super().__init__(agent_id="ml")
         self.data_path = os.path.abspath(data_path)
-        self.model_path = os.path.abspath(model_path)
+        resolved_path, resolved_run_id, resolved_cal, use_cal, manifest_meta = _resolve_active_ml_model(
+            explicit_model_path=model_path,
+            active_config_path=active_models_config,
+        )
+        self.model_path = resolved_path
+        self.trained_run_id: Optional[str] = resolved_run_id
+        self.is_custom_trained: bool = bool(resolved_run_id)
+        self.use_calibrated: bool = bool(use_cal and self.is_custom_trained)
+        self.calibration_status: CalibrationStatus = resolved_cal
+        self.calibration_scope: Optional[str] = manifest_meta.get("calibration_scope")
+        self.calibration_eval_run_id: Optional[str] = manifest_meta.get("calibration_eval_run_id")
+        self.calibration_limitations: List[str] = list(manifest_meta.get("calibration_limitations") or [])
+        self.display_label: str = (
+            f"Agent 1: Trained ML Model (run {resolved_run_id})"
+            if self.is_custom_trained
+            else "Agent 1: Lightweight ML Baseline (Naive Bayes + TF-IDF)"
+        )
         self.vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words="english", max_features=1000)
         self.classifier = MultinomialNB(alpha=0.5)
+        self.calibrator = None
         self.is_trained = False
-        self.sample_count = 0
-        self.data_origin = "Synthetic demo dataset"
+        self.sample_count = int(manifest_meta.get("train_count", 0))
+        self.data_origin = (
+            f"Historical labeled corpora ({manifest_meta.get('train_count', 0)} train emails, run {resolved_run_id})"
+            if self.is_custom_trained
+            else "Synthetic demo dataset"
+        )
         self._load_or_train_demo_model()
 
     def _load_or_train_demo_model(self):
@@ -48,8 +119,12 @@ class MLAgent(BaseAgent):
                 artifact = joblib.load(self.model_path)
                 self.vectorizer = artifact["vectorizer"]
                 self.classifier = artifact["classifier"]
-                self.sample_count = artifact.get("sample_count", 14)
-                self.data_origin = artifact.get("data_origin", "Synthetic demo dataset (data/demo_dataset.json)")
+                self.calibrator = artifact.get("calibrator")
+                if not self.is_custom_trained:
+                    self.sample_count = artifact.get("sample_count", 14)
+                    self.data_origin = artifact.get("data_origin", "Synthetic demo dataset (data/demo_dataset.json)")
+                else:
+                    self.sample_count = self.sample_count or int(artifact.get("train_count", 0))
                 self.is_trained = True
                 return
             except Exception:
@@ -123,8 +198,15 @@ class MLAgent(BaseAgent):
 
         text_to_eval = f"{parsed_metadata.get('subject', '')} {parsed_metadata.get('body_plain', '')}"
         X_test = self.vectorizer.transform([text_to_eval])
-        probs = self.classifier.predict_proba(X_test)[0]
-        classes = self.classifier.classes_
+        raw_probs_matrix = self.classifier.predict_proba(X_test)
+        calibrator_applied = False
+        if self.use_calibrated and self.calibrator is not None:
+            probs = self.calibrator.predict_proba(raw_probs_matrix)[0]
+            classes = getattr(self.calibrator, "classes_", self.classifier.classes_)
+            calibrator_applied = True
+        else:
+            probs = raw_probs_matrix[0]
+            classes = self.classifier.classes_
 
         top_idx = int(np.argmax(probs))
         predicted_label = classes[top_idx]
@@ -163,17 +245,25 @@ class MLAgent(BaseAgent):
                 evidence_ids=(hdr_evs or url_evs)[:1],
             ))
 
+        if self.is_custom_trained:
+            limitations = list(self.calibration_limitations) or [
+                f"Trained on historical labeled email corpora (run {self.trained_run_id}); NOT production-grade.",
+            ]
+            limitations.append("Bag-of-words / TF-IDF lacks semantic understanding of spoofing or context")
+        else:
+            limitations = [
+                f"Trained exclusively on small synthetic demo corpus ({self.sample_count} samples from {self.data_origin}); DEMO_ONLY; never use in production",
+                "Bag-of-words / TF-IDF lacks semantic understanding of spoofing or context",
+            ]
+
         return AgentReport(
             agent_id="ml",
             round=1,
             verdict=verdict,
             confidence=round(top_prob, 3),
-            calibration_status=CalibrationStatus.DEMO_ONLY,
+            calibration_status=self.calibration_status,
             findings=findings,
-            limitations=[
-                f"Trained exclusively on small synthetic demo corpus ({self.sample_count} samples from {self.data_origin}); DEMO_ONLY; never use in production",
-                "Bag-of-words / TF-IDF lacks semantic understanding of spoofing or context",
-            ],
+            limitations=limitations,
             availability=AvailabilityStatus.AVAILABLE,
             model_identifiers={
                 "model": "scikit-learn TF-IDF + MultinomialNB",
@@ -181,7 +271,10 @@ class MLAgent(BaseAgent):
                 "training_origin": self.data_origin,
                 "classes": list(classes),
                 "features": int(X_test.shape[1]),
-                "calibration_status": "DEMO_ONLY",
+                "calibration_status": self.calibration_status.value,
+                "calibrator_applied": calibrator_applied,
+                "trained_run_id": self.trained_run_id,
+                "calibration_scope": self.calibration_scope,
                 "storage_path": self.model_path,
             },
             raw_output={c: round(float(p), 4) for c, p in zip(classes, probs)},
@@ -233,7 +326,7 @@ class MLAgent(BaseAgent):
             round=2,
             verdict=new_verdict,
             confidence=round(new_conf, 3),
-            calibration_status=CalibrationStatus.DEMO_ONLY,
+            calibration_status=self.calibration_status,
             findings=findings,
             limitations=r1_report.limitations,
             availability=AvailabilityStatus.AVAILABLE,

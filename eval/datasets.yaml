@@ -1,0 +1,152 @@
+# Labeled Email Dataset Manifest for Offline Baseline Evaluation
+#
+# User-confirmed dataset sources and honest label mappings under data/raw/archive/ (gitignored).
+# - Spam corpora (SpamAssassin, Enron, Ling, CEAS_08) map 0=LEGITIMATE, 1=SPAM (never converted to PHISHING).
+# - Phishing corpus (Nazario) maps 1=PHISHING.
+# - Merged phishing_email.csv and Nigerian_Fraud.csv remain disabled (enabled: false).
+
+datasets:
+  - name: "spamassassin_2002"
+    source_name: "SpamAssassin"
+    path: "data/raw/archive/SpamAssasin.csv"
+    format: "csv"
+    text_columns:
+      subject: "subject"
+      body: "body"
+      from: "sender"
+      date: "date"
+    label_column: "label"
+    label_map_id: "binary_spam_vs_legitimate"
+    year: 2002
+    group_column: null
+    template_column: null
+    synthetic: false
+    same_source_as_training: false
+    enabled: true
+
+  - name: "enron_spam_2006"
+    source_name: "Enron"
+    path: "data/raw/archive/Enron.csv"
+    format: "csv"
+    text_columns:
+      subject: "subject"
+      body: "body"
+    label_column: "label"
+    label_map_id: "binary_spam_vs_legitimate"
+    year: 2006
+    group_column: null
+    template_column: null
+    synthetic: false
+    same_source_as_training: false
+    enabled: true
+
+  - name: "ling_spam_2000"
+    source_name: "Ling"
+    path: "data/raw/archive/Ling.csv"
+    format: "csv"
+    text_columns:
+      subject: "subject"
+      body: "body"
+    label_column: "label"
+    label_map_id: "binary_spam_vs_legitimate"
+    year: 2000
+    group_column: null
+    template_column: null
+    synthetic: false
+    same_source_as_training: false
+    enabled: true
+
+  - name: "ceas_2008"
+    source_name: "CEAS_08"
+    path: "data/raw/archive/CEAS_08.csv"
+    format: "csv"
+    text_columns:
+      subject: "subject"
+      body: "body"
+      from: "sender"
+      date: "date"
+    label_column: "label"
+    label_map_id: "binary_spam_vs_legitimate"
+    year: 2008
+    group_column: null
+    template_column: null
+    synthetic: false
+    same_source_as_training: false
+    enabled: true
+
+  - name: "nazario_phishing_2005"
+    source_name: "Nazario"
+    path: "data/raw/archive/Nazario.csv"
+    format: "csv"
+    text_columns:
+      subject: "subject"
+      body: "body"
+      from: "sender"
+      date: "date"
+    label_column: "label"
+    label_map_id: "phishing_only"
+    year: 2005
+    group_column: null
+    template_column: null
+    synthetic: false
+    same_source_as_training: false
+    enabled: true
+
+  - name: "nigerian_fraud_excluded"
+    source_name: "Nigerian_Fraud"
+    path: "data/raw/archive/Nigerian_Fraud.csv"
+    format: "csv"
+    text_columns:
+      subject: "subject"
+      body: "body"
+      from: "sender"
+      date: "date"
+    label_column: "label"
+    label_map_id: "generic_threat_binary"
+    year: 2007
+    group_column: null
+    template_column: null
+    synthetic: false
+    same_source_as_training: false
+    enabled: false
+
+  - name: "merged_phishing_email_excluded"
+    source_name: "MergedArchive"
+    path: "data/raw/archive/phishing_email.csv"
+    format: "csv"
+    text_columns:
+      combined: "text_combined"
+    label_column: "label"
+    label_map_id: "generic_threat_binary"
+    year: null
+    group_column: null
+    template_column: null
+    synthetic: false
+    same_source_as_training: false
+    enabled: false
+
+  - name: "phishfuzzer_v1"
+    source_name: "PhishFuzzer"
+    path: "data/raw/phishfuzzer"
+    format: "phishfuzzer_json"
+    allowed_files:
+      seed: "PhishFuzzer_emails_original_seed_v1.json"
+      entity_rephrased: "PhishFuzzer_emails_entity_rephrased_v1.json"
+    text_columns:
+      subject: "Subject"
+      body: "Body"
+    label_column: "Type"
+    label_map_id: "phishfuzzer_three_class"
+    group_column: "Original_ID"
+    template_column: "Original_ID"
+    text_only_no_headers: true
+    filters:
+      human_only: true
+      max_year: 2020
+      seeds_only: true
+    provenance:
+      private_source_values: ["Manual"]
+      public_synthetic_fields: ["URL", "File"]
+    synthetic: false
+    same_source_as_training: false
+    enabled: false

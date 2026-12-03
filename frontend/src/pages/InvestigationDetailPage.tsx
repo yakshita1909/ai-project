@@ -6,9 +6,16 @@ import {
   getVerdictLabel,
   getCalibrationLabel,
   getAvailabilityLabel,
+  getEvidenceCategoryLabel,
   EvidenceItem,
   AgentReport,
+  RelayTrace,
+  RelatedInvestigation,
+  DomainIntelStatus,
+  DomainLookupResult,
 } from '../api/types';
+import { RelayTimeline } from '../components/RelayTimeline';
+import { OfflineLocationMap } from '../components/OfflineLocationMap';
 import {
   Shield,
   ShieldAlert,
@@ -31,6 +38,23 @@ import {
   RefreshCw,
   ExternalLink,
   Info,
+  Eye,
+  EyeOff,
+  CreditCard,
+  GitBranch,
+  Server,
+  Lock,
+  Link,
+  Mail,
+  FileCheck,
+  Paperclip,
+  AlertOctagon,
+  UserX,
+  DollarSign,
+  Search,
+  MapPin,
+  HelpCircle,
+  Network,
 } from 'lucide-react';
 
 export const InvestigationDetailPage: React.FC = () => {
@@ -48,12 +72,30 @@ export const InvestigationDetailPage: React.FC = () => {
   const [activeNavSection, setActiveNavSection] = useState<string>('summary');
   const [showStickySummary, setShowStickySummary] = useState<boolean>(false);
 
+  const [relayTrace, setRelayTrace] = useState<RelayTrace | null>(null);
+  const [relatedInvestigations, setRelatedInvestigations] = useState<RelatedInvestigation[]>([]);
+  const [domainIntelStatus, setDomainIntelStatus] = useState<DomainIntelStatus | null>(null);
+  const [isSenderRevealed, setIsSenderRevealed] = useState<boolean>(false);
+  const [showDisclosureModal, setShowDisclosureModal] = useState<boolean>(false);
+  const [isEnrichingDomains, setIsEnrichingDomains] = useState<boolean>(false);
+  const [domainIntelFeedback, setDomainIntelFeedback] = useState<{
+    type: 'success' | 'warning' | 'error';
+    title: string;
+    message: string;
+    requestId?: string;
+    results?: DomainLookupResult[];
+  } | null>(null);
+
   const summaryRef = useRef<HTMLDivElement>(null);
   const riskRef = useRef<HTMLDivElement>(null);
   const keyEvidenceRef = useRef<HTMLDivElement>(null);
   const agentsRef = useRef<HTMLDivElement>(null);
   const debateRef = useRef<HTMLDivElement>(null);
   const evidenceCatalogRef = useRef<HTMLDivElement>(null);
+  const relayRef = useRef<HTMLDivElement>(null);
+  const locationRef = useRef<HTMLDivElement>(null);
+  const correlationRef = useRef<HTMLDivElement>(null);
+  const domainIntelRef = useRef<HTMLDivElement>(null);
   const forensicsRef = useRef<HTMLDivElement>(null);
 
   const loadInvestigation = async () => {
@@ -63,10 +105,96 @@ export const InvestigationDetailPage: React.FC = () => {
     try {
       const data = await api.getInvestigation(investigationId);
       setState(data);
+
+      // Concurrently load peripheral investigation metadata if methods are available
+      Promise.allSettled([
+        typeof api.getRelayTrace === 'function' ? api.getRelayTrace(investigationId).then(setRelayTrace).catch(() => {}) : Promise.resolve(),
+        typeof api.getRelatedInvestigations === 'function' ? api.getRelatedInvestigations(investigationId).then(setRelatedInvestigations).catch(() => {}) : Promise.resolve(),
+        typeof api.getDomainIntelStatus === 'function' ? api.getDomainIntelStatus().then(setDomainIntelStatus).catch(() => {}) : Promise.resolve(),
+      ]);
     } catch (err: any) {
       setError(err instanceof ApiError ? err.message : 'Failed to load investigation');
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const getDomainStatusMessage = (result: DomainLookupResult): string => {
+    if (result.reason) return result.reason;
+    switch (result.status) {
+      case 'RESOLVER_UNAVAILABLE':
+        return 'DNS resolver unavailable: check your network connection';
+      case 'TIMEOUT':
+        return 'Timed out after 5 seconds';
+      case 'RDAP_UNAVAILABLE':
+        return 'RDAP registry unavailable: check your network connection';
+      case 'BLOCKED_PRIVATE_ADDRESS':
+        return 'Blocked: resolved to private or reserved IP address (never geolocated)';
+      case 'NXDOMAIN':
+        return 'Domain does not exist in authoritative DNS (NXDOMAIN)';
+      case 'NO_RECORDS':
+        return 'Domain exists but has no matching DNS records';
+      case 'ERROR':
+        return 'Domain lookup failed due to an unexpected error';
+      case 'OK':
+      default:
+        return 'Domain lookup completed successfully';
+    }
+  };
+
+  const handleEnrichDomains = async () => {
+    if (!investigationId) return;
+    setIsEnrichingDomains(true);
+    setDomainIntelFeedback(null);
+    try {
+      const resp = await api.enrichDomains(investigationId, true);
+      setShowDisclosureModal(false);
+      await loadInvestigation();
+
+      if (resp.state === 'FAILED') {
+        const firstReason = resp.results?.[0]
+          ? getDomainStatusMessage(resp.results[0])
+          : 'Domain enrichment could not query candidate domains.';
+        setDomainIntelFeedback({
+          type: 'error',
+          title: 'Domain Enrichment Failed',
+          message: firstReason,
+          requestId: resp.request_id,
+          results: resp.results,
+        });
+      } else if (resp.state === 'PARTIAL') {
+        setDomainIntelFeedback({
+          type: 'warning',
+          title: 'Partial Domain Enrichment',
+          message: 'Some domain lookups succeeded while others encountered errors.',
+          requestId: resp.request_id,
+          results: resp.results,
+        });
+      } else {
+        const count = resp.results?.length || 0;
+        setDomainIntelFeedback({
+          type: 'success',
+          title: 'Domain Enrichment Completed',
+          message:
+            count === 0
+              ? 'No candidate domains were found in this email.'
+              : `Completed enrichment for ${count} domain(s).`,
+          requestId: resp.request_id,
+          results: resp.results,
+        });
+      }
+    } catch (err: any) {
+      setShowDisclosureModal(false);
+      const reqId = err instanceof ApiError ? err.requestId : undefined;
+      const msg = err instanceof ApiError ? err.message : 'Domain enrichment failed.';
+      setDomainIntelFeedback({
+        type: 'error',
+        title: 'Domain Enrichment Failed',
+        message: msg,
+        requestId: reqId,
+      });
+    } finally {
+      setIsEnrichingDomains(false);
     }
   };
 
@@ -89,6 +217,10 @@ export const InvestigationDetailPage: React.FC = () => {
         { id: 'agents', ref: agentsRef },
         { id: 'debate', ref: debateRef },
         { id: 'evidence-catalog', ref: evidenceCatalogRef },
+        { id: 'relay', ref: relayRef },
+        { id: 'location', ref: locationRef },
+        { id: 'correlation', ref: correlationRef },
+        { id: 'domain-intel', ref: domainIntelRef },
         { id: 'forensics', ref: forensicsRef },
       ];
 
@@ -258,6 +390,40 @@ export const InvestigationDetailPage: React.FC = () => {
 
   const categories = ['ALL', ...Array.from(new Set(state.evidence.map((e) => e.category)))];
 
+  const getEvidenceCategoryIcon = (cat: string) => {
+    switch (cat) {
+      case 'URL_ANALYSIS':
+        return <Link size={14} color="#06b6d4" aria-hidden="true" />;
+      case 'HEADER_MISMATCH':
+        return <Mail size={14} color="#f59e0b" aria-hidden="true" />;
+      case 'AUTH_RESULTS':
+        return <FileCheck size={14} color="#10b981" aria-hidden="true" />;
+      case 'ATTACHMENT_ANALYSIS':
+        return <Paperclip size={14} color="#a855f7" aria-hidden="true" />;
+      case 'PROMPT_INJECTION':
+        return <ShieldAlert size={14} color="#ef4444" aria-hidden="true" />;
+      case 'IP_REPUTATION':
+        return <AlertOctagon size={14} color="#e11d48" aria-hidden="true" />;
+      case 'BEC_IMPERSONATION':
+        return <UserX size={14} color="#f97316" aria-hidden="true" />;
+      case 'PAYMENT_FRAUD':
+        return <CreditCard size={14} color="#dc2626" aria-hidden="true" />;
+      case 'FINANCIAL_RECORD':
+        return <DollarSign size={14} color="#d97706" aria-hidden="true" />;
+      case 'LOOKALIKE_DOMAIN':
+        return <Copy size={14} color="#8b5cf6" aria-hidden="true" />;
+      case 'DOMAIN_INTELLIGENCE':
+        return <Search size={14} color="#2563eb" aria-hidden="true" />;
+      case 'NETWORK_GEOLOCATION':
+        return <MapPin size={14} color="#059669" aria-hidden="true" />;
+      case 'UNKNOWN_TYPE':
+        return <HelpCircle size={14} color="#64748b" aria-hidden="true" />;
+      case 'RECEIVED_CHAIN':
+      default:
+        return <Network size={14} color="#64748b" aria-hidden="true" />;
+    }
+  };
+
   return (
     <div>
       {/* Sticky Compact Header for Narrow Screens / Scrolling past fold */}
@@ -355,6 +521,10 @@ export const InvestigationDetailPage: React.FC = () => {
           { id: 'agents', label: 'Agents', ref: agentsRef },
           { id: 'debate', label: 'Debate', ref: debateRef },
           { id: 'evidence-catalog', label: `Evidence (${state.evidence.length})`, ref: evidenceCatalogRef },
+          { id: 'relay', label: 'Relay Trace', ref: relayRef },
+          { id: 'location', label: 'Geographic Map', ref: locationRef },
+          { id: 'correlation', label: `Related (${relatedInvestigations.length})`, ref: correlationRef },
+          { id: 'domain-intel', label: 'Domain Intel', ref: domainIntelRef },
           { id: 'forensics', label: 'Forensic Audit', ref: forensicsRef },
         ].map((item) => {
           const isActive = activeNavSection === item.id;
@@ -436,6 +606,40 @@ export const InvestigationDetailPage: React.FC = () => {
               <span>
                 <strong>Rule:</strong> {final?.matched_rule_id || 'DEFAULT_NEEDS_REVIEW'}
               </span>
+            </div>
+
+            {/* Sender with explicit unmasking toggle */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', marginTop: '10px' }}>
+              <span style={{ color: 'var(--text-subtle)' }}>Sender:</span>
+              <code style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', backgroundColor: 'var(--bg-subtle)', padding: '2px 8px', borderRadius: '4px' }}>
+                {state.from_address || state.from_masked ? (
+                  isSenderRevealed ? (state.from_address || 'N/A') : (state.from_masked || state.from_address || 'N/A')
+                ) : (
+                  'Not specified'
+                )}
+              </code>
+              {(state.from_address || state.from_masked) && (
+                <button
+                  type="button"
+                  onClick={() => setIsSenderRevealed(!isSenderRevealed)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    background: 'none',
+                    border: '1px solid var(--border-light)',
+                    borderRadius: '4px',
+                    padding: '2px 8px',
+                    fontSize: '11px',
+                    color: 'var(--text-muted)',
+                    cursor: 'pointer',
+                  }}
+                  title={isSenderRevealed ? 'Mask sender local-part' : 'Reveal full sender address'}
+                >
+                  {isSenderRevealed ? <EyeOff size={12} /> : <Eye size={12} />}
+                  <span>{isSenderRevealed ? 'Mask' : 'Reveal'}</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -547,6 +751,79 @@ export const InvestigationDetailPage: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Detected Bank Details Section (Phase B Requirement) */}
+      {state.evidence.some((e) => e.category === 'FINANCIAL_RECORD') && (
+        <div
+          className="card-base"
+          style={{
+            padding: '20px',
+            marginBottom: '24px',
+            borderLeft: '4px solid var(--primary)',
+            backgroundColor: '#ffffff',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+            <CreditCard size={18} color="var(--primary)" />
+            <h3 style={{ fontSize: '15px', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
+              Bank Details Present in Email
+            </h3>
+          </div>
+          <div
+            style={{
+              padding: '8px 12px',
+              backgroundColor: '#eff6ff',
+              borderRadius: '4px',
+              border: '1px solid #bfdbfe',
+              fontSize: '12px',
+              color: '#1e40af',
+              marginBottom: '12px',
+            }}
+          >
+            <strong>Standard Fraud Disclaimer:</strong> Bank details present in email, never proof of fraud alone. Values are masked for analyst safety.
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {state.evidence
+              .filter((e) => e.category === 'FINANCIAL_RECORD')
+              .map((item) => (
+                <div
+                  key={item.evidence_id}
+                  style={{
+                    padding: '10px 14px',
+                    backgroundColor: 'var(--bg-subtle)',
+                    borderRadius: '6px',
+                    border: '1px solid var(--border-light)',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
+                >
+                  <div>
+                    <span style={{ fontWeight: 600, fontSize: '13px', color: 'var(--text-main)', display: 'block' }}>
+                      {item.description}
+                    </span>
+                    <span style={{ fontSize: '11px', color: 'var(--text-subtle)' }}>
+                      Parser: {item.parser_version} • Evidence ID: #{item.evidence_id}
+                    </span>
+                  </div>
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      padding: '2px 8px',
+                      borderRadius: '4px',
+                      backgroundColor: 'var(--bg-card)',
+                      border: '1px solid var(--border-strong)',
+                      color: 'var(--text-muted)',
+                    }}
+                  >
+                    MASKED
+                  </span>
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
 
       {/* Section 2: Deterministic Risk Indicator */}
       <div ref={riskRef} className="card-base" style={{ padding: '24px', marginBottom: '24px' }}>
@@ -669,7 +946,7 @@ export const InvestigationDetailPage: React.FC = () => {
                     }}
                   >
                     <div style={{ fontWeight: 600, color: 'var(--threat-red)' }}>
-                      [{item.category}] {item.severity}
+                      [{getEvidenceCategoryLabel(item.category)}] {item.severity}
                     </div>
                     <div style={{ color: 'var(--text-main)', marginTop: '2px' }}>{item.description}</div>
                   </div>
@@ -709,7 +986,7 @@ export const InvestigationDetailPage: React.FC = () => {
                     }}
                   >
                     <div style={{ fontWeight: 600, color: 'var(--text-muted)' }}>
-                      [{item.category}] {item.severity}
+                      [{getEvidenceCategoryLabel(item.category)}] {item.severity}
                     </div>
                     <div style={{ color: 'var(--text-main)', marginTop: '2px' }}>{item.description}</div>
                   </div>
@@ -732,7 +1009,7 @@ export const InvestigationDetailPage: React.FC = () => {
             'Agent 1: ML Classifier',
             'agent_1_ml',
             Cpu,
-            state.reports.filter((r) => r.agent_id === 'ml' || r.agent_id === 'agent_1_ml')
+            state.reports.filter((r) => r.agent_id === 'ml')
           )}
 
           {/* Agent 2 Gemini */}
@@ -740,7 +1017,7 @@ export const InvestigationDetailPage: React.FC = () => {
             'Agent 2: Gemini LLM',
             'agent_2_gemini',
             Sparkles,
-            state.reports.filter((r) => r.agent_id === 'gemini' || r.agent_id === 'agent_2_gemini')
+            state.reports.filter((r) => r.agent_id === 'gemini')
           )}
 
           {/* Agent 3 Laya */}
@@ -748,7 +1025,7 @@ export const InvestigationDetailPage: React.FC = () => {
             'Agent 3: Laya Local Engine',
             'agent_3_laya',
             Shield,
-            state.reports.filter((r) => r.agent_id === 'laya' || r.agent_id === 'agent_3_laya')
+            state.reports.filter((r) => r.agent_id === 'laya')
           )}
         </div>
       </div>
@@ -872,7 +1149,7 @@ export const InvestigationDetailPage: React.FC = () => {
                   cursor: 'pointer',
                 }}
               >
-                {cat}
+                {cat === 'ALL' ? 'ALL' : getEvidenceCategoryLabel(cat)}
               </button>
             ))}
           </div>
@@ -918,8 +1195,9 @@ export const InvestigationDetailPage: React.FC = () => {
                     >
                       {item.severity}
                     </span>
-                    <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-main)' }}>
-                      {item.category}
+                    <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-main)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      {getEvidenceCategoryIcon(item.category)}
+                      {getEvidenceCategoryLabel(item.category)}
                     </span>
                     <code style={{ fontSize: '11px', color: 'var(--text-subtle)' }}>
                       #{item.evidence_id}
@@ -929,6 +1207,24 @@ export const InvestigationDetailPage: React.FC = () => {
                     Parser: {item.parser_version}
                   </span>
                 </div>
+
+                {item.category === 'UNKNOWN_TYPE' && (
+                  <div
+                    className="unrecognized-evidence-note"
+                    style={{
+                      fontSize: '12px',
+                      color: 'var(--text-muted)',
+                      fontFamily: 'monospace',
+                      marginBottom: '8px',
+                      padding: '4px 8px',
+                      backgroundColor: 'var(--bg-subtle)',
+                      borderRadius: '4px',
+                      display: 'inline-block',
+                    }}
+                  >
+                    unrecognized type: {item.unrecognized_type || 'unknown'}
+                  </div>
+                )}
 
                 <div style={{ fontSize: '13px', color: 'var(--text-main)', lineHeight: 1.5, marginBottom: '10px' }}>
                   {item.description}
@@ -990,7 +1286,421 @@ export const InvestigationDetailPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Section 7: Forensic Audit & Integrity */}
+      {/* Section 7: Relay Trace & Hop Timeline */}
+      <div ref={relayRef} style={{ marginBottom: '24px' }}>
+        {relayTrace ? (
+          <RelayTimeline trace={relayTrace} />
+        ) : (
+          <div className="card-base" style={{ padding: '24px', textAlign: 'center', color: 'var(--text-subtle)' }}>
+            <Server size={28} style={{ margin: '0 auto 8px', color: 'var(--border-strong)' }} />
+            <p style={{ margin: 0, fontSize: '13px' }}>Loading or no Received hops found for relay timeline.</p>
+          </div>
+        )}
+      </div>
+
+      {/* Section 8: Geographic Network Distribution */}
+      <div ref={locationRef} style={{ marginBottom: '24px' }}>
+        <OfflineLocationMap evidence={state.evidence} geoStatus={state.geo_status} />
+      </div>
+
+      {/* Section 9: Cross-Investigation Correlation & Shared Infrastructure */}
+      <div ref={correlationRef} className="card-base" style={{ padding: '24px', marginBottom: '24px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+          <GitBranch size={18} color="var(--primary)" />
+          <h2 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
+            Cross-Investigation Correlation & Shared Infrastructure
+          </h2>
+        </div>
+        <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '0 0 16px' }}>
+          Correlates historical investigations sharing technical infrastructure (domains, public IPs, defanged URLs, attachment SHA-256). Excludes high-noise public email and CDN providers.
+        </p>
+
+        {relatedInvestigations.length === 0 ? (
+          <div
+            style={{
+              padding: '20px',
+              backgroundColor: 'var(--bg-subtle)',
+              borderRadius: '6px',
+              fontSize: '13px',
+              color: 'var(--text-subtle)',
+              textAlign: 'center',
+            }}
+          >
+            No other investigations currently share technical infrastructure with this email.
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {relatedInvestigations.map((rel) => (
+              <div
+                key={rel.related_investigation_id}
+                style={{
+                  padding: '16px',
+                  backgroundColor: '#ffffff',
+                  border: '1px solid var(--border-light)',
+                  borderRadius: '6px',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/investigations/${rel.related_investigation_id}`)}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        padding: 0,
+                        fontSize: '14px',
+                        fontWeight: 700,
+                        color: 'var(--primary)',
+                        cursor: 'pointer',
+                        fontFamily: 'monospace',
+                      }}
+                    >
+                      {rel.related_investigation_id}
+                    </button>
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        padding: '2px 8px',
+                        borderRadius: '4px',
+                        backgroundColor:
+                          rel.correlation_strength === 'STRONG' ? '#fee2e2' : '#fef3c7',
+                        color:
+                          rel.correlation_strength === 'STRONG' ? '#b91c1c' : '#b45309',
+                      }}
+                    >
+                      {rel.correlation_strength} CORRELATION
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/cases')}
+                    style={{
+                      fontSize: '12px',
+                      padding: '4px 10px',
+                      border: '1px solid var(--border-strong)',
+                      borderRadius: '4px',
+                      backgroundColor: 'var(--bg-subtle)',
+                      cursor: 'pointer',
+                      fontWeight: 600,
+                    }}
+                  >
+                    Open Cases
+                  </button>
+                </div>
+                <p style={{ margin: '0 0 8px 0', fontSize: '13px', color: 'var(--text-main)', lineHeight: 1.5 }}>
+                  {rel.explanation}
+                </p>
+                <div style={{ fontSize: '12px', color: 'var(--text-subtle)' }}>
+                  <strong>Shared Indicators ({rel.shared_indicators.length}):</strong>{' '}
+                  {rel.shared_indicators.map((si) => `${si.type}: ${si.value}`).join(' • ')}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Section 10: Domain Intelligence & Registration */}
+      <div ref={domainIntelRef} className="card-base" style={{ padding: '24px', marginBottom: '24px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Globe size={18} color="var(--primary)" />
+            <h2 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
+              Domain Intelligence & Registration (DNS / RDAP)
+            </h2>
+          </div>
+          {domainIntelStatus?.enabled && (
+            <button
+              type="button"
+              onClick={() => setShowDisclosureModal(true)}
+              disabled={isEnrichingDomains}
+              style={{
+                padding: '6px 14px',
+                fontSize: '12px',
+                fontWeight: 600,
+                backgroundColor: 'var(--primary)',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: '4px',
+                cursor: 'pointer',
+              }}
+            >
+              {isEnrichingDomains ? 'Enriching...' : 'Enrich Domain Intelligence'}
+            </button>
+          )}
+        </div>
+
+        {!domainIntelStatus?.enabled ? (
+          <div
+            style={{
+              padding: '14px',
+              backgroundColor: 'var(--bg-subtle)',
+              borderRadius: '6px',
+              fontSize: '13px',
+              color: 'var(--text-muted)',
+              border: '1px solid var(--border-light)',
+            }}
+          >
+            <strong>Domain Intelligence is OFF by default.</strong> External DNS and RDAP network queries are disabled to protect network boundary privacy. See the Domain Intelligence setup guide to enable this feature.
+          </div>
+        ) : (
+          <div>
+            <p style={{ margin: '0 0 12px 0', fontSize: '13px', color: 'var(--text-muted)' }}>
+              {domainIntelStatus.policy}
+            </p>
+
+            {/* Accessible inline status & error feedback */}
+            {domainIntelFeedback && (
+              <div
+                role="status"
+                aria-live="polite"
+                data-testid="domain-intel-feedback"
+                style={{
+                  padding: '14px 16px',
+                  marginBottom: '16px',
+                  borderRadius: '6px',
+                  border:
+                    domainIntelFeedback.type === 'error'
+                      ? '1px solid #fecaca'
+                      : domainIntelFeedback.type === 'warning'
+                      ? '1px solid #fde68a'
+                      : '1px solid #bbf7d0',
+                  backgroundColor:
+                    domainIntelFeedback.type === 'error'
+                      ? '#fef2f2'
+                      : domainIntelFeedback.type === 'warning'
+                      ? '#fffbeb'
+                      : '#f0fdf4',
+                  color:
+                    domainIntelFeedback.type === 'error'
+                      ? '#991b1b'
+                      : domainIntelFeedback.type === 'warning'
+                      ? '#92400e'
+                      : '#166534',
+                  fontSize: '13px',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
+                  <div>
+                    <div style={{ fontWeight: 700, marginBottom: '4px' }}>
+                      {domainIntelFeedback.title}
+                    </div>
+                    <div style={{ lineHeight: 1.4 }}>{domainIntelFeedback.message}</div>
+                    {domainIntelFeedback.requestId && (
+                      <div style={{ fontSize: '11px', marginTop: '6px', opacity: 0.85, fontFamily: 'monospace' }}>
+                        Request ID: {domainIntelFeedback.requestId}
+                      </div>
+                    )}
+                  </div>
+                  {(domainIntelFeedback.type === 'error' || domainIntelFeedback.type === 'warning') && (
+                    <button
+                      type="button"
+                      onClick={handleEnrichDomains}
+                      disabled={isEnrichingDomains}
+                      style={{
+                        padding: '6px 12px',
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        backgroundColor: '#ffffff',
+                        color: domainIntelFeedback.type === 'error' ? '#991b1b' : '#92400e',
+                        border: '1px solid currentColor',
+                        borderRadius: '4px',
+                        cursor: isEnrichingDomains ? 'not-allowed' : 'pointer',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {isEnrichingDomains ? 'Retrying...' : 'Retry'}
+                    </button>
+                  )}
+                </div>
+
+                {domainIntelFeedback.results && domainIntelFeedback.results.length > 0 && (
+                  <div style={{ marginTop: '10px', paddingTop: '10px', borderTop: '1px solid rgba(0,0,0,0.08)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {domainIntelFeedback.results.map((r, idx) => (
+                      <div
+                        key={`${r.domain}-${idx}`}
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          flexWrap: 'wrap',
+                          gap: '8px',
+                          fontSize: '12px',
+                          padding: '6px 8px',
+                          backgroundColor: 'rgba(255,255,255,0.75)',
+                          borderRadius: '4px',
+                        }}
+                      >
+                        <div>
+                          <strong style={{ fontFamily: 'monospace' }}>{r.domain.replace(/\./g, '[.]')}</strong>
+                          <span
+                            style={{
+                              marginLeft: '8px',
+                              padding: '2px 6px',
+                              borderRadius: '4px',
+                              fontSize: '10px',
+                              fontWeight: 700,
+                              backgroundColor:
+                                r.status === 'OK'
+                                  ? '#dcfce7'
+                                  : r.status === 'NXDOMAIN' || r.status === 'NO_RECORDS'
+                                  ? '#e0f2fe'
+                                  : r.status === 'BLOCKED_PRIVATE_ADDRESS'
+                                  ? '#fef3c7'
+                                  : '#fee2e2',
+                              color:
+                                r.status === 'OK'
+                                  ? '#166534'
+                                  : r.status === 'NXDOMAIN' || r.status === 'NO_RECORDS'
+                                  ? '#075985'
+                                  : r.status === 'BLOCKED_PRIVATE_ADDRESS'
+                                  ? '#92400e'
+                                  : '#991b1b',
+                            }}
+                          >
+                            {r.status}
+                          </span>
+                        </div>
+                        <span style={{ color: '#334155' }}>{getDomainStatusMessage(r)}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {state.evidence.filter((e) => e.category === 'DOMAIN_INTELLIGENCE').length === 0 ? (
+              <div
+                style={{
+                  padding: '16px',
+                  backgroundColor: 'var(--bg-subtle)',
+                  borderRadius: '6px',
+                  fontSize: '13px',
+                  color: 'var(--text-subtle)',
+                  textAlign: 'center',
+                }}
+              >
+                No domain intelligence records collected yet for this email. Click "Enrich Domain Intelligence" to execute authorized lookups.
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {state.evidence
+                  .filter((e) => e.category === 'DOMAIN_INTELLIGENCE')
+                  .map((e) => (
+                    <div
+                      key={e.evidence_id}
+                      style={{
+                        padding: '12px 14px',
+                        backgroundColor: '#ffffff',
+                        borderRadius: '6px',
+                        border: '1px solid var(--border-light)',
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '4px' }}>
+                        <span>{e.description}</span>
+                        <span style={{ fontSize: '11px', color: 'var(--text-subtle)' }}>
+                          {e.created_at || 'Timestamped'}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '11px', color: '#b45309', fontStyle: 'italic' }}>
+                        Queried at {e.created_at || 'recent'} — DNS/RDAP records may change dynamically over time.
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Domain Intel Disclosure Modal */}
+      {showDisclosureModal && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 9999,
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: '#ffffff',
+              borderRadius: '8px',
+              padding: '24px',
+              width: '100%',
+              maxWidth: '500px',
+              boxShadow: '0 10px 25px rgba(0, 0, 0, 0.15)',
+            }}
+          >
+            <h3 style={{ margin: '0 0 12px 0', fontSize: '18px', fontWeight: 700, color: '#1e293b' }}>
+              Confirm External Domain Intelligence Queries
+            </h3>
+            <div
+              style={{
+                padding: '12px',
+                backgroundColor: '#fffbeb',
+                borderRadius: '6px',
+                border: '1px solid #fef3c7',
+                fontSize: '13px',
+                color: '#92400e',
+                lineHeight: 1.5,
+                marginBottom: '16px',
+              }}
+            >
+              <strong>Disclosure Notice:</strong>
+              <ul style={{ margin: '6px 0 0 0', paddingLeft: '18px' }}>
+                <li>This action executes active DNS (A, AAAA, MX, TXT) and RDAP lookups.</li>
+                <li>HTTP, HTTPS, and SMTP connections are strictly prohibited and never made.</li>
+                <li>Private, reserved, and loopback IP addresses are flagged and never geolocated.</li>
+                <li>Max timeout: 5.0 seconds. Max domains queried: 5.</li>
+              </ul>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => setShowDisclosureModal(false)}
+                style={{
+                  padding: '8px 16px',
+                  backgroundColor: '#f1f5f9',
+                  border: 'none',
+                  borderRadius: '6px',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  color: '#475569',
+                }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleEnrichDomains}
+                disabled={isEnrichingDomains}
+                style={{
+                  padding: '8px 16px',
+                  backgroundColor: 'var(--primary)',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '6px',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                {isEnrichingDomains ? 'Enriching...' : 'I Agree & Run Lookups'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Section 11: Forensic Audit & Integrity */}
       <div ref={forensicsRef} className="card-base" style={{ padding: '24px', marginBottom: '32px' }}>
         <h2 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 16px', color: 'var(--text-main)' }}>
           Forensic Integrity & Audit Provenance

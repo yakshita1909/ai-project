@@ -12,7 +12,7 @@ from core.models import (
 
 @pytest.mark.asyncio
 async def test_ml_agent_round1_phishing_detection():
-    agent = MLAgent()
+    agent = MLAgent(active_models_config="")
     avail, reason = agent.check_availability()
     assert avail.value == "AVAILABLE"
 
@@ -44,7 +44,7 @@ async def test_ml_agent_round1_phishing_detection():
 
 @pytest.mark.asyncio
 async def test_ml_agent_round2_revision():
-    agent = MLAgent()
+    agent = MLAgent(active_models_config="")
     parsed_meta = {
         "subject": "Notice regarding your inquiry",
         "body_plain": "We received your message and will follow up.",

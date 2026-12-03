@@ -231,6 +231,7 @@ export const HistoryPage: React.FC = () => {
               <thead>
                 <tr style={{ backgroundColor: 'var(--bg-subtle)', borderBottom: '1px solid var(--border-light)' }}>
                   <th style={{ padding: '12px 16px', fontWeight: 600, color: 'var(--text-muted)' }}>Investigation ID</th>
+                  <th style={{ padding: '12px 16px', fontWeight: 600, color: 'var(--text-muted)' }}>Sender (Masked)</th>
                   <th style={{ padding: '12px 16px', fontWeight: 600, color: 'var(--text-muted)' }}>Verdict</th>
                   <th style={{ padding: '12px 16px', fontWeight: 600, color: 'var(--text-muted)' }}>Risk Indicator</th>
                   <th style={{ padding: '12px 16px', fontWeight: 600, color: 'var(--text-muted)' }}>Evidence Count</th>
@@ -254,6 +255,9 @@ export const HistoryPage: React.FC = () => {
                     >
                       <td style={{ padding: '12px 16px', fontFamily: 'monospace', fontWeight: 600 }}>
                         {inv.investigation_id.slice(0, 10)}...
+                      </td>
+                      <td style={{ padding: '12px 16px', fontFamily: 'monospace', fontSize: '12px', color: 'var(--text-main)' }}>
+                        {inv.from_masked || inv.from_address || 'N/A'}
                       </td>
                       <td style={{ padding: '12px 16px' }}>
                         <span

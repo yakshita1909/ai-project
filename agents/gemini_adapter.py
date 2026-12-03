@@ -44,14 +44,14 @@ class GeminiAdapter(BaseAgent):
     def __init__(
         self,
         api_key: Optional[str] = None,
-        model_name: str = "gemini-2.5-flash",
+        model_name: Optional[str] = None,
         enable_gemini: Optional[bool] = None,
         timeout_seconds: float = 15.0,
         max_retries: int = 3,
     ):
         super().__init__(agent_id="gemini")
-        self.api_key = api_key or os.environ.get("GEMINI_API_KEY", "")
-        self.model_name = model_name
+        self.api_key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
+        self.model_name = model_name or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
         self.timeout_seconds = timeout_seconds
         self.max_retries = max_retries
         
@@ -73,9 +73,13 @@ class GeminiAdapter(BaseAgent):
 
     async def _call_gemini_api(self, prompt: str, schema: Dict[str, Any]) -> Dict[str, Any]:
         """Call Gemini REST endpoint with structured JSON output, retries, and backoff."""
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model_name}:generateContent?key={self.api_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model_name}:generateContent"
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": self.api_key,
+        }
         payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {
                 "responseMimeType": "application/json",
                 "responseSchema": schema,
@@ -88,7 +92,7 @@ class GeminiAdapter(BaseAgent):
             for attempt in range(1, self.max_retries + 1):
                 try:
                     async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
-                        resp = await client.post(url, json=payload)
+                        resp = await client.post(url, headers=headers, json=payload)
                         if resp.status_code == 200:
                             data = resp.json()
                             raw_text = data["candidates"][0]["content"]["parts"][0]["text"]

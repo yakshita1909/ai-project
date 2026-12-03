@@ -372,6 +372,72 @@ def main():
     # eval
     subparsers.add_parser("eval", help="Run evaluation benchmark over synthetic samples")
 
+    # eval-baseline
+    p_eval_base = subparsers.add_parser(
+        "eval-baseline",
+        help="Run offline locked-split baseline evaluation of Agent 1 (ML) and Agent 3 (Laya) separately",
+    )
+    p_eval_base.add_argument("--config", type=str, default=None, help="Path to eval_config.yaml")
+    p_eval_base.add_argument("--datasets", type=str, default=None, help="Path to datasets.yaml")
+    p_eval_base.add_argument("--label-maps", type=str, default=None, help="Path to label_maps.yaml")
+    p_eval_base.add_argument(
+        "--regenerate-split",
+        action="store_true",
+        help="Explicitly regenerate the locked held-out test split (do not use casually)",
+    )
+    p_eval_base.add_argument(
+        "--skip-laya",
+        action="store_true",
+        help="Skip Agent 3 (Laya) execution (marked SKIPPED in report)",
+    )
+
+    # train-ml
+    p_tml = subparsers.add_parser(
+        "train-ml",
+        help="Offline training & CV tuning of Agent 1 (TF-IDF + MultinomialNB) on train-reserved split only",
+    )
+    p_tml.add_argument("--config", type=str, default=None, help="Path to train_config.yaml")
+    p_tml.add_argument("--datasets", type=str, default=None, help="Path to datasets.yaml")
+    p_tml.add_argument("--label-maps", type=str, default=None, help="Path to label_maps.yaml")
+    p_tml.add_argument("--run-id", type=str, default=None, help="Optional explicit run ID")
+
+    # train-laya
+    p_tlaya = subparsers.add_parser(
+        "train-laya",
+        help="Offline fine-tuning of Agent 3 (Laya) through laya.train on train-reserved split only",
+    )
+    p_tlaya.add_argument("--config", type=str, default=None, help="Path to train_config.yaml")
+    p_tlaya.add_argument("--datasets", type=str, default=None, help="Path to datasets.yaml")
+    p_tlaya.add_argument("--label-maps", type=str, default=None, help="Path to label_maps.yaml")
+    p_tlaya.add_argument("--mode", choices=["freeze_encoder", "top_k_layers"], default=None, help="Override 6 GB VRAM training mode")
+    p_tlaya.add_argument("--max-epochs", type=int, default=None, help="Override max training epochs")
+    p_tlaya.add_argument("--max-minutes", type=float, default=None, help="Override max wall-clock minutes")
+    p_tlaya.add_argument("--resume", type=str, default=None, help="Resume an interrupted Laya run ID")
+    p_tlaya.add_argument("--run-id", type=str, default=None, help="Optional explicit run ID")
+
+    # eval-trained
+    p_et = subparsers.add_parser(
+        "eval-trained",
+        help="Single-use offline final evaluation of trained Agent 1 & Agent 3 on locked test set + LOSO",
+    )
+    p_et.add_argument("--ml-run", type=str, default=None, help="Trained ML run ID under models/ml/<run_id>")
+    p_et.add_argument("--laya-run", type=str, default=None, help="Trained Laya run ID under models/laya/<run_id>")
+    p_et.add_argument("--train-config", type=str, default=None, help="Path to train_config.yaml")
+    p_et.add_argument("--eval-config", type=str, default=None, help="Path to eval_config.yaml")
+    p_et.add_argument("--datasets", type=str, default=None, help="Path to datasets.yaml")
+    p_et.add_argument("--label-maps", type=str, default=None, help="Path to label_maps.yaml")
+    p_et.add_argument("--skip-laya-loso", action="store_true", help="Skip 5-fold Laya LOSO retraining")
+    p_et.add_argument("--run-id", type=str, default=None, help="Optional explicit evaluation run ID")
+
+    # eval-gemini (opt-in online Agent 2 evaluation)
+    p_eg = subparsers.add_parser(
+        "eval-gemini",
+        help="Opt-in online PII-redacted evaluation of Agent 2 (Gemini) on locked test split",
+    )
+    p_eg.add_argument("--max-examples", type=int, default=100, help="Stratified subset size (0 = all 918)")
+    p_eg.add_argument("--rpm", type=float, default=15.0, help="Requests per minute pacing limit")
+    p_eg.add_argument("--no-resume", action="store_true", help="Ignore cached resumable progress")
+
     # test-corpus
     p_corpus = subparsers.add_parser("test-corpus", help="Run benchmark evaluation over external raw email corpus")
     p_corpus.add_argument("--path", type=str, default=r"C:\Users\Gbn84\Downloads\20021010_spam\spam", help="Path to raw email folder")
@@ -382,6 +448,18 @@ def main():
     p_dev = subparsers.add_parser("dev", help="Start local development server")
     p_dev.add_argument("--port", type=int, default=8000, help="Port to bind on 127.0.0.1")
 
+    # geoip-info
+    subparsers.add_parser("geoip-info", help="Inspect local MaxMind GeoLite2 databases without network calls")
+
+    # inspect-phishfuzzer
+    p_fuzz = subparsers.add_parser(
+        "inspect-phishfuzzer",
+        help="Validate schema, compute file SHA-256s, and print filter counts offline (zero email text)",
+    )
+    p_fuzz.add_argument("--dir", type=str, default="data/raw/phishfuzzer", help="Path to phishfuzzer folder")
+    p_fuzz.add_argument("--max-year", type=int, default=2020, help="Max year filter (default: 2020)")
+    p_fuzz.add_argument("--include-llm", action="store_true", help="Include non-human created rows")
+
     args = parser.parse_args()
 
     commands = {
@@ -390,13 +468,320 @@ def main():
         "laya-check": cmd_laya_check,
         "test": cmd_test,
         "eval": cmd_eval,
+        "eval-baseline": cmd_eval_baseline,
+        "train-ml": cmd_train_ml,
+        "train-laya": cmd_train_laya,
+        "eval-trained": cmd_eval_trained,
+        "eval-gemini": cmd_eval_gemini,
         "test-corpus": cmd_test_corpus,
         "dev": cmd_dev,
+        "geoip-info": cmd_geoip_info,
+        "inspect-phishfuzzer": cmd_inspect_phishfuzzer,
     }
 
     cmd_fn = commands.get(args.command)
     if cmd_fn:
         cmd_fn(args)
+
+
+def cmd_eval_baseline(args):
+    """Run offline locked-split baseline evaluation of Agent 1 (ML) and Agent 3 (Laya) separately."""
+    from eval.runner import run_baseline_evaluation
+    from eval.splitter import SplitImmutabilityError
+
+    print("=== Offline Baseline Evaluation (Agent 1 ML & Agent 3 Laya — Separate) ===")
+    print("Offline guarantees: Gemini disabled, Domain Intel disabled, zero network calls.")
+    print("Privacy guarantee:  No raw email content is written to logs, splits, JSON runs, or reports.\n")
+
+    try:
+        out = asyncio.run(
+            run_baseline_evaluation(
+                base_dir=PROJECT_ROOT,
+                eval_config_path=args.config,
+                datasets_yaml_path=args.datasets,
+                label_maps_yaml_path=args.label_maps,
+                regenerate_split=args.regenerate_split,
+                skip_laya=args.skip_laya,
+            )
+        )
+    except (ValueError, FileNotFoundError, SplitImmutabilityError) as exc:
+        print(f"[STOPPED] {exc}")
+        sys.exit(1)
+
+    rec = out["run_record"]
+    print(f"Run ID:         {rec['run_id']}")
+    print(f"UTC Time:       {rec['created_at_utc']}")
+    print(f"Split Hash:     {rec['split']['split_hash'][:16]}... (reused={rec['split']['reused_existing']})")
+    print(f"Test Examples:  {rec['split']['test_count']} (Train Reserved: {rec['split']['train_reserved_count']})")
+    print(f"Limited Result: {rec['limitations']['limited']}")
+    if rec["limitations"]["reasons"]:
+        for r in rec["limitations"]["reasons"]:
+            print(f"  - {r}")
+
+    for key, label in [("ml", "Agent 1 (ML)"), ("laya", "Agent 3 (Laya)")]:
+        sec = rec["agents"][key]
+        st = sec.get("status")
+        if st == "EVALUATED":
+            m = sec["metrics"]
+            print(
+                f"{label:<16} status={st} acc={m['accuracy']} macro_f1={m['macro_f1']} "
+                f"bin_f1={m['binary_threat_vs_legitimate']['f1']} coverage={m['coverage']['coverage_rate']}"
+            )
+        else:
+            print(f"{label:<16} status={st} reason={sec.get('availability_reason') or sec.get('reason')}")
+
+    print(f"\nImmutable Run JSON: {out['run_json_path']}")
+    print(f"Markdown Report:    {out['report_md_path']}")
+
+
+def cmd_train_ml(args):
+    """Offline training & CV tuning of Agent 1 (TF-IDF + MultinomialNB)."""
+    from training.guards import PrerequisiteError, SanityControlError, TestSetLeakageError
+    from training.train_ml import train_ml_pipeline
+
+    print("=== Offline Training: Agent 1 (TF-IDF + MultinomialNB) ===")
+    print("Guarantees: locked test set untouched, shuffled-label control enabled, original model preserved.\n")
+    try:
+        out = train_ml_pipeline(
+            base_dir=PROJECT_ROOT,
+            train_config_path=args.config,
+            datasets_yaml_path=args.datasets,
+            label_maps_yaml_path=args.label_maps,
+            run_id=args.run_id,
+        )
+    except (PrerequisiteError, SanityControlError, TestSetLeakageError, ValueError, FileExistsError) as exc:
+        print(f"[STOPPED] {exc}")
+        sys.exit(1)
+
+    m = out["manifest"]
+    print(f"Run ID:           {m['run_id']}")
+    print(f"Shuffled Control: PASSED (val_macro_f1={m['shuffled_label_control']['observed_val_macro_f1']} <= {m['shuffled_label_control']['allowed_ceiling']})")
+    print(f"Best Params:      {m['best_params']}")
+    print(f"Val Raw:          acc={m['validation_metrics_raw']['accuracy']} macro_f1={m['validation_metrics_raw']['macro_f1']} brier={m['validation_metrics_raw']['brier_score']} ece={m['validation_metrics_raw']['ece']}")
+    if m.get("validation_metrics_calibrated"):
+        vc = m["validation_metrics_calibrated"]
+        print(f"Val Calibrated:   acc={vc['accuracy']} macro_f1={vc['macro_f1']} brier={vc['brier_score']} ece={vc['ece']}")
+    print(f"Elapsed:          {m['elapsed_seconds']}s")
+    print(f"Artifact Dir:     {out['run_dir']}")
+    print(f"Manifest:         {out['manifest_path']}")
+
+
+def cmd_train_laya(args):
+    """Offline fine-tuning of Agent 3 (Laya) through laya.train."""
+    from training.guards import PrerequisiteError, SanityControlError, TestSetLeakageError
+    from training.train_laya import train_laya_pipeline
+
+    print("=== Offline Fine-Tuning: Agent 3 (Laya System 1 Typed-Decisions) ===")
+    print("Guarantees: locked test set untouched, shuffled-label control enabled, official checkpoint untouched.\n")
+    try:
+        out = train_laya_pipeline(
+            base_dir=PROJECT_ROOT,
+            train_config_path=args.config,
+            datasets_yaml_path=args.datasets,
+            label_maps_yaml_path=args.label_maps,
+            training_mode_override=args.mode,
+            max_epochs_override=args.max_epochs,
+            max_minutes_override=args.max_minutes,
+            resume_run_id=args.resume,
+            run_id=args.run_id,
+        )
+    except (PrerequisiteError, SanityControlError, TestSetLeakageError, ValueError, FileExistsError, FileNotFoundError) as exc:
+        print(f"[STOPPED] {exc}")
+        sys.exit(1)
+
+    m = out["manifest"]
+    print(f"Run ID:           {m['run_id']}")
+    print(f"Display Name:     {m['display_name']}")
+    print(f"Training Mode:    {m['training_mode']} (trainable={m['param_counts']['trainable_params']:,} / {m['param_counts']['total_params']:,})")
+    print(f"Device / VRAM:    {m['device']} / peak={m['peak_vram_mb']} MB")
+    print(f"Shuffled Control: PASSED (val_macro_f1={m['shuffled_label_control']['observed_val_macro_f1']} <= {m['shuffled_label_control']['allowed_ceiling']})")
+    print(f"Base Val:         macro_f1={m['base_val_eval']['macro_f1']} acc={m['base_val_eval']['accuracy']}")
+    print(f"Best Val:         epoch={m['best_epoch']} macro_f1={m['best_val_macro_f1']} stop_reason={m['stop_reason']}")
+    print(f"Total Seconds:    {m['total_seconds']}s")
+    print(f"Checkpoint Dir:   {out['checkpoint_dir']}")
+    print(f"Manifest:         {out['manifest_path']}")
+
+
+def cmd_eval_trained(args):
+    """Single-use offline final evaluation of trained Agent 1 & Agent 3 on locked test set + LOSO."""
+    from training.eval_trained import run_trained_evaluation
+    from training.guards import PrerequisiteError, TestSetLeakageError
+
+    print("=== Single-Use Final Evaluation on Locked Held-Out Test Set ===")
+    print("Guarantees: config frozen before test unlock, zero recalibration on test, LOSO included.\n")
+    try:
+        out = asyncio.run(
+            run_trained_evaluation(
+                base_dir=PROJECT_ROOT,
+                ml_run_id=args.ml_run,
+                laya_run_id=args.laya_run,
+                train_config_path=args.train_config,
+                eval_config_path=args.eval_config,
+                datasets_yaml_path=args.datasets,
+                label_maps_yaml_path=args.label_maps,
+                run_laya_loso=not args.skip_laya_loso,
+                eval_run_id=args.run_id,
+            )
+        )
+    except (PrerequisiteError, TestSetLeakageError, ValueError, FileExistsError, FileNotFoundError) as exc:
+        print(f"[STOPPED] {exc}")
+        sys.exit(1)
+
+    rec = out["run_record"]
+    print(f"Eval Run ID:      {rec['run_id']}")
+    print(f"Baseline Ref:     {rec['baseline_run_id']}")
+    print(f"Test Examples:    {rec['split']['test_count']} (split={rec['split']['split_hash'][:16]}...)")
+    print(f"Limited Result:   {rec['limitations']['limited']}")
+    for k, lbl in [("ml", "Trained ML"), ("laya", "Trained Laya")]:
+        s = rec["agents"][k]
+        if s.get("status") == "EVALUATED":
+            m = s["metrics"]
+            print(f"{lbl:<16} acc={m['accuracy']} macro_f1={m['macro_f1']} bin_f1={m['binary_threat_vs_legitimate']['f1']} cal_status={s['calibration_status']}")
+        else:
+            print(f"{lbl:<16} status={s.get('status')}")
+    print(f"\nImmutable JSON:   {out['run_json_path']}")
+    print(f"Markdown Report:  {out['report_md_path']}")
+
+
+def cmd_eval_gemini(args):
+    """Run opt-in PII-redacted evaluation of Agent 2 (Gemini) on locked test split."""
+    import asyncio
+    from eval.gemini_eval import run_gemini_evaluation
+
+    print("=== Opt-In Online Evaluation: Agent 2 (Gemini Cloud Adapter) ===")
+    print("Guarantees: redact=True ([REDACTED_EMAIL]/[REDACTED_IP]), label-isolated, zero email text in logs/reports.\n")
+    res = asyncio.run(
+        run_gemini_evaluation(
+            base_dir=PROJECT_ROOT,
+            max_examples=args.max_examples,
+            rpm=args.rpm,
+            resume=not args.no_resume,
+        )
+    )
+    rec = res["run_record"]
+    m = rec["agent"]["metrics"]
+    print(f"\nRun ID:           {res['run_id']}")
+    print(f"Model:            {rec['agent']['model_name']}")
+    print(f"Evaluated:        {rec['split']['evaluated_count']} ({rec['split']['scope_note']})")
+    print(f"Accuracy:         {m['accuracy']:.4f} | Macro-F1: {m['macro_f1']:.4f} | Bin F1: {m['binary_threat_vs_legitimate']['f1']:.4f}")
+    print(f"Phish FN->Legit:  {m['phishing_false_negatives']['missed_as_legitimate_rate']:.4f} | Legit FP: {m['legitimate_false_positives']['false_positive_rate']:.4f}")
+    print(f"Brier / ECE:      {m['calibration']['binary_threat_brier_score']} / {m['calibration']['binary_threat_ece']}")
+    print(f"Coverage:         {m['coverage']['answered']}/{m['total_examples']} (err={m['coverage']['errors']}, abstain={m['coverage']['abstained']})")
+    print(f"Immutable JSON:   {res['run_json_path']}")
+    print(f"Markdown Report:  {res['report_md_path']}")
+
+
+def cmd_geoip_info(args):
+    """Print information about local MaxMind GeoLite2 databases (type, build date, record count, age)."""
+    from core.geoip import geoip_manager
+    print("=== GeoLite2 Offline Database Inspection ===")
+    info = geoip_manager.load_databases()
+
+    # City Database
+    city = info.get("city", {})
+    print("\n[GeoLite2 City Database]")
+    if city.get("status") == "configured":
+        print(f"  Status:       Configured")
+        print(f"  Path:         {geoip_manager.city_path}")
+        print(f"  Type:         {city.get('database_type')}")
+        print(f"  Build Date:   {city.get('build_date')}")
+        if city.get('age_days') is not None:
+            print(f"  Age:          {city.get('age_days')} day(s)")
+        count_str = f"{city.get('record_count'):,}" if city.get('record_count') else "Unknown"
+        print(f"  Record Count: {count_str}")
+        if city.get("age_warning"):
+            print("  [WARNING] Database is older than 30 days. Please update it per MaxMind EULA.")
+    else:
+        print("  Status:       Not Configured (missing or unreadable file)")
+        print(f"  Checked Path: {geoip_manager.city_path or 'Not specified'}")
+
+    # ASN Database
+    asn = info.get("asn", {})
+    print("\n[GeoLite2 ASN Database]")
+    if asn.get("status") == "configured":
+        print(f"  Status:       Configured")
+        print(f"  Path:         {geoip_manager.asn_path}")
+        print(f"  Type:         {asn.get('database_type')}")
+        print(f"  Build Date:   {asn.get('build_date')}")
+        if asn.get('age_days') is not None:
+            print(f"  Age:          {asn.get('age_days')} day(s)")
+        count_str = f"{asn.get('record_count'):,}" if asn.get('record_count') else "Unknown"
+        print(f"  Record Count: {count_str}")
+        if asn.get("age_warning"):
+            print("  [WARNING] Database is older than 30 days. Please update it per MaxMind EULA.")
+    else:
+        print("  Status:       Not Configured (missing or unreadable file)")
+        print(f"  Checked Path: {geoip_manager.asn_path or 'Not specified'}")
+
+    print("\n[Legal Notice & Shared Caveat]")
+    print(f"  {info.get('caveat')}")
+    print("\nZero network requests made. Zero license keys accessed.")
+
+
+def cmd_inspect_phishfuzzer(args):
+    """Validate schema, compute file SHA-256s, and print filter counts offline (zero email text)."""
+    from eval.phishfuzzer import inspect_phishfuzzer_directory
+
+    target_dir = args.dir
+    if not os.path.isabs(target_dir):
+        target_dir = os.path.join(PROJECT_ROOT, target_dir)
+
+    print("=== PhishFuzzer Offline Dataset Inspection ===")
+    print(f"Target Directory: {target_dir}")
+    print("Guarantees: Zero network calls, exact 14-field schema check, zero email text printed.\n")
+
+    res = inspect_phishfuzzer_directory(
+        dir_path=target_dir,
+        human_only=not args.include_llm,
+        max_year=args.max_year,
+        seeds_only=False,
+    )
+
+    if res.get("status") == "NOT_FOUND":
+        print(f"[NOT FOUND] {res.get('message')}")
+        print("Place the two permitted files into data/raw/phishfuzzer/:")
+        print("  1. PhishFuzzer_emails_original_seed_v1.json")
+        print("  2. PhishFuzzer_emails_entity_rephrased_v1.json")
+        sys.exit(1)
+
+    if res.get("status") == "ERROR":
+        print(f"[SCHEMA ERROR] {res.get('error_type')}: {res.get('error_message')}")
+        sys.exit(1)
+
+    print("[OK] Schema Validated: Exact 14 fields confirmed across both files.")
+    print("\n[File SHA-256 Hashes]")
+    for fname, fhash in res.get("file_hashes", {}).items():
+        print(f"  {fname}: {fhash}")
+    print(f"  Combined SHA-256: {res.get('combined_sha256')}")
+
+    raw = res.get("raw_counts", {})
+    print("\n[Raw Corpus Statistics]")
+    print(f"  Total Rows:         {raw.get('total', 0)}")
+    print(f"  Seed Templates:     {raw.get('seeds', 0)}")
+    print(f"  Rephrased Variants: {raw.get('variants', 0)}")
+    print(f"  Unique Templates:   {raw.get('unique_original_ids', 0)}")
+
+    print("\n[Filter Statistics]")
+    flt = res.get("filters_applied", {})
+    print(f"  human_only:         {flt.get('human_only')} (Created by == 'human')")
+    print(f"  max_year:           {flt.get('max_year')} (date-filtered threshold)")
+    print(f"  Total Year Unknown: {res.get('year_unknown_total', 0)} (excluded from date-filtered runs)")
+    print("  Drop Counts per Filter:")
+    for reason, cnt in res.get("filter_drop_counts", {}).items():
+        print(f"    - {reason}: {cnt}")
+
+    kept = res.get("kept_counts", {})
+    print("\n[Kept Records Breakdown]")
+    print(f"  Total Kept:         {kept.get('total_kept', 0)}")
+    print("  Provenance Tiers:")
+    for tier, cnt in kept.get("provenance", {}).items():
+        note = "(Manual collection - private)" if tier == "private" else "(Public sources - URL/File marked synthetic)"
+        print(f"    - {tier}: {cnt} {note}")
+    print("  Class Distribution:")
+    for lbl, cnt in kept.get("labels", {}).items():
+        print(f"    - {lbl}: {cnt}")
+
+    print("\nInspection complete. Zero email text printed.")
 
 
 if __name__ == "__main__":

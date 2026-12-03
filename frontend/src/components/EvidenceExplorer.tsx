@@ -13,8 +13,14 @@ import {
   ChevronDown,
   ChevronUp,
   MapPin,
+  AlertOctagon,
+  UserX,
+  CreditCard,
+  DollarSign,
+  HelpCircle,
 } from 'lucide-react';
 import { EvidenceCategory, EvidenceItem } from '../types';
+import { KNOWN_EVIDENCE_CATEGORIES, getEvidenceCategoryLabel } from '../api/types';
 
 interface EvidenceExplorerProps {
   evidence: EvidenceItem[];
@@ -29,7 +35,7 @@ export const EvidenceExplorer: React.FC<EvidenceExplorerProps> = ({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [expandedItem, setExpandedItem] = useState<string | null>(null);
 
-  const categories = ['ALL', 'URL_ANALYSIS', 'AUTH_RESULTS', 'HEADER_MISMATCH', 'ATTACHMENT_ANALYSIS', 'PROMPT_INJECTION', 'GEOLOCATION', 'RECEIVED_CHAIN'];
+  const categories = ['ALL', ...KNOWN_EVIDENCE_CATEGORIES, 'UNKNOWN_TYPE'];
 
   const filteredEvidence = evidence.filter((item) => {
     if (selectedCategory === 'ALL') return true;
@@ -63,8 +69,23 @@ export const EvidenceExplorer: React.FC<EvidenceExplorerProps> = ({
         return <Paperclip className="w-4 h-4 text-purple-400" />;
       case 'PROMPT_INJECTION':
         return <ShieldAlert className="w-4 h-4 text-red-400" />;
+      case 'IP_REPUTATION':
+        return <AlertOctagon className="w-4 h-4 text-rose-400" />;
+      case 'BEC_IMPERSONATION':
+        return <UserX className="w-4 h-4 text-orange-400" />;
+      case 'PAYMENT_FRAUD':
+        return <CreditCard className="w-4 h-4 text-red-400" />;
+      case 'FINANCIAL_RECORD':
+        return <DollarSign className="w-4 h-4 text-amber-400" />;
+      case 'LOOKALIKE_DOMAIN':
+        return <Copy className="w-4 h-4 text-purple-400" />;
+      case 'DOMAIN_INTELLIGENCE':
+        return <Search className="w-4 h-4 text-blue-400" />;
+      case 'NETWORK_GEOLOCATION':
       case 'GEOLOCATION':
         return <MapPin className="w-4 h-4 text-emerald-400" />;
+      case 'UNKNOWN_TYPE':
+        return <HelpCircle className="w-4 h-4 text-slate-400" />;
       case 'RECEIVED_CHAIN':
       default:
         return <Network className="w-4 h-4 text-slate-400" />;
@@ -104,7 +125,7 @@ export const EvidenceExplorer: React.FC<EvidenceExplorerProps> = ({
                   : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white'
               }`}
             >
-              {cat.replace('_', ' ')}
+              {cat === 'ALL' ? 'ALL' : getEvidenceCategoryLabel(cat)}
             </button>
           ))}
         </div>
@@ -153,6 +174,11 @@ export const EvidenceExplorer: React.FC<EvidenceExplorerProps> = ({
                       <p className="text-xs text-slate-200 leading-relaxed font-mono">
                         {ev.description}
                       </p>
+                      {ev.category === 'UNKNOWN_TYPE' && (
+                        <p className="text-[11px] text-slate-400 font-mono mt-1">
+                          unrecognized type: {ev.unrecognized_type || 'unknown'}
+                        </p>
+                      )}
                       <p className="text-[10px] text-slate-400 mt-1 italic">
                         Provenance: {ev.provenance}
                       </p>

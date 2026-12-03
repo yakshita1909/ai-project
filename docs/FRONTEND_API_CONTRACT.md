@@ -43,7 +43,13 @@
 - `ATTACHMENT_ANALYSIS`: SHA-256 hashes, file types, and extension hazards.
 - `URL_ANALYSIS`: Defanged URLs, raw IP hosts, brand spoofing heuristics.
 - `PROMPT_INJECTION`: Adversarial instruction override attempts in email text.
-- `IP_REPUTATION`: Public IP network geolocation and ASN metadata.
+- `IP_REPUTATION`: Public IP network geolocation and local blocklist matches.
+- `CONTENT_ANOMALY`: Content and encoding anomalies.
+- `BEC_IMPERSONATION`: Executive, VIP, or vendor display name spoofing from unauthorized or freemail domains.
+- `PAYMENT_FRAUD`: Fraudulent payment change instructions, wire demands, or payroll redirect attempts.
+- `FINANCIAL_RECORD`: Validated bank account details (IBAN, US-ABA) present in message (never proof of fraud alone).
+- `LOOKALIKE_DOMAIN`: Offline homoglyph, mixed-script, punycode, or edit-distance domain masquerading.
+- `DOMAIN_INTELLIGENCE`: Passive DNS/RDAP domain enrichment data.
 
 ### EvidenceSeverity
 - `INFO`, `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`
@@ -331,9 +337,47 @@ Returns the 9 documented deterministic consensus rules.
 
 ---
 
-## 4. UI Rules & Display Invariants
+## 4. Extended Forensic & Case Management Endpoints
+
+### 4.1 Authentication & Security
+- `POST /api/auth/login`: Authenticate with single-user password. Returns `{ "token": string, "authenticated": true }`.
+- `GET /api/auth/status`: Check current auth mode (`{ "auth_enabled": boolean, "authenticated": boolean }`).
+- `POST /api/auth/logout`: Invalidate session cookie and token.
+
+### 4.2 Local Blocklist & Retention
+- `GET /api/blocklist/status`: Returns `{ "configured": boolean, "total_indicators": number, "sources": [...] }`.
+- `POST /api/blocklist/import`: Upload multipart/form-data `.csv` or `.txt` blocklist of IPs and domains.
+- `DELETE /api/blocklist`: Clear local threat blocklist.
+- `GET /api/retention/status`: Returns `{ "retention_days": number, "enabled": true, "tombstones_recorded": number }`.
+- `POST /api/retention/purge`: Executes purge of investigations older than `retention_days`, writing tombstones.
+
+### 4.3 Cases & Campaign Tracking
+- `GET /api/cases`: List all incident cases with optional `?status_filter=open|investigating|closed`.
+- `POST /api/cases`: Create a case with title, optional attached investigations, and suggested campaign name.
+- `GET /api/cases/{case_id}`: Retrieve case details, notes, attached investigations, and aggregated shared infrastructure.
+- `PATCH /api/cases/{case_id}/status`: Update case status (`open`, `investigating`, `closed`).
+- `POST /api/cases/{case_id}/investigations`: Attach investigation to case.
+- `DELETE /api/cases/{case_id}/investigations/{investigation_id}`: Detach investigation from case.
+- `POST /api/cases/{case_id}/notes`: Add append-only analyst note.
+- `POST /api/cases/{case_id}/confirm-campaign`: Confirm suggested campaign name with analyst attribution.
+- `GET /api/cases/{case_id}/export`: Download case structure as JSON.
+
+### 4.4 Correlation, Relay Trace & Domain Intelligence
+- `GET /api/investigations/{id}/related`: Returns correlated investigations sharing technical infrastructure (`STRONG` or `WEAK`), strictly adhering to neutral infrastructure explanations.
+- `GET /api/investigations/{id}/relay-trace`: Chronological parsing of Received hops, delays, MTA IP addresses, and forgery caveats.
+- `GET /api/domain-intel/status`: Check if external DNS/RDAP is enabled (`ENABLE_DOMAIN_INTEL`).
+- `POST /api/investigations/{id}/enrich-domains`: Execute bounded, passive DNS/RDAP lookups with mandatory analyst confirmation (`confirm_disclosure=true`).
+- `GET /api/alerts`: Retrieve in-app threat alerts.
+- `POST /api/alerts/{alert_id}/acknowledge`: Mark alert as reviewed.
+- `GET /api/alerts/status`: Webhook dispatch status and alert counts.
+
+---
+
+## 5. UI Rules & Display Invariants
 1. **Zero Mocking:** No hardcoded sample findings or placeholder scores in production code. Empty means empty.
 2. **Defanging:** Defanged URLs (`hxxps://...[.]...`) are rendered as plain text nodes with a "Copy" button. Never clickable hyperlinks.
 3. **Prompt Injection:** Renders as a prominent warning banner with evidence details. Never influences verdict display.
 4. **Partial Analysis Badge:** Whenever `partial === true` or any agent is unavailable or calibration is unvalidated, a prominent amber "Partial analysis" badge is shown with `reasons[]`.
 5. **No Broken Pages:** Runtime response validation (Zod) ensures that schema variations display a recoverable error card with a retry button instead of a white-screen crash.
+6. **Wording Rule Guarantee:** UI strictly presents "shared infrastructure" and "same indicators", never claiming a person was identified.
+7. **Default Data Protection:** Sender local-part and bank detail numbers (IBAN, US-ABA) are masked by default in list and detail views.

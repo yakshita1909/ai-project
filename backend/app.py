@@ -1,18 +1,27 @@
 """FastAPI Application entry point for Email Threat Detection Platform.
 
 Configured with:
-- Strict 127.0.0.1 / localhost bindings
+- Strict 127.0.0.1 / localhost bindings when unauthenticated
 - Explicit CORS allowlist
 - Structured request logging (IDs and hashes only, no email content or secrets)
+- Automatic retention purge on startup
 """
+from contextlib import asynccontextmanager
 import logging
 import os
 import time
-from fastapi import FastAPI, Request
+from dotenv import load_dotenv
+
+load_dotenv(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".env")))
+
+from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend.routes import router
+from core.auth import auth_manager
+from core.geoip import geoip_manager
+from core.retention import run_retention_purge
 
 # Configure structured logging: IDs and hashes only, NEVER email body content or secrets
 logging.basicConfig(
@@ -21,10 +30,23 @@ logging.basicConfig(
 )
 logger = logging.getLogger("email_threat_platform")
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Initialize offline GeoIP databases
+    geoip_manager.load_databases()
+    # Run automatic retention purge on startup
+    purged = run_retention_purge()
+    if purged > 0:
+        logger.info(f"Startup maintenance: purged {purged} expired investigation(s).")
+    yield
+
+
 app = FastAPI(
     title="Email Threat Detection Platform",
     description="Multi-agent email threat detection with typed decisions, deterministic parsing, and consensus engine.",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 # Explicit CORS: allow only local development origins
@@ -41,18 +63,30 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
 
 @app.middleware("http")
-async def log_requests_safely(request: Request, call_next):
-    """Structured request logger ensuring zero secret and zero email body leakage."""
+async def enforce_host_and_logging(request: Request, call_next):
+    """Enforce localhost restriction when unauthenticated, and log requests safely."""
+    client_host = request.client.host if request.client else "unknown"
+
+    # If authentication is disabled, enforce 127.0.0.1 / localhost only
+    if not auth_manager.is_auth_enabled():
+        allowed_local = {"127.0.0.1", "localhost", "::1", "testclient"}
+        if client_host not in allowed_local:
+            return JSONResponse(
+                status_code=status.HTTP_403_FORBIDDEN,
+                content={
+                    "detail": "External access rejected: APP_PASSWORD is not configured. Access is strictly limited to 127.0.0.1."
+                },
+            )
+
     start_time = time.time()
     path = request.url.path
     method = request.method
-    client_host = request.client.host if request.client else "unknown"
 
     response = await call_next(request)
     duration_ms = (time.time() - start_time) * 1000

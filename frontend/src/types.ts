@@ -2,16 +2,7 @@ export type Verdict = 'PHISHING' | 'SPAM' | 'SUSPICIOUS' | 'LEGITIMATE' | 'ABSTA
 export type ConsensusVerdict = 'PHISHING' | 'SPAM' | 'SUSPICIOUS' | 'LEGITIMATE' | 'NEEDS_REVIEW';
 export type CalibrationStatus = 'UNVALIDATED' | 'DEMO_ONLY' | 'VALIDATED';
 export type AvailabilityStatus = 'AVAILABLE' | 'DEGRADED' | 'UNAVAILABLE';
-export type EvidenceCategory =
-  | 'HEADER_MISMATCH'
-  | 'RECEIVED_CHAIN'
-  | 'AUTH_RESULTS'
-  | 'URL_ANALYSIS'
-  | 'ATTACHMENT_ANALYSIS'
-  | 'IP_REPUTATION'
-  | 'CONTENT_ANOMALY'
-  | 'PROMPT_INJECTION'
-  | 'GEOLOCATION';
+export type { EvidenceCategory, KnownEvidenceCategory } from './api/types';
 
 export interface InvestigationSummary {
   investigation_id: string;
@@ -56,6 +47,7 @@ export interface EvidenceItem {
   raw_data?: Record<string, any>;
   defanged_data?: Record<string, any>;
   severity: 'INFO' | 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  unrecognized_type?: string;
 }
 
 export interface DebateMessage {

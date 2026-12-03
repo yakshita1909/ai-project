@@ -6,7 +6,7 @@ nonexistent evidence IDs or mutate historical state is rejected.
 import hashlib
 import json
 from datetime import datetime, timezone
-from typing import Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set
 from pydantic import BaseModel, Field
 
 from core.models import (
@@ -14,6 +14,7 @@ from core.models import (
     ConsensusResult,
     DebateMessage,
     EvidenceItem,
+    GeoStatus,
     PARSER_VERSION,
 )
 
@@ -52,6 +53,8 @@ class InvestigationState(BaseModel):
     reports: List[AgentReport] = Field(default_factory=list)
     debate_messages: List[DebateMessage] = Field(default_factory=list)
     final_result: Optional[ConsensusResult] = None
+    geo_status: Optional[GeoStatus] = None
+    parsed_metadata: Optional[Dict[str, Any]] = None
     state_hash: Optional[str] = None
 
     def get_evidence_ids(self) -> Set[str]:

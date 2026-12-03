@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "description": "Versioned keyword and regex patterns for detecting payment-fraud, wire requests, and payroll redirection in email messages.",
+  "categories": {
+    "bank_payee_change": {
+      "description": "Requests or instructions to change bank account, routing, or payee information.",
+      "severity": "HIGH",
+      "patterns": [
+        "\\b(?:change|update|new|switch)\\s+(?:our|my|the|vendor|payee)?\\s*(?:bank\\s+account|banking\\s+details|remittance\\s+account|direct\\s+deposit\\s+info|wire\\s+instructions)\\b",
+        "\\b(?:updated|new)\\s+wiring\\s+instructions\\b",
+        "\\bplease\\s+(?:note|update)\\s+(?:our|new)\\s+banking\\s+details\\b",
+        "\\bcredit\\s+all\\s+future\\s+payments\\s+to\\s+(?:the\\s+following|our\\s+new)\\s+account\\b",
+        "\\bchange\\s+of\\s+banking\\s+information\\b",
+        "\\bnew\\s+payee\\s+details\\b"
+      ]
+    },
+    "wire_giftcard_request": {
+      "description": "Demands for urgent wire transfers, cryptocurrency, or retail gift cards.",
+      "severity": "HIGH",
+      "patterns": [
+        "\\b(?:wire\\s+transfer|wire\\s+the\\s+funds|send\\s+(?:a\\s+)?wire|telegraphic\\s+transfer|tt\\s+transfer)\\b",
+        "\\bpurchase\\s+(?:some\\s+)?(?:apple|itunes|steam|google\\s+play|amazon|ebay|vanilla|target|walmart)\\s+gift\\s+cards?\\b",
+        "\\bscratch\\s+(?:the\\s+)?back\\s+of\\s+(?:the\\s+)?cards?\\s+and\\s+send\\s+(?:me\\s+)?(?:the\\s+)?(?:codes|photos|images)\\b",
+        "\\bneed\\s+you\\s+to\\s+(?:buy|get)\\s+(?:me\\s+)?gift\\s+cards?\\b",
+        "\\bwire\\s+(?:the\\s+)?sum\\s+of\\s+[\\$€£]\\d+\\b"
+      ]
+    },
+    "urgent_confidential_financial": {
+      "description": "High urgency and confidentiality combined with financial transfers or payments.",
+      "severity": "CRITICAL",
+      "urgency_patterns": [
+        "\\b(?:strictly\\s+confidential|urgent\\s+and\\s+confidential|keep\\s+this\\s+(?:between\\s+us|strictly\\s+private)|private\\s+matter|handle\\s+this\\s+discreetly)\\b",
+        "\\b(?:in\\s+a\\s+meeting|cannot\\s+take\\s+calls|do\\s+not\\s+call\\s+me|busy\\s+in\\s+conference)\\b",
+        "\\basap|urgently|time-sensitive|immediate\\s+attention\\b"
+      ],
+      "financial_patterns": [
+        "\\b(?:wire|transfer|invoice|payment|funds|remittance|disbursement|dollars|eur|usd|gbp)\\b",
+        "[\\$€£]\\s*\\d+(?:,\\d{3})*(?:\\.\\d{2})?"
+      ]
+    },
+    "payroll_redirect": {
+      "description": "Attempts to redirect employee payroll or direct deposit to a new account.",
+      "severity": "HIGH",
+      "patterns": [
+        "\\b(?:change|update|switch)\\s+(?:my|the)?\\s*(?:direct\\s+deposit|payroll\\s+account|paycheck\\s+routing|pay\\s+card)\\b",
+        "\\bnew\\s+account\\s+for\\s+my\\s+(?:paycheck|payroll|salary|direct\\s+deposit)\\b",
+        "\\bupdate\\s+my\\s+payroll\\s+(?:information|details|routing)\\b",
+        "\\bwant\\s+to\\s+change\\s+where\\s+my\\s+salary\\s+is\\s+deposited\\b"
+      ]
+    }
+  }
+}

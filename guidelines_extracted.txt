@@ -1,0 +1,3734 @@
+=== PAGE 1 ===
+LOVELY PROFESSIONAL UNIVERSITY
+Lovely Faculty of Technology and Sciences · School of Computer Science & Engineering
+Department of Full Stack Application Development
+INT335 · Design Thinking
+LPU Campus Innovation Projects
+Complete Student Project Allocation &
+Implementation Guidelines
+26 campus problems to choose from · plus your own idea
+Five stages · seven checkpoints · one honest story
+Course
+INT335 · Design Thinking · L–T–P 2–0–0 · 2 Credits
+Session
+2026–27
+Component
+Continuous Assessment — Group Innovation Project (teams of 3–4)
+Applies to
+B.Tech (CSE and allied) sections registered for INT335
+Duration
+14 weeks · Week 8 is Mid-Term Exams · online submission + live showcase
+Assessment
+100 marks, scaled to the project’s weight in the INT335 continuous assessment
+Submissions
+All seven checkpoints are submitted online at
+forms.gle/3whaWAWZ3s6otVJ3A
+For students and faculty · read Sections 1 and 2 before you choose a project
+
+
+=== PAGE 2 ===
+How To Use This Book
+Everything you need is here: the list of projects you can choose from, what to do each week, what to hand in,
+how you will be marked, the honesty rules, and how to write your report and slides.
+Where you record your progress
+You submit every checkpoint on one Google Form:
+INT335 Design Thinking — Project Checkpoint Submission
+forms.gle/3whaWAWZ3s6otVJ3A
+Scan the code or open the link. Fill your team details, pick which checkpoint you
+are submitting, and answer only that checkpoint’s questions. Submit once for each
+checkpoint, seven times in the semester.
+Students
+Week 1
+Section 1, then the project list in Section 2, then Section 17. Then read the three projects you are
+considering.
+Students
+Weeks 2–3
+Sections 3 to 7 properly. Read Sections 11 and 12 before your first interview. Print Annexure A
+and register.
+Students
+Every week
+Section 5 for what week you are in, and Section 15 for what your next checkpoint needs.
+Students
+Weeks 13–14
+Sections 8, 13, 14 and 19, plus Annexure C.
+Faculty
+Sections 15, 16 and 18, plus Annexures A, B and D.
+When
+What to read
+WHAT THIS PROJECT IS
+You pick a real problem on campus, talk to the people who actually face it, and use what you
+learn to build something rough that they can try. Then you improve it based on what they tell
+you, and write down the whole journey honestly.
+WHAT THIS PROJECT IS NOT
+It is not a coding assignment. It is not a research paper. It is not a finished product. And it is
+not a neat story with the diﬀicult parts removed — how you worked matters as much as what
+you built.
+THE ONE RULE YOU CANNOT BEND
+Choose a problem you can physically reach. If you cannot go and watch the place, and talk to
+at least five real people who face the problem, by the end of Week 5, your topic will be rejected
+when you register.
+2
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 3 ===
+Contents
+How to use this book
+2
+1
+What This Project Is About
+4
+2
+The 26 Projects You Can Choose From
+4
+3
+The Five Stages Every Team Follows
+34
+4
+What To Do, Step by Step
+37
+5
+Your Semester Timetable (14 Weeks)
+39
+6
+Your Team and Who Does What
+41
+7
+Everything You Have To Submit
+42
+8
+How You Will Be Marked — 100 Marks
+43
+9
+The Minimum You Must Do
+44
+10 Tools You Can Use
+45
+11 Honesty Rules and Research Ethics
+46
+12 Using AI — What Is Allowed
+47
+13 What Goes In Your Final Report
+48
+14 Your Final Presentation
+49
+15 The Seven Checkpoints
+50
+16 Project Allocation Sheet
+53
+17 Ten Things To Know Before You Start
+55
+18 Notes for Faculty
+56
+19 Final Submission Checklist (Week 13–14)
+57
+Annexures — printable forms
+58
+A Project Registration Sheet
+59
+B
+Checkpoint Record Card
+61
+C Individual Contribution Statement
+62
+D Faculty Evaluation Mark Sheet
+64
+School of Computer Science & Engineering · Lovely Professional University
+3
+
+
+=== PAGE 4 ===
+2 · The 26 Projects
+INT335 Design Thinking
+1
+What This Project Is About
+In a team of 3 or 4, you will find a real problem somewhere in or around LPU, get to know the people
+who live with that problem, and work through the five stages of Design Thinking — Empathize,
+Define, Ideate, Prototype and Test. You finish with something users have actually tried, and an
+honest account of how you got there.
+You are marked on how you worked and the evidence behind it, not only on how good your final
+thing looks. A simple solution built on real research will score higher than a polished one built on
+guesses. Section 8 shows you exactly how.
+What you will learn
+I
+CO1 how human-centred design works, and why it loops back instead of running in a straight
+line.
+I
+CO2 how to find out what users actually need, by talking to them and watching them.
+I
+CO3 how to turn messy notes into one clear, useful problem statement.
+I
+CO4 how to generate many ideas and then choose between them properly.
+I
+CO5 how to build a rough, testable version of an idea.
+I
+CO6 how to read user feedback and find what is really going wrong.
+Five questions your project must pass
+Before your topic is approved, you must answer YES to all five. Your mentor checks these at Check-
+point 1.
+1. Can you reach it? Can you go and watch the problem in person, and interview at least five real
+users, by the end of Week 5?
+2. Who exactly? Can you name a specific group of people — not “everyone” or “all students”?
+3. Is it a problem, not a solution? Have you described a situation, without naming any app, web-
+site or system?
+4. Is it safe to research? Are you avoiding personal details, and can you ask for consent in the
+language the person is comfortable with?
+5. Can you prototype it? Could you build something testable on paper in one sitting?
+WHAT HAPPENS AT REGISTRATION
+You write these five answers on your registration sheet (Annexure A) and submit them
+through the form under CP1. If your topic is rejected, your mentor tells you which question
+failed, and you get one week to register a revised topic.
+2
+The 26 Projects You Can Choose From
+Each entry below describes a problem, not a solution. The “possible directions” are only examples
+to show you the kind of thing that might work — if you turn up at registration saying “we will build
+an app for this”, you will be sent back. Narrowing the problem down to one specific group of users
+is your job, and it is the point of the first few weeks.
+Two teams in the same section can take the same project only if their user groups are clearly
+different. You can also propose your own topic — see P27, the Open Track, at the end of this section.
+4
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 5 ===
+INT335 Design Thinking
+2 · The 26 Projects
+READ THIS BEFORE SHORTLISTING
+Every project here can score full marks. “Diﬀiculty” tells you how hard it is to reach the users
+and how many different people are involved — it does not limit your grade. Pick the problem
+you can actually get to, not the one that sounds most impressive.
+Quick-select index
+Use this table to shortlist three candidates, then read the full entries before registering.
+P01
+Beat the Mess Rush
+Mess / food services
+Moderate
+Hostellers
+P02
+Closing the Loop
+Hostel life
+Moderate
+Hostellers
+P03
+First Fifteen Days
+New student
+onboarding
+Easy–Moderate
+First-year students
+P04
+Lost on a 600-Acre Campus
+Campus services
+Easy–Moderate
+Students who lose items
+P05
+Waiting for the Shuttle
+Campus transportation
+Moderate
+Students without vehicles
+P06
+A Seat to Study
+Library services
+Easy–Moderate
+Solo studiers
+P07
+Where Did I Park?
+Parking
+Easy
+Student and staff
+two-wheeler riders
+P08
+Beyond the Rumour Mill
+Placements
+Moderate
+Pre-final and final-year
+students
+P09
+Heard in Class, Lost After
+Faculty–student
+communication
+Moderate
+Students seeking help
+P10
+Which Block Is 34?
+Campus navigation
+Easy–Moderate
+New students
+P11
+Far From Home
+International students
+Challenging
+International students
+P12
+The Ramp That Ends at a Step
+Accessibility and
+inclusion
+Challenging
+Students/staff with
+mobility constraints
+P13
+Exam Week Without the Crash
+Student well-being
+Moderate
+Students in exam weeks
+P14
+Two Bins, One Bag
+Sustainability
+Easy–Moderate
+Students
+P15
+Lights On, Nobody Home
+Energy conservation
+Moderate
+Students
+P16
+The Empty Bottle Problem
+Water management
+Easy
+Students moving between
+blocks
+P17
+Too Many Posters, Too Little
+Signal
+Event management
+Easy–Moderate
+Students choosing events
+P18
+Ghost Members and Burnout
+Leads
+Clubs and societies
+Moderate
+Club leads
+P19
+Courts After Dark
+Sports and fitness
+Easy–Moderate
+Casual players
+P20
+Fifteen Minutes, One Samosa
+Canteens and food
+outlets
+Moderate
+Students with short breaks
+P21
+Laundry Day Roulette
+Hostel life
+Easy
+Hostellers
+ID
+Project (short)
+Domain
+Diﬀiculty
+Primary users
+Continued on next page
+School of Computer Science & Engineering · Lovely Professional University
+5
+
+
+=== PAGE 6 ===
+2 · The 26 Projects
+INT335 Design Thinking
+(Continued)
+P22
+Help at 2 A.M.
+Campus safety
+Challenging
+Students in urgent
+situations
+P23
+Stuck at Question Three
+Academic experience
+Easy–Moderate
+Students stuck on
+coursework
+P24
+Is This Internship Real?
+Internship experience
+Moderate
+Students seeking
+internships
+P25
+Skills for Hire, Campus
+Edition
+Freelancing /
+entrepreneurship
+Moderate
+Student freelancers
+P26
+One Student, Seven Portals
+Smart campus
+Moderate
+All students, especially
+first-years
+P27
+Open Track
+Any (approved)
+Varies
+As proposed
+ID
+Project (short)
+Domain
+Diﬀiculty
+Primary users
+Diﬀiculty is a guide to field-access effort and stakeholder complexity, not to the marks available. Every entry
+can earn full marks.
+6
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 7 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P01 · Beat the Mess Rush
+Peak-Hour Queues and Food Waste in LPU Messes
+Domain Mess / food services; sustainability
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+At peak lunch and dinner hours, students wait unpredictably long in mess
+queues, while a visible share of served food is returned uneaten — two
+symptoms of the same demand–supply mismatch.
+BACKGROUND &
+CONTEXT
+LPU messes serve thousands of students in narrow time windows around
+class schedules. Serving counters, seating turnover and menu popularity
+all shape queue length, yet students have no signal about crowding before
+they walk over, and the kitchen has no early signal of demand.
+WHY IT MATTERS
+Queue time eats into study and rest breaks daily for a very large
+population, and plate waste has direct cost and sustainability
+consequences the university actively tracks.
+TARGET USERS
+Hostellers, day scholars on meal plans, mess staff, kitchen contractors,
+housekeeping.
+DESIGN CHALLENGE (HMW)
+How might we help hostellers get their meals without unpredictable waiting, while reducing the
+food that reaches the plate but not the stomach?
+EXPECTED
+OUTCOMES
+A validated map of when/why queues spike and why food is returned; a
+tested concept that reduces perceived wait or plate waste for at least one
+user segment.
+POSSIBLE
+DIRECTIONS
+Crowd-level indicators, staggered slot nudges, pre-commit or
+portion-choice flows, menu feedback loops, counter re-layout,
+back-of-house demand signals. Teams must let research decide.
+RESEARCH
+REQUIRED
+2+ observation sessions at 12:45 and 19:45 in different messes (queue
+counts, plate-return counts), 8+ interviews across hostellers/day
+scholars/mess staff, short survey on meal-time behaviour.
+PEOPLE TO
+INTERVIEW
+Mess manager, serving-line staff, kitchen supervisor, hostellers from 2+
+blocks, day scholars, sustainability cell representative.
+PROTOTYPE / MVP
+Paper or clickable prototype of the chosen intervention (e.g., a live crowd
+meter, slot picker or portion-selection flow) testable outside a real mess at
+meal time.
+TOOLS
+Google Forms, spreadsheet analysis, Figma/paper prototypes; optionally a
+simple web page or QR-based flow for later fidelity.
+EXPECTED IMPACT
+Shorter effective queues, measurable plate-waste reduction, calmer
+peak-hour operations for staff.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+7
+
+
+=== PAGE 8 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P02 · Closing the Loop
+Hostel Maintenance Complaints That Go Nowhere
+Domain Hostel life; digital student services
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+A student reports a leaking tap, failed fan or broken window and then
+hears nothing — no status, no timeline, no confirmation — so complaints
+get re-raised, escalated informally or abandoned.
+BACKGROUND &
+CONTEXT
+Complaints flow through the UMS/hostel apps and warden oﬀices, but the
+feedback loop back to the student is weak, and technicians juggle job lists
+whose priorities students never see.
+WHY IT MATTERS
+Unresolved small faults degrade daily living for thousands of residents
+and create avoidable friction between students, wardens and maintenance
+teams.
+TARGET USERS
+Hostellers, wardens, maintenance technicians, hostel administration.
+DESIGN CHALLENGE (HMW)
+How might we give hostellers visible, trustworthy progress on their maintenance complaints while
+respecting how technicians actually schedule work?
+EXPECTED
+OUTCOMES
+A journey map of a complaint from filing to closure including where it
+stalls; a tested concept that improves status transparency or first-time-fix
+rates.
+POSSIBLE
+DIRECTIONS
+Status-tracking flows, technician-friendly job cards, expected-resolution
+windows, closure confirmation with photo proof, escalation rules. The
+technician is a user too.
+RESEARCH
+REQUIRED
+Trace 5+ real complaints end-to-end, 8+ interviews (residents, warden,
+technician), observation of the warden oﬀice intake process.
+PEOPLE TO
+INTERVIEW
+Hostel warden, maintenance supervisor, electrician/plumber on rounds,
+residents from different blocks, hostel admin oﬀice.
+PROTOTYPE / MVP
+Clickable prototype of the complaint lifecycle from both the student and
+the technician side, tested with real hostellers and at least one staff
+member.
+TOOLS
+Figma, paper prototypes, Google Forms; WhatsApp-bot or web mock-ups
+at higher fidelity.
+EXPECTED IMPACT
+Fewer repeat complaints, higher trust in the reporting channel, better
+technician workload visibility.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+8
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 9 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P03 · First Fifteen Days
+New-Student Onboarding and Orientation at LPU
+Domain New student onboarding; academic experience
+Diﬀiculty Easy–Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+In their first two weeks, new students juggle unfamiliar blocks, the UMS
+portal, timetables, hostel rules, banking/SIM chores and social anxiety
+with information scattered across notices, seniors and guesswork.
+BACKGROUND &
+CONTEXT
+LPU’s scale (one of India’s largest single campuses) makes early
+navigation genuinely hard; orientation events exist but are one-shot
+broadcasts rather than in-the-moment support.
+WHY IT MATTERS
+A rough first month shapes confidence, attendance and even retention;
+freshers who fall behind on early administrative steps pay for it all
+semester.
+TARGET USERS
+First-year students (first month on campus), parents at drop-off, senior
+mentors, hostel and admissions staff.
+DESIGN CHALLENGE (HMW)
+How might we help a first-year student feel oriented and in control during their first fifteen days
+at LPU?
+EXPECTED
+OUTCOMES
+An evidence-based map of the first-two-weeks journey with its worst pain
+points; a tested aid for the top pain point.
+POSSIBLE
+DIRECTIONS
+Day-by-day starter checklists, buddy/mentor matching, just-in-time
+campus guidance, a fresher-specific FAQ layer. Interview freshers, not
+third-years’ memories.
+RESEARCH
+REQUIRED
+10+ interviews with students in their first month (this cohort arrives
+mid-semester of the project — plan timing), 3 senior-mentor interviews,
+observation at orientation/registration points.
+PEOPLE TO
+INTERVIEW
+Freshers, student mentors, hostel wardens, admissions/help-desk staff,
+international student oﬀice if relevant.
+PROTOTYPE / MVP
+Testable prototype of the chosen aid (e.g., an onboarding checklist flow or
+buddy-connect concept) trialled with current first-years.
+TOOLS
+Google Forms, Figma, Canva; simple web or chatbot mock-up at higher
+fidelity.
+EXPECTED IMPACT
+Smoother onboarding, fewer help-desk queues, better early academic
+engagement.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+9
+
+
+=== PAGE 10 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P04 · Lost on a 600-Acre Campus
+Rethinking Lost and Found
+Domain Campus services; digital student services
+Diﬀiculty Easy–Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+ID cards, laptops, bottles and documents lost on campus rarely find their
+way back; losing an ID card blocks mess, library and exam access, yet there
+is no trusted, visible recovery channel.
+BACKGROUND &
+CONTEXT
+Items surface at security desks, classrooms and messes, but finders have no
+easy handover step and losers have no single place to look; unoﬀicial
+WhatsApp groups fill the gap unevenly.
+WHY IT MATTERS
+The cost of a lost ID or laptop is high and immediate for a student; a
+working return loop also builds campus trust and community.
+TARGET USERS
+Students who lose items, finders, security desks, library and mess staff
+who accumulate items.
+DESIGN CHALLENGE (HMW)
+How might we make returning a found item the easy, natural choice — and searching for a lost one
+quick and trustworthy?
+EXPECTED
+OUTCOMES
+Understanding of finder motivation and the current item journey; a tested
+concept improving return rates or search confidence.
+POSSIBLE
+DIRECTIONS
+Finder-first drop points, verified claim flows, item-matching boards,
+incentive/recognition mechanics. Trust and incentives are the design
+problem, not the database.
+RESEARCH
+REQUIRED
+8+ interviews (recent losers, finders, security staff), audit of where found
+items currently pile up, small survey on loss frequency.
+PEOPLE TO
+INTERVIEW
+Security desk oﬀicers, library counter staff, hostel guards, students who
+lost/found items recently.
+PROTOTYPE / MVP
+Prototype of the find→post→claim→verify loop, tested with users on both
+sides of a simulated loss.
+TOOLS
+Google Forms, Figma; QR-tagged drop-point mock-ups, simple web board
+at higher fidelity.
+EXPECTED IMPACT
+Higher return rates, fewer ID re-issue cycles, reduced security-desk load.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+10
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 11 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P05 · Waiting for the Shuttle
+Intra-Campus and Last-Mile Transport
+Domain Campus transportation
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Shuttle users face bunching, uncertain arrival times and unsafe crowding
+at peaks, while last-mile options outside the gates are unpredictable in
+price and availability.
+BACKGROUND &
+CONTEXT
+A campus of LPU’s size makes internal movement a real time cost between
+blocks, hostels and gates; drivers work under route and timing pressures
+students never see.
+WHY IT MATTERS
+Transport uncertainty causes late arrivals to class and exams and creates
+daily stress, especially for students with tight schedules or mobility
+constraints.
+TARGET USERS
+Students without vehicles, shuttle drivers, transport oﬀice,
+e-rickshaw/auto drivers at gates.
+DESIGN CHALLENGE (HMW)
+How might we make getting across (and just beyond) campus predictable and safe for a student
+without a vehicle?
+EXPECTED
+OUTCOMES
+A validated picture of when/where transport fails users; a tested concept
+improving predictability or load distribution.
+POSSIBLE
+DIRECTIONS
+Arrival-estimate displays, stop-level crowd signals, staggered demand
+nudges, route/stop re-design, fair-fare cues at gates. Driver constraints
+must appear in the empathy map.
+RESEARCH
+REQUIRED
+3+ peak-hour observation sessions at stops/gates with counts, 8+
+interviews including 2+ drivers, timing logs across a week.
+PEOPLE TO
+INTERVIEW
+Shuttle drivers, transport oﬀice staff, gate security, daily shuttle users,
+e-rickshaw drivers.
+PROTOTYPE / MVP
+Prototype of a predictability aid (e.g., stop-side arrival board mock-up or
+shuttle-status flow) tested at real stops.
+TOOLS
+Observation logs, spreadsheets, Figma; simple live-status mock-up at
+higher fidelity.
+EXPECTED IMPACT
+Less waiting and crowding, safer boarding, better-utilised shuttle capacity.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+11
+
+
+=== PAGE 12 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P06 · A Seat to Study
+Discovering and Sharing Study Spaces
+Domain Library services; academic experience
+Diﬀiculty Easy–Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+During exam weeks, students roam between the library and academic
+blocks hunting for free seats or group-discussion space, while silence
+norms collide with group work in shared areas.
+BACKGROUND &
+CONTEXT
+Library seats, reading rooms and informal corners fill unevenly; two user
+segments — silence-seekers and collaborators — compete for the same
+space with no mediation.
+WHY IT MATTERS
+Study-space friction peaks exactly when stakes are highest (exams), and
+the silence-vs-collaboration conflict is a genuine two-persona design
+problem.
+TARGET USERS
+Solo studiers, group-study teams, library staff, block caretakers.
+DESIGN CHALLENGE (HMW)
+How might we help a student find the right kind of study space — silent or collaborative — when
+they need it?
+EXPECTED
+OUTCOMES
+Occupancy and conflict evidence across key spaces; a tested concept for
+discovery, booking or zoning.
+POSSIBLE
+DIRECTIONS
+Occupancy indicators, zone re-labelling, group-room booking flows,
+quiet-norm signalling, exam-week overflow plans.
+RESEARCH
+REQUIRED
+Occupancy mapping of 4+ spaces at 3 times of day for a week, 8+
+interviews across both segments plus library staff.
+PEOPLE TO
+INTERVIEW
+Library circulation staff, reading-room supervisors, solo and group
+studiers, block caretakers.
+PROTOTYPE / MVP
+Prototype of the discovery/booking/zoning concept tested during a busy
+week.
+TOOLS
+Observation tallies, Google Forms, Figma.
+EXPECTED IMPACT
+Higher effective seat utilisation, fewer noise disputes, calmer exam weeks.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+12
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 13 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P07 · Where Did I Park?
+Two-Wheeler Parking Around Academic Blocks
+Domain Parking; campus infrastructure
+Diﬀiculty Easy
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Riders circle crowded lots between classes, park in unoﬀicial spots risking
+fines, and struggle to relocate their vehicle among thousands of similar
+ones.
+BACKGROUND &
+CONTEXT
+Class-change surges concentrate arrivals at a few lots near popular blocks
+while remoter lots sit half-empty; enforcement and convenience pull in
+opposite directions.
+WHY IT MATTERS
+Parking friction costs minutes at every class change, creates safety pinch
+points, and generates avoidable student–security conflict.
+TARGET USERS
+Student and staff two-wheeler riders, parking attendants, security oﬀice.
+DESIGN CHALLENGE (HMW)
+How might we distribute parking demand and help riders park and retrieve quickly near where they
+need to be?
+EXPECTED
+OUTCOMES
+Lot-level utilisation evidence; a tested concept for guidance, distribution or
+retrieval.
+POSSIBLE
+DIRECTIONS
+Lot-fullness signals, zone colour systems, retrieval memory aids, incentive
+nudges toward underused lots.
+RESEARCH
+REQUIRED
+Utilisation counts across 3+ lots at class-change times, 8+ rider interviews,
+2 attendant/security interviews.
+PEOPLE TO
+INTERVIEW
+Parking attendants, security oﬀicers, daily riders, staff riders.
+PROTOTYPE / MVP
+Prototype of signage/guidance or a lot-status flow tested at a real lot at
+peak.
+TOOLS
+Observation counts, Figma, Canva signage mock-ups.
+EXPECTED IMPACT
+Less circling and crowding, fewer violations, faster retrieval.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+13
+
+
+=== PAGE 14 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P08 · Beyond the Rumour Mill
+Placement Preparation and Information Asymmetry
+Domain Placements; career services
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Placement preparation at LPU runs on rumour — which companies ask
+what, which seniors to ask, which of many prep resources matter — so
+students with weaker networks prepare blind and anxious.
+BACKGROUND &
+CONTEXT
+The placement cell publishes drives and eligibility, but experiential
+knowledge (interview patterns, preparation sequencing, realistic
+timelines) lives in scattered senior networks and unverified group chats.
+WHY IT MATTERS
+Placement outcomes are the highest-stakes result of the degree for most
+students; unequal information access converts directly into unequal
+outcomes and severe stress.
+TARGET USERS
+Pre-final and final-year students, placement cell staff, recent alumni,
+training coordinators.
+DESIGN CHALLENGE (HMW)
+How might we give every placement-bound student trustworthy, experience-based preparation
+guidance regardless of their personal network?
+EXPECTED
+OUTCOMES
+A map of where prep information comes from and where it fails; a tested
+concept that improves guidance access for a specific segment.
+POSSIBLE
+DIRECTIONS
+Verified alumni-experience repositories, structured senior AMA formats,
+drive-specific prep checklists, mentor matching. Keep the research
+respectful — anxiety is real here.
+RESEARCH
+REQUIRED
+10+ interviews across CGPA bands and branches, 2 placement-cell
+interviews, 3 recent-alumni interviews, survey on current information
+sources.
+PEOPLE TO
+INTERVIEW
+Placement oﬀicers, T&P coordinators, recently placed seniors, students
+mid-preparation.
+PROTOTYPE / MVP
+Prototype of the guidance channel (e.g., a drive-experience board or
+mentor-match flow) tested with placement-bound students.
+TOOLS
+Google Forms, Notion/Docs, Figma.
+EXPECTED IMPACT
+Fairer information access, lower anxiety, better-prepared candidates.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+14
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 15 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P09 · Heard in Class, Lost After
+Faculty–Student Communication Outside Lectures
+Domain Faculty–student communication; academic experience
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Getting a doubt resolved or a decision from faculty outside class means
+guessing cabin hours, chasing CR relays and unanswered messages —
+while faculty face unmanageable, unstructured inbound from hundreds of
+students.
+BACKGROUND &
+CONTEXT
+Communication runs through UMS announcements, class groups and
+ad-hoc visits; both sides are dissatisfied — students feel unheard, faculty
+feel swamped.
+WHY IT MATTERS
+Slow communication loops delay academic help exactly when it is needed
+and erode the student–teacher relationship at scale.
+TARGET USERS
+Students seeking help, faculty members, class representatives, HODs’
+oﬀices.
+DESIGN CHALLENGE (HMW)
+How might we make out-of-class academic communication predictable for students without over-
+whelming faculty?
+EXPECTED
+OUTCOMES
+Evidence on both sides’ communication load and failure points; a tested
+concept improving predictability or triage.
+POSSIBLE
+DIRECTIONS
+Structured oﬀice-hour booking, question triage flows, FAQ layers per
+course, CR-mediated digests. Faculty are primary users — design for their
+constraints too.
+RESEARCH
+REQUIRED
+8+ student interviews, 3+ faculty interviews across seniority, observation
+of cabin-hour traﬀic, message-volume estimates from a CR.
+PEOPLE TO
+INTERVIEW
+Faculty across departments, CRs, HOD oﬀice staff, students who recently
+needed help.
+PROTOTYPE / MVP
+Prototype of the booking/triage concept tested with students and at least
+one faculty member.
+TOOLS
+Google Forms, Calendar tools, Figma.
+EXPECTED IMPACT
+Faster resolution of academic issues, saner faculty inboxes, better rapport.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+15
+
+
+=== PAGE 16 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P10 · Which Block Is 34?
+Wayfinding for Visitors and Newcomers
+Domain Campus navigation; smart campus
+Diﬀiculty Easy–Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+First-time navigators of LPU’s numbered blocks, gates and internal roads
+get lost, arrive late and depend on repeatedly asking guards — signage
+and mental maps don’t match how newcomers actually search.
+BACKGROUND &
+CONTEXT
+The campus spans hundreds of acres with dozens of blocks; digital maps
+cover roads but not indoor/last-50-metre guidance, and event days
+multiply the confusion.
+WHY IT MATTERS
+Lost visitors mean missed exams and interviews, delayed deliveries and
+constant interruption load on security staff.
+TARGET USERS
+New students, parents/visitors, delivery partners, exam candidates from
+outside, guards asked for directions.
+DESIGN CHALLENGE (HMW)
+How might we get a first-time visitor from any gate to the right room with confidence?
+EXPECTED
+OUTCOMES
+Evidence of where navigation actually breaks (desire paths,
+guard-question logs); a tested wayfinding aid.
+POSSIBLE
+DIRECTIONS
+Landmark-based directions, QR waypoint signs, gate-to-block route cards,
+event-day overlays. Signage may beat screens — don’t assume digital.
+RESEARCH
+REQUIRED
+Shadow 5+ first-time navigators, log questions asked at 2 gates, 8+
+interviews including guards and delivery partners.
+PEOPLE TO
+INTERVIEW
+Gate security, information desk staff, visiting parents, delivery riders, new
+students.
+PROTOTYPE / MVP
+Prototype route aid tested by real first-time navigators completing a real
+errand.
+TOOLS
+Canva signage mock-ups, Figma, printed prototypes.
+EXPECTED IMPACT
+Fewer late arrivals and interruptions, calmer event days, better visitor
+experience.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+16
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 17 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P11 · Far From Home
+The International Student Experience at LPU
+Domain International students; inclusion
+Diﬀiculty Challenging
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+International students navigate language gaps, unfamiliar food,
+documentation cycles, banking/SIM hurdles and social isolation with
+support that is well-meaning but generic.
+BACKGROUND &
+CONTEXT
+LPU hosts one of India’s largest international student communities across
+dozens of countries; needs differ sharply by region, diet and prior
+exposure to India.
+WHY IT MATTERS
+These students carry the highest adjustment burden on campus, and their
+experience shapes LPU’s global reputation and community richness.
+TARGET USERS
+International students (multiple regions), international affairs oﬀice,
+hostel staff, mess planners, peer buddies.
+DESIGN CHALLENGE (HMW)
+How might we help an international student in their first semester handle daily-life friction and
+build genuine local connection?
+EXPECTED
+OUTCOMES
+A segmented picture of international-student pain points; a tested support
+concept for one high-impact segment.
+POSSIBLE
+DIRECTIONS
+Peer-buddy systems, multilingual how-to guides, food-navigation aids,
+document-cycle checklists, community-mixing formats. Consent and
+cultural sensitivity are mandatory.
+RESEARCH
+REQUIRED
+8+ interviews across regions and years, 2 staff interviews (international
+oﬀice, hostel), observation at key touchpoints (mess, documentation
+desks).
+PEOPLE TO
+INTERVIEW
+International students junior/senior, international affairs staff, wardens of
+international hostels, buddy-program volunteers.
+PROTOTYPE / MVP
+Prototype of the chosen support concept tested with international students
+from 2+ regions.
+TOOLS
+Google Forms (multilingual), Figma, Canva.
+EXPECTED IMPACT
+Faster settling-in, less isolation, stronger cross-cultural community.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+17
+
+
+=== PAGE 18 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P12 · The Ramp That Ends at a Step
+Accessible Movement Across Campus
+Domain Accessibility and inclusion
+Diﬀiculty Challenging
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Routes that are accessible on paper break in practice — ramps ending at
+kerbs, locked lifts, distant accessible entrances — forcing detours,
+dependence and missed classes.
+BACKGROUND &
+CONTEXT
+Accessibility on a large legacy campus is uneven; temporary injuries (a
+fractured leg during sports week) put ordinary students into the same
+constraint set every semester.
+WHY IT MATTERS
+Access to class is a baseline right; designs that fix it also help everyone
+hauling luggage, equipment or event materials (the curb-cut effect).
+TARGET USERS
+Students/staff with permanent, temporary (injury) and situational (heavy
+equipment) mobility constraints; estate oﬀice; security.
+DESIGN CHALLENGE (HMW)
+How might we make the journey from hostel to classroom reliably barrier-free for a student with a
+mobility constraint?
+EXPECTED
+OUTCOMES
+An audited barrier map of 2–3 key routes; a tested aid (route guidance,
+reporting or fix-prioritisation) grounded in real journeys.
+POSSIBLE
+DIRECTIONS
+Accessible-route maps, barrier-reporting flows, lift-availability signals,
+priority-fix dashboards for estate teams. Use the Persona Spectrum; never
+frame as charity.
+RESEARCH
+REQUIRED
+Route audits with measurements/photos, 5+ interviews across
+permanent/temporary/situational constraints, 2 staff interviews (estate,
+security).
+PEOPLE TO
+INTERVIEW
+Students with mobility constraints, students recovering from injury, estate
+oﬀice engineers, lift operators/guards.
+PROTOTYPE / MVP
+Prototype tested by shadowing/accompanying a user with a real or
+simulated constraint along a real route.
+TOOLS
+Route audits, photo documentation, Figma.
+EXPECTED IMPACT
+Independent, predictable access; a reusable barrier map for the estate
+oﬀice.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+18
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 19 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P13 · Exam Week Without the Crash
+Routines, Sleep and Stress Load
+Domain Student well-being (behavioural, strictly non-medical)
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+During MTT/ETT weeks, students’ meal, hydration and sleep routines
+collapse under deadline pressure, degrading the very performance they
+are sacrificing for.
+BACKGROUND &
+CONTEXT
+This is a behavioural-design problem — schedules, environments and
+social norms during exam weeks push routines out; it is explicitly NOT a
+clinical or mental-health diagnosis project.
+WHY IT MATTERS
+Routine collapse is near-universal, self-reinforcing and directly linked to
+exam performance and misery; small environmental nudges can matter at
+scale.
+TARGET USERS
+Students in exam weeks, roommates, mess/canteen operators, mentors.
+DESIGN CHALLENGE (HMW)
+How might we help a student keep basic eating, hydration and sleep routines intact through an
+exam week?
+EXPECTED
+OUTCOMES
+Evidence on which routines break first and what triggers the break; a
+tested nudge or aid, with no medical claims.
+POSSIBLE
+DIRECTIONS
+Routine-anchor nudges, study-break norms in hostels, exam-week mess
+timing tweaks, peer-accountability formats. Stay firmly on the
+everyday-routine side.
+RESEARCH
+REQUIRED
+7-day diary study with 6+ students, 8+ interviews, 1 mess-operator
+interview about exam-week patterns.
+PEOPLE TO
+INTERVIEW
+Students across years, hostel roommates, mess/canteen staff, faculty
+mentors.
+PROTOTYPE / MVP
+Prototype of the nudge/aid trialled by students across one assessment
+week.
+TOOLS
+Diary studies, Google Forms, paper prototypes.
+EXPECTED IMPACT
+Steadier routines, less exam-week misery, transferable nudge patterns for
+the university.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+19
+
+
+=== PAGE 20 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P14 · Two Bins, One Bag
+Waste Segregation at Source
+Domain Sustainability; waste management
+Diﬀiculty Easy–Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Paired bins exist across campus but mixed waste is the norm, so
+housekeeping staff re-sort garbage by hand and recyclable value is lost.
+BACKGROUND &
+CONTEXT
+Segregation is a behaviour-design classic: signage, bin placement, social
+norms and the (in)visibility of what happens downstream all shape the
+two-second disposal decision.
+WHY IT MATTERS
+Manual re-sorting is an unpleasant, invisible labour burden on staff, and
+poor segregation undermines the university’s sustainability commitments.
+TARGET USERS
+Students, housekeeping staff, waste contractors, sustainability cell.
+DESIGN CHALLENGE (HMW)
+How might we make correct-bin disposal the effortless default for a student with waste in hand?
+EXPECTED
+OUTCOMES
+Baseline segregation accuracy at observed points; a tested intervention
+with before/after evidence.
+POSSIBLE
+DIRECTIONS
+Bin redesign/relabelling, placement changes, feedback displays,
+downstream-visibility campaigns. Housekeeping staff hold the ground
+truth — interview them first.
+RESEARCH
+REQUIRED
+Baseline audits at 3+ points, 6+ interviews including 3 housekeeping staff,
+1 contractor/sustainability-cell interview.
+PEOPLE TO
+INTERVIEW
+Housekeeping staff, waste contractor, sustainability cell, students at
+disposal points.
+PROTOTYPE / MVP
+Modified bin/signage setup piloted at 1–2 locations with measured
+accuracy change.
+TOOLS
+Observation tallies, Canva, physical prototypes.
+EXPECTED IMPACT
+Measurably cleaner streams, reduced manual re-sorting, visible
+sustainability progress.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+20
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 21 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P15 · Lights On, Nobody Home
+Energy Waste in Blocks and Hostels
+Domain Energy conservation; sustainability
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Lights, fans and ACs run in empty classrooms and common rooms because
+switching off is nobody’s job and nobody sees the cost.
+BACKGROUND &
+CONTEXT
+Ownership of the last-person-out moment is diffuse; switch layouts are
+confusing, and consumption feedback never reaches the people flipping
+(or not flipping) the switches.
+WHY IT MATTERS
+Energy waste is a large, continuous, measurable cost and a visible
+contradiction of campus sustainability goals — and it is a pure
+behaviour+systems design problem.
+TARGET USERS
+Students, faculty, electricians, estate/energy oﬀice, hostel wardens.
+DESIGN CHALLENGE (HMW)
+How might we make switching off the natural, visible default when a room empties?
+EXPECTED
+OUTCOMES
+Observed waste baseline for selected rooms; a tested behavioural or
+informational intervention with before/after measurement.
+POSSIBLE
+DIRECTIONS
+Switch labelling/mapping, last-out checklists, consumption feedback
+displays, class-schedule-linked norms. Measure baseline before claiming
+impact.
+RESEARCH
+REQUIRED
+Occupancy-vs-usage audits over a week, 6+ interviews (students, faculty,
+electrician, estate oﬀice).
+PEOPLE TO
+INTERVIEW
+Estate oﬀice engineer, electricians, faculty using the rooms, hostellers
+about common areas.
+PROTOTYPE / MVP
+Intervention piloted in 2–3 rooms with measured occupancy-vs-usage
+change.
+TOOLS
+Observation logs, Canva, paper/physical prototypes.
+EXPECTED IMPACT
+Measurable usage reduction in pilot rooms, replicable pattern for the estate
+oﬀice.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+21
+
+
+=== PAGE 22 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P16 · The Empty Bottle Problem
+Drinking Water Access and Refill Behaviour
+Domain Water management; campus facilities
+Diﬀiculty Easy
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Students can’t reliably find a working, clean, cold water point when they
+need one — driving packaged-water purchases, dehydration on hot days
+and clustering at a few known coolers.
+BACKGROUND &
+CONTEXT
+Water points vary in maintenance, temperature and findability; knowledge
+of the good ones is tribal, and maintenance status is invisible until you’re
+standing there.
+WHY IT MATTERS
+Hydration is a daily need for everyone on a hot-climate campus, and
+single-use bottle purchases have direct cost and waste consequences.
+TARGET USERS
+Students moving between blocks, sports players, facility staff maintaining
+coolers/ROs.
+DESIGN CHALLENGE (HMW)
+How might we help anyone on campus find a working water point quickly and trust its quality?
+EXPECTED
+OUTCOMES
+A mapped audit of water points with usage patterns; a tested findability or
+status-visibility concept.
+POSSIBLE
+DIRECTIONS
+Water-point maps, status indicators, maintenance-reporting loops,
+refill-culture campaigns.
+RESEARCH
+REQUIRED
+Audit of 15+ water points, usage observation at peaks, 8+ interviews
+including facility staff.
+PEOPLE TO
+INTERVIEW
+Facility maintenance staff, sports players, day scholars, hostellers.
+PROTOTYPE / MVP
+Prototype map/status aid tested by students completing real refill tasks.
+TOOLS
+Audit spreadsheets, Canva, Figma.
+EXPECTED IMPACT
+Better hydration access, fewer packaged bottles, targeted maintenance.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+22
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 23 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P17 · Too Many Posters, Too Little Signal
+Campus Event Discovery and Clash Management
+Domain Event management; student engagement
+Diﬀiculty Easy–Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Events reach students through poster walls and forwarded messages;
+students miss events they’d love, organisers fight for attention, and major
+events clash on the same evenings.
+BACKGROUND &
+CONTEXT
+Dozens of clubs and departments run events weekly; discovery is
+broadcast-shaped while attendance decisions are interest- and
+schedule-shaped, and no shared calendar prevents clashes.
+WHY IT MATTERS
+Events are where engagement, skills and belonging happen; broken
+discovery wastes organiser effort and student opportunity alike.
+TARGET USERS
+Students choosing events, club organisers, venue/approval administrators.
+DESIGN CHALLENGE (HMW)
+How might we connect a student with the events they’d actually value — and help organisers find
+their audience without shouting?
+EXPECTED
+OUTCOMES
+Evidence on how attendance decisions are really made; a tested discovery
+or scheduling concept.
+POSSIBLE
+DIRECTIONS
+Interest-based digests, unified event calendars, clash-check flows for
+organisers, post-event feedback loops.
+RESEARCH
+REQUIRED
+8+ student interviews on recent attend/skip decisions, 3 organiser
+interviews, 1 admin interview on venue approvals.
+PEOPLE TO
+INTERVIEW
+Club presidents, event coordinators, Division of Student Affairs staff,
+students across interest profiles.
+PROTOTYPE / MVP
+Prototype discovery feed/calendar tested with students and 2+ club
+organisers.
+TOOLS
+Google Forms, Figma, Canva.
+EXPECTED IMPACT
+Higher relevant attendance, fewer clashes, better organiser ROI.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+23
+
+
+=== PAGE 24 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P18 · Ghost Members and Burnout Leads
+Club Contribution and Recruitment
+Domain Clubs and societies; student engagement
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Clubs recruit in a September frenzy, then work concentrates in a few
+burnt-out leads while most members drift; students choosing clubs can’t
+see which ones actually deliver the experience they promise.
+BACKGROUND &
+CONTEXT
+Recruitment is pitch-shaped, contribution is invisible, and there is no
+feedback loop from member experience back to recruitment claims.
+WHY IT MATTERS
+Clubs are the main vehicle for skills and belonging outside class; broken
+contribution dynamics waste both leads’ health and members’ semesters.
+TARGET USERS
+Club leads, active members, ghost members, faculty coordinators, students
+choosing clubs.
+DESIGN CHALLENGE (HMW)
+How might we help clubs turn joiners into contributors — and help students pick clubs whose
+reality matches the pitch?
+EXPECTED
+OUTCOMES
+Evidence on why members disengage; a tested concept improving
+contribution visibility or recruitment honesty.
+POSSIBLE
+DIRECTIONS
+Contribution ledgers, starter-task onboarding for new members, honest
+club scorecards, role rotation formats.
+RESEARCH
+REQUIRED
+10+ interviews (leads, active members, ghost members, coordinators)
+across 3+ clubs, survey on joining motivations vs experience.
+PEOPLE TO
+INTERVIEW
+Club presidents and vice-leads, dormant members, faculty coordinators,
+Division of Student Affairs.
+PROTOTYPE / MVP
+Prototype tested inside 1–2 real clubs across a recruitment or project cycle
+slice.
+TOOLS
+Google Forms, Notion/Docs, Figma.
+EXPECTED IMPACT
+Healthier contribution spread, less lead burnout, better club–student
+matching.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+24
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 25 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P19 · Courts After Dark
+Sports Facility Access, Booking and Utilisation
+Domain Sports and fitness
+Diﬀiculty Easy–Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Casual players struggle to know when courts, grounds and gym slots are
+free or how to book them fairly, so prime facilities sit locked or
+monopolised while demand goes unmet.
+BACKGROUND &
+CONTEXT
+Access rules mix formal booking, informal occupation and gatekeeping;
+equipment borrowing adds another opaque layer. Peak demand
+(evenings) collides with maintenance and team practice windows.
+WHY IT MATTERS
+Sport is the most accessible well-being infrastructure on campus; friction at
+the booking layer quietly excludes exactly the casual players who benefit
+most.
+TARGET USERS
+Casual players, team players, sports department staff, equipment-room
+keepers.
+DESIGN CHALLENGE (HMW)
+How might we make finding and fairly booking a place to play tonight as easy as deciding to play?
+EXPECTED
+OUTCOMES
+Utilisation and access evidence for 3+ facilities; a tested discovery/booking
+concept.
+POSSIBLE
+DIRECTIONS
+Slot-visibility boards, fair-booking flows, pickup-game matchmaking,
+equipment checkout tracking.
+RESEARCH
+REQUIRED
+Utilisation observation across a week, 8+ interviews (casual players, team
+captains, sports staff).
+PEOPLE TO
+INTERVIEW
+Sports department staff, coaches, team captains, casual players,
+equipment-room keepers.
+PROTOTYPE / MVP
+Prototype booking/discovery flow tested with casual and team players at a
+real facility.
+TOOLS
+Observation logs, Google Forms, Figma.
+EXPECTED IMPACT
+Higher facility utilisation, fairer access, more students playing.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+25
+
+
+=== PAGE 26 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P20 · Fifteen Minutes, One Samosa
+Canteen and Food-Court Peak-Hour Ordering
+Domain Canteens and food outlets
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+In short class breaks, food-court counters drown: unclear queues, shouted
+orders, long payment fumbles — students give up or arrive late to class,
+and vendors lose sales they can see walking away.
+BACKGROUND &
+CONTEXT
+Unlike messes, food outlets are competing small businesses; each has its
+own ordering quirks, and peak windows are brutally short and
+synchronized with the academic timetable.
+WHY IT MATTERS
+This is daily friction for huge numbers of students AND a real revenue
+problem for small vendors — a two-sided design opportunity where
+vendor economics decide adoption.
+TARGET USERS
+Students with short breaks, canteen owners/staff, delivery-collection
+crowds.
+DESIGN CHALLENGE (HMW)
+How might we help a student get served within a short break while helping the vendor serve more
+customers calmly?
+EXPECTED
+OUTCOMES
+Peak-window throughput evidence for 2+ outlets; a tested
+ordering/queueing concept the vendor would actually adopt.
+POSSIBLE
+DIRECTIONS
+Pre-order pickup windows, token systems, menu-board redesign,
+payment-flow tweaks, queue re-layout. The vendor’s workflow is the
+design subject too.
+RESEARCH
+REQUIRED
+Throughput observation at 2+ outlets across peaks, 6+ student interviews,
+2+ vendor interviews covering economics.
+PEOPLE TO
+INTERVIEW
+Canteen owners, counter staff, students with back-to-back classes.
+PROTOTYPE / MVP
+Prototype (e.g., token/pre-order flow) piloted with one willing outlet at a
+real peak.
+TOOLS
+Observation counts, paper prototypes, Figma.
+EXPECTED IMPACT
+More students fed per break, higher vendor throughput, calmer counters.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+26
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 27 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P21 · Laundry Day Roulette
+Hostel Laundry Services and Clothes Care
+Domain Hostel life; campus services
+Diﬀiculty Easy
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Hostellers face uncertain turnaround, mixed-up or damaged clothes and
+opaque schedules from laundry services, with no low-effort recourse when
+things go wrong.
+BACKGROUND &
+CONTEXT
+Laundry runs on batch cycles and tagging systems students never see;
+disputes are memory-vs-memory; peak loads (weekends, season changes)
+overwhelm capacity predictably.
+WHY IT MATTERS
+It is a weekly, universal hosteller need where small process transparency
+could remove a recurring source of loss and conflict.
+TARGET USERS
+Hostellers, laundry service staff, wardens handling disputes.
+DESIGN CHALLENGE (HMW)
+How might we make hostel laundry predictable and accountable for both the student and the ser-
+vice?
+EXPECTED
+OUTCOMES
+A mapped laundry journey with failure points; a tested transparency or
+tracking concept.
+POSSIBLE
+DIRECTIONS
+Batch-status visibility, simple tagging/verification steps, dispute-log flows,
+peak-load smoothing incentives.
+RESEARCH
+REQUIRED
+Follow 3 laundry cycles end-to-end, 8+ hosteller interviews, 2 service-staff
+interviews.
+PEOPLE TO
+INTERVIEW
+Laundry operators, hostellers across blocks, wardens on dispute handling.
+PROTOTYPE / MVP
+Prototype tracking/status flow trialled through 1–2 real laundry cycles.
+TOOLS
+Paper prototypes, Google Forms, Figma.
+EXPECTED IMPACT
+Fewer lost-clothes disputes, predictable turnaround, less warden
+arbitration.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+27
+
+
+=== PAGE 28 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P22 · Help at 2 A.M.
+Campus Emergency Help and Incident Reporting
+Domain Campus safety; emergency communication
+Diﬀiculty Challenging
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+In an urgent moment — a health scare, harassment, an accident at night —
+students are unsure whom to call, what number works, and how help will
+find them inside a vast campus.
+BACKGROUND &
+CONTEXT
+Help channels exist (security, wardens, health centre) but their
+discoverability at the moment of need is untested; location description
+inside campus is hard under stress.
+WHY IT MATTERS
+Minutes matter in emergencies; uncertainty about the first step is itself a
+safety failure. Note: safety-critical context limits what an MVP may claim
+— prototypes must be tested only in simulations.
+TARGET USERS
+Students in urgent situations, security control room, wardens,
+first-aid/ambulance providers.
+DESIGN CHALLENGE (HMW)
+How might we ensure any student instantly knows the right first step in an emergency — and that
+help can find them fast?
+EXPECTED
+OUTCOMES
+Evidence on current awareness and response paths; a tested
+awareness/location-communication aid (simulation-tested only, with
+explicit ethical limits).
+POSSIBLE
+DIRECTIONS
+One-number awareness artefacts, hostel-room emergency cards,
+location-code systems for buildings, escalation clarity for wardens. No
+claims of guaranteed response.
+RESEARCH
+REQUIRED
+Awareness survey (30+), 8+ interviews including security control room
+and warden, walkthrough of 2 past incident stories (anonymised).
+PEOPLE TO
+INTERVIEW
+Security control-room staff, wardens, health-centre staff, students who
+experienced incidents (with care and consent).
+PROTOTYPE / MVP
+Awareness/location aid tested via role-played scenarios with students and
+reviewed by security staff — never in a real emergency.
+TOOLS
+Canva, printed artefacts, Figma; scenario simulations.
+EXPECTED IMPACT
+Faster correct first steps, better location communication, reviewed
+escalation clarity.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+28
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 29 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P23 · Stuck at Question Three
+Peer Doubt Resolution Outside the Classroom
+Domain Academic experience; peer learning
+Diﬀiculty Easy–Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+A student stuck on a concept at 11 p.m. has only chaotic class groups
+where doubts sink without answers, while capable peers who enjoy
+explaining have no lightweight way to be found.
+BACKGROUND &
+CONTEXT
+Peer explanation is proven to help both sides, but current channels reward
+noise over help; hostel proximity is an untapped asset for micro-help.
+WHY IT MATTERS
+Unresolved small doubts compound into exam failure; the supply of peer
+help exists and is simply unrouted.
+TARGET USERS
+Students stuck on coursework, capable peer explainers, CRs, faculty who
+see repeated doubts.
+DESIGN CHALLENGE (HMW)
+How might we connect a stuck student with a willing peer explainer within hours, not days?
+EXPECTED
+OUTCOMES
+Evidence on where doubts currently die; a tested matching or channel
+concept.
+POSSIBLE
+DIRECTIONS
+Course-wise helper boards, doubt-triage formats in class groups, hostel
+study-corner norms, recognition for helpers.
+RESEARCH
+REQUIRED
+8+ interviews (stuck students, natural helpers, CRs), audit of doubt
+threads in 2 class groups (anonymised), 1 faculty interview.
+PEOPLE TO
+INTERVIEW
+CRs, students across performance bands, hostel study groups, faculty on
+repeated doubts.
+PROTOTYPE / MVP
+Prototype matching/triage flow trialled in 1–2 real courses for a week.
+TOOLS
+Google Forms, Figma, existing chat platforms for mock flows.
+EXPECTED IMPACT
+Faster unblocking, recognised helpers, less exam-week panic.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+29
+
+
+=== PAGE 30 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P24 · Is This Internship Real?
+Discovering and Vetting Off-Campus Internships
+Domain Internship experience; career services
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Students hunting off-campus internships wade through spam,
+fee-charging scams and ghost listings with no trusted way to verify a
+company or learn from seniors’ actual experiences.
+BACKGROUND &
+CONTEXT
+Genuine internship discovery happens through scattered senior stories;
+scam patterns (registration fees, instant offers) recur every cycle and keep
+catching first-timers.
+WHY IT MATTERS
+A fake internship costs money, a semester’s opportunity and confidence;
+verified experience-sharing is a solvable information problem.
+TARGET USERS
+Second/third-year students seeking internships, seniors with internship
+history, T&P cell, students burnt by fake offers.
+DESIGN CHALLENGE (HMW)
+How might we help a student judge quickly whether an internship opportunity is real and worth
+it?
+EXPECTED
+OUTCOMES
+A catalogue of real scam/ghost patterns from evidence; a tested vetting aid
+or experience-repository concept.
+POSSIBLE
+DIRECTIONS
+Red-flag checklists, senior experience banks, company-verification
+walkthroughs, T&P-endorsed channels.
+RESEARCH
+REQUIRED
+10+ interviews (searchers, seniors with good/bad experiences, T&P staff),
+collection of 10+ real listing examples (anonymised).
+PEOPLE TO
+INTERVIEW
+T&P cell staff, seniors with internship history, students currently searching,
+anyone who encountered a scam.
+PROTOTYPE / MVP
+Prototype vetting checklist/repository tested with students mid-search.
+TOOLS
+Google Forms, Notion/Docs, Figma.
+EXPECTED IMPACT
+Fewer scam victims, faster credible discovery, reusable red-flag literacy.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+30
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 31 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P25 · Skills for Hire, Campus Edition
+Student Freelancing and Micro-Gigs
+Domain Freelancing / entrepreneurship; innovation ecosystem
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Students with sellable skills and students/clubs needing exactly those
+skills fail to find each other on the same campus — work goes to outsiders
+or doesn’t happen, and freelancers can’t build portfolios.
+BACKGROUND &
+CONTEXT
+Informal gig exchange happens in personal networks; pricing, trust and
+delivery expectations are all unmanaged, causing disputes and
+underpricing.
+WHY IT MATTERS
+Campus gigs are the safest first market a student entrepreneur will ever
+have; unlocking it builds portfolios, income and the university’s innovation
+culture.
+TARGET USERS
+Student freelancers (design, code, editing, tutoring, photography),
+student/club clients, startup-cell mentors.
+DESIGN CHALLENGE (HMW)
+How might we help a student with a skill find campus work — and a campus client find reliable
+student talent — with fair expectations on both sides?
+EXPECTED
+OUTCOMES
+Evidence on how gigs currently start, succeed and fail; a tested
+matching/trust concept.
+POSSIBLE
+DIRECTIONS
+Skill directories, gig boards with scope templates, portfolio showcases,
+club–freelancer pipelines, fair-price guides.
+RESEARCH
+REQUIRED
+10+ interviews (freelancers, past clients, club treasurers, startup-cell
+mentor), survey of skills supply/demand.
+PEOPLE TO
+INTERVIEW
+Student freelancers, club event teams, startup-cell/incubation staff,
+students who hired peers.
+PROTOTYPE / MVP
+Prototype directory/board tested by matching 2–3 real micro-gigs end to
+end.
+TOOLS
+Google Forms, Notion/Docs, Figma.
+EXPECTED IMPACT
+More completed campus gigs, portfolio growth, stronger entrepreneurship
+culture.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+School of Computer Science & Engineering · Lovely Professional University
+31
+
+
+=== PAGE 32 ===
+2 · The 26 Projects
+INT335 Design Thinking
+P26 · One Student, Seven Portals
+Navigating LPU’s Digital Services
+Domain Smart campus; digital student services
+Diﬀiculty Moderate
+Duration: Full semester — active work Weeks 2–14, with no project work in Week 8 (Mid-Term Exams). About 5–6 focused hours per
+week per member.
+PROBLEM
+STATEMENT
+Everyday tasks — checking attendance, paying a fine, booking a slot,
+raising a request — send students bouncing across UMS modules, apps
+and notice PDFs, with the path known only through senior folklore.
+BACKGROUND &
+CONTEXT
+The digital estate grew service by service; each works, but the student-side
+journey across them was never designed as one experience. Help-desk
+queues absorb the confusion.
+WHY IT MATTERS
+Digital friction taxes every student weekly and floods help desks with
+questions that better journey design would erase. (Teams redesign
+journeys and propose flows — no access to real systems is expected.)
+TARGET USERS
+All students (especially first-years), help-desk staff, parents using portals
+remotely.
+DESIGN CHALLENGE (HMW)
+How might we let a student complete a common multi-step university task without knowing which
+portal owns which step?
+EXPECTED
+OUTCOMES
+Journey maps of 3 high-frequency tasks with failure points; a tested
+navigation/guidance concept.
+POSSIBLE
+DIRECTIONS
+Task-first guide layers (’I want to...’), unified checklists, help-desk
+deflection FAQs, journey redesign proposals for one task.
+RESEARCH
+REQUIRED
+Task shadowing with 6+ students (think-aloud), 8+ interviews, 1
+help-desk interview on top query categories.
+PEOPLE TO
+INTERVIEW
+Help-desk staff, first-years and seniors, parents who use portals, CRs.
+PROTOTYPE / MVP
+Clickable task-first navigation prototype tested on students completing 3
+real tasks.
+TOOLS
+Figma, Google Forms; journey mapping tools (FigJam/Miro).
+EXPECTED IMPACT
+Faster task completion, fewer help-desk queries, a template for
+journey-first service design.
+KEY DELIVERABLES
+Empathy evidence pack (interviews, observations, survey), empathy map,
+persona, POV + HMW, idea log + screening matrix, prototype (evolving
+fidelity), test plan + feedback capture matrix, iteration record, final report,
+presentation, working demo.
+32
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 33 ===
+INT335 Design Thinking
+2 · The 26 Projects
+P27 · Open Track
+Team-Proposed Problem
+A
+team
+may
+propose
+any
+LPU-ecosystem
+problem
+space
+not
+listed
+above,
+pro-
+vided it passes all five questions in Section 1 and is approved in writing at Check-
+point 1.
+The proposal must name the specific users,
+the field site,
+and the ev-
+idence
+the
+team
+will
+gather
+—
+and
+must
+not
+name
+a
+technology
+or
+solution.
+MUST STATE
+the specific user group, the reachable field site, the evidence the team will
+gather, and the answers to the five questions.
+MUST NOT STATE
+any technology, product, application or solution.
+APPROVED BY
+the mentor in writing at Checkpoint 1; one revision is allowed within a
+week of rejection.
+School of Computer Science & Engineering · Lovely Professional University
+33
+
+
+=== PAGE 34 ===
+3 · The Five Stages
+INT335 Design Thinking
+3
+The Five Stages Every Team Follows
+Every team follows the same six steps. You do not have to finish one step before touching the next. If
+something you learn later proves you wrong, go back and fix it. Going back is normal. Write down
+when you went back and why — you get marks for that, not fewer.
+Stage 1 — Empathize (Weeks 3–5)
+What you are doing: finding out how people really behave, not how you think they behave.
+“Users” means everyone who touches the problem. If your project is about the mess queue,
+the students in the line are users — but so is the person serving the food, and so is the manager
+who decides the timings. Talk to all of them.
+I Stakeholder map — a simple chart of who is involved: who suffers, who decides, who does
+the work.
+I User interviews — talk to people one by one. Ask open questions. Let them speak in what-
+ever language they are comfortable in. Write down their exact words.
+I Field observation — go and watch the real place at the real busy time. Use AEIOU to guide
+you: Activities, Environments, Interactions, Objects, Users. Keep what you saw separate
+from what you think it means.
+I Survey — only after your interviews. Interviews tell you what to ask; a survey tells you how
+common it is. Never start with a survey.
+I Empathy map — what your users say, think, do and feel.
+I Journey map — the steps a user goes through today, and how they feel at each step.
+You must have: 8 interviews from at least 2 different groups of people (5 is the absolute
+minimum), 2 observation visits at busy times, a survey with 30+ replies if your project needs
+one, an empathy map, and a stakeholder map. Use fake names for everyone.
+Stage 2 — Define (Weeks 5–6)
+What you are doing: turning a pile of messy notes into one clear problem.
+I Grouping your findings — put similar notes together. Look for patterns, for things people
+disagreed about, and for anything that surprised you.
+I Persona — one made-up person who stands for a real group you interviewed. Every detail
+must come from your notes, not your imagination.
+I POV statement (Point of View) — fill in this sentence:
+[This specific user] needs [what they need] because [what you learned].
+The middle part is a need, not a feature. “Needs to know when the next shuttle leaves” is a
+need. “Needs an app” is not.
+I Problem statement — one clear sentence, with no solution inside it.
+I HMW questions (How Might We) — write 3 to 5, then pick one. For example: How might we
+help hostellers know how long the queue is before they walk to the mess?
+You must have: 1–2 personas, 1 POV statement you can trace back to real evidence, and 1
+main HMW question approved at Checkpoint 3.
+34
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 35 ===
+INT335 Design Thinking
+3 · The Five Stages
+Stage 3 — Ideate (Weeks 6–7)
+What you are doing: coming up with many ideas before choosing one.
+Your first idea is a guess, not an answer. Teams that pick their idea in week one almost always
+lose marks.
+I Brainstorming — say every idea out loud and write all of them down. Do not judge any of
+them yet; judging comes later.
+I Crazy 8s — fold a paper into 8 boxes and sketch 8 ideas in 8 minutes. It forces quantity.
+I Mind map — start from your HMW question and branch outwards.
+I SCAMPER — take an idea and change it: Substitute, Combine, Adapt, Modify, Put to another
+use, Eliminate, Reverse.
+I Grouping — put similar ideas together and give each group a name.
+I Screening matrix — a table for choosing. Write your criteria (like “easy to build” or “users
+will actually use it”) and decide how important each one is before you score any idea. Scor-
+ing first and setting the weights afterwards is cheating, and it is easy for us to spot.
+You must have: 30+ ideas using at least 3 different methods, ideas grouped into themes, a
+screening matrix, and a written reason for the idea you chose.
+Stage 4 — Prototype (Weeks 9–10)
+What you are doing: building something rough that a user can actually try.
+A prototype is not a finished product. It is the cheapest, fastest thing you can make that lets
+somebody test your idea. Paper is fine. Paper is often better.
+I Start rough — draw your screens on paper, or write a short script and act out the service.
+I User flow — a diagram of the path a user takes from start to finish.
+I Make it neat later — move to Figma or a tidier version only after people have tested the paper
+one.
+I MVP (Minimum Viable Product) — the smallest version that still tests the risky part of your
+idea. Write down which part it is testing.
+You must have: a rough prototype with at least 5 screens or steps, one improved version after
+that, and one page explaining what your MVP is testing.
+Stage 5 — Test (Weeks 11–12)
+What you are doing: giving your prototype to real users and keeping quiet.
+This is the hardest rule in the course: hand it over and say nothing. Do not explain how it works.
+Do not help when they get stuck. Watch what they do. If you have to explain it, that itself is
+your finding.
+I Test plan — what task will you give the user, who will you test with, and what will tell you
+it worked.
+I Feedback Capture Matrix — a box divided in four: what they liked, what they criticised, what
+they asked, and new ideas they gave you. Fill one for every session.
+I Issue list — everything that went wrong, marked serious, medium or small.
+I Change it — fix the serious problems and write down which piece of feedback caused each
+School of Computer Science & Engineering · Lovely Professional University
+35
+
+
+=== PAGE 36 ===
+3 · The Five Stages
+INT335 Design Thinking
+fix.
+I Test again — show the fixed version to at least 2 more users.
+You must have: 5+ people who tested it, filled feedback matrices, an issue list with severity
+marked, 1 documented change, and a re-test.
+Stage 6 — Final Solution & Impact (Weeks 13–14)
+What you are doing: finishing the work and telling the story honestly.
+I Final prototype — what it looks like now, and what is still broken. Saying what is still broken
+is a strength here.
+I Future journey map — how the user’s experience looks after your solution.
+I Impact — who is better off, by how much, and how you would measure it. Also answer this:
+what happens if nobody does anything at all? Your solution has to beat that.
+I Limitations — what you could not solve. Every real project has some.
+I NABC — a quick summary format: the Need, your Approach, the Benefit, and the Compe-
+tition (what else could solve this).
+You must have: final prototype, impact analysis, limitations, future scope, full report and
+presentation.
+36
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 37 ===
+INT335 Design Thinking
+4 · What To Do, Step by Step
+4
+What To Do, Step by Step
+This is the full list of steps from start to finish. “What you must show” means something your mentor
+can open and look at — a photo, a filled sheet, a written record. Saying “we did it” is not enough.
+1
+Make your team
+Form a team of 3–4. Give
+everyone a role. Agree how
+you will work.
+Team charter with
+roles
+Google Docs
+Wk 1–2
+2
+Pick a project
+Shortlist 3 projects. Check
+the five questions in Section 1.
+Register one.
+Signed registration
+sheet
+This book
+Wk 2–3
+3
+Learn the
+background
+Read about the topic. Write
+down what you assume is
+true.
+Assumption list;
+stakeholder map
+Docs, FigJam
+Wk 3
+4
+Get ready to
+interview
+Write your questions and
+your consent script. Try it on
+one person first.
+Interview guide +
+consent script
+Docs
+Wk 3
+5
+Interview people
+Talk to 8+ people from 2+
+groups. Write their exact
+words.
+Interview records
+(fake names)
+Phone notes, Docs
+Wk 4–5
+6
+Go and watch
+Visit the real place twice, at
+busy times. Use AEIOU.
+Field notes + photos
+AEIOU sheet
+Wk 4–5
+7
+Survey (if
+needed)
+Turn what you heard into
+numbers. Get 30+ replies.
+Survey + summary
+Google Forms
+Wk 5
+8
+Empathy map
+Write what users say, think,
+do and feel.
+Empathy map
+FigJam, Canva
+Wk 5
+9
+Persona
+Build 1–2 characters based
+only on your notes.
+Persona sheet
+Canva, Figma
+Wk 5–6
+10
+Journey map
+Draw the user’s steps today,
+with their feelings.
+Journey map
+FigJam, Miro
+Wk 6
+11
+Define the
+problem
+Group your findings. Write
+your POV and problem
+statement.
+POV + problem
+statement
+Docs
+Wk 6
+12
+Write your
+HMW
+Write 3–5 How Might We
+questions. Pick one.
+HMW set + your
+choice
+Docs
+Wk 6
+13
+Think of ideas
+30+ ideas using
+brainstorming, Crazy 8s,
+SCAMPER or mind maps.
+Idea log + photos
+Paper, FigJam
+Wk 7
+14
+Choose one idea
+Group the ideas. Score them
+in a matrix. Set the weights
+first.
+Matrix + your reason
+Sheets
+Wk 7
+15
+Build a rough
+version
+Paper prototype of the main
+path, 5+ screens or steps.
+Prototype photos +
+flow
+Paper, Figma
+Wk 9–10
+16
+Test it
+5+ users try it. You stay
+silent and watch.
+Test plan, logs,
+feedback matrix
+FCM sheet
+Wk 11
+#
+Step
+What you do
+What you must show
+Tools
+When
+Continued on next page
+School of Computer Science & Engineering · Lovely Professional University
+37
+
+
+=== PAGE 38 ===
+4 · What To Do, Step by Step
+INT335 Design Thinking
+(Continued)
+17
+Fix it
+Mark issues
+serious/medium/small.
+Change the design. Note
+why.
+Before-and-after
+record
+Docs, Figma
+Wk 11–12
+18
+Test the fixes
+Make a neater version if
+needed. Show it to 2+ more
+users.
+MVP page + re-test
+notes
+Figma
+Wk 12
+19
+Write it up
+Impact, limitations, future
+scope. Put the report
+together.
+Final report (Section
+13)
+Docs
+Wk 13
+20
+Present it
+Make your slides. Practise
+the demo. Prepare for your
+viva.
+Slides + live demo
+Slides, Canva
+Wk 13–14
+#
+Step
+What you do
+What you must show
+Tools
+When
+38
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 39 ===
+INT335 Design Thinking
+5 · Your Semester Timetable
+5
+Your Semester Timetable (14 Weeks)
+The semester runs for 14 weeks. Week 8 is Mid-Term Exams — no project work is expected in that
+week. That leaves 13 working weeks, so the plan below is tighter than it looks. Four of the seven
+checkpoints fall before the exams.
+The weeks marked
+CP are checkpoints. A checkpoint is a gate: if you have not cleared CP2,
+your CP3 cannot be marked. This is why you cannot leave the project until the last week — the
+timetable makes that impossible.
+Where you record your progress
+You submit every checkpoint on one Google Form:
+INT335 Design Thinking — Project Checkpoint Submission
+forms.gle/3whaWAWZ3s6otVJ3A
+Scan the code or open the link. Fill your team details, pick which checkpoint you
+are submitting, and answer only that checkpoint’s questions. Submit once for each
+checkpoint, seven times in the semester.
+1
+Start
+Course introduction; read this
+book; look through the projects
+—
+—
+2
+Start
+Make your team; shortlist 3 projects;
+check you can reach the users
+Team charter
+—
+3
+Empathize
+Register; write interview questions
+and consent script; try one
+interview
+Signed registration
+sheet
+CP1 Project
+approval
+4
+Empathize
+First 4+ interviews; first
+observation visit
+Interview records
+—
+5
+Empathize
+Interviews up to 8+; second visit;
+survey; empathy map
+Empathy evidence
+CP2 Empathy
+research
+6
+Define
+Group findings; persona; journey
+map; POV; HMW
+POV + main HMW
+CP3 Problem
+definition
+7
+Ideate
+30+ ideas; group them; score the
+matrix; choose one and say why
+Idea log + matrix +
+chosen idea
+CP4 Ideas &
+selection
+8
+MID-TERM EXAMS — no project work this week
+9
+Prototype
+Paper prototype of the main path;
+storyboard; user flow
+Rough prototype
+—
+10
+Prototype
+Team walkthrough; fix broken
+steps; write test plan; line up your
+users
+Test plan + users lined
+up
+CP5 Prototype
+ready
+11
+Test
+Test with 5+ users; fill feedback
+matrices; mark issues by severity
+Test logs + issue list
+—
+12
+Test / Fix
+Change the design; better version;
+re-test with 2+ users
+Before-and-after +
+re-test proof
+CP6 Testing &
+fixes
+Week
+Stage
+What you do
+What you hand in
+Checkpoint
+Continued on next page
+School of Computer Science & Engineering · Lovely Professional University
+39
+
+
+=== PAGE 40 ===
+5 · Your Semester Timetable
+INT335 Design Thinking
+(Continued)
+13
+Finish
+Impact analysis; write the report;
+build the slides
+Final report
+—
+14
+Showcase
+Present; live demo; individual viva
+Slides + demo + viva
+CP7 Final
+showcase
+Week
+Stage
+What you do
+What you hand in
+Checkpoint
+PLAN AROUND THE EXAM WEEK
+Weeks 7 and 9 sit on either side of the Mid-Term Exams. Finish choosing your idea before
+the break — if you go into the exams without a chosen concept, you lose two weeks, not one,
+because you will spend Week 9 remembering where you were.
+The safest use of Week 8 is nothing at all. Rest, write your exams, and come back to a project
+that is already at a clean stopping point.
+IF YOUR MENTOR SAYS “REVISE”
+You get one week to fix it and submit again — with no marks lost. Just open the form, choose
+the same checkpoint, and tick “revised resubmission” at the top. But you cannot skip a check-
+point and catch up later.
+40
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 41 ===
+INT335 Design Thinking
+6 · Your Team
+6
+Your Team and Who Does What
+Teams have 3 or 4 members. Roles only decide who organises each part. They do not excuse any-
+one from the field work — every single member must go and talk to users, give ideas, and answer
+questions at the viva alone.
+1. Team Lead — keeps track of dates, sends the checkpoint submissions, talks to the mentor, and
+raises problems early.
+2. Research & Design Lead — makes sure the interviews are good, consent is taken properly, and
+the empathy work is done well.
+3. Prototype Lead — builds the prototype and sets up the testing sessions.
+4. Documentation Lead — keeps all the evidence organised and puts the report and slides to-
+gether.
+In a 3-member team, the Team Lead also handles documentation.
+What every single member must do
+I Do at least 2 interviews yourself, alone or with a teammate.
+I Come along to at least 1 observation visit.
+I Give ideas in every ideation session — put your initials next to them in the idea log.
+I Run or watch at least 1 testing session.
+I Write at least one part of the report, and speak in the final presentation.
+I Sign your contribution statement — and be ready to defend it at the viva.
+HOW YOUR PERSONAL MARK WORKS
+Your team gets one mark. Your personal mark can then go up or down by as much as 20%
+of it. That is decided from your signed contribution statement, whether you attended the
+checkpoints, whether your initials appear on the work, and a 2-minute viva.
+The easiest way to lose marks: not being able to explain your own team’s POV statement and
+why you picked your idea. Every member is asked this. Know the answer.
+School of Computer Science & Engineering · Lovely Professional University
+41
+
+
+=== PAGE 42 ===
+7 · Everything You Have To Submit
+INT335 Design Thinking
+7
+Everything You Have To Submit
+Compulsory — your submission is incomplete without these
+K Approved and signed registration sheet, with your first problem statement
+K Stakeholder map
+K Your interview questions and consent script
+K 8+ interview records, with fake names
+K 2+ observation records with photos
+K Empathy map and 1–2 personas
+K Journey map of how things work today
+K POV statement and final problem statement
+K Your main How Might We question, plus the others you considered
+K Idea log — 30+ ideas, 3+ methods, photos of the sessions
+K Screening matrix and a written reason for your choice
+K Photos or screens of your rough prototype
+K Test plan, 5+ test records, feedback capture matrices
+K Issue list with severity, and a before-and-after record of your changes
+K Final prototype with a page explaining what it does and why
+K Impact analysis, limitations and future scope
+K Final report (see Section 13) with signed contribution statements
+K Slides and a working demo
+Optional — these can lift a borderline grade
+K Survey with 30+ replies and analysis (compulsory only if your project entry says so)
+K Anti-persona — a user your solution is deliberately not for
+K Future-state journey map, or a service blueprint
+K A 2–3 minute video walkthrough of your prototype
+K NABC summary and a short elevator pitch
+K Proof that you actually tried it out on campus, with permission
+42
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 43 ===
+INT335 Design Thinking
+8 · How You Will Be Marked
+8
+How You Will Be Marked — 100 Marks
+Read this table before you start, not at the end. Notice where the marks actually are: 45 of them
+are for research and testing, and only 15 for the prototype itself. A simple solution backed by real
+evidence beats a beautiful one built on guesses — the marking scheme guarantees it.
+Understanding your
+users (15)
+8+ interviews from 2+
+groups; real quotes; what
+you saw kept separate from
+what you think; staff
+included
+5–7 interviews;
+mostly clean; one
+group thin
+5 interviews, one
+group only; opinions
+mixed into notes
+Under 5 interviews,
+or you never visited
+the place
+Quality of your
+research (15)
+Consent taken from
+everyone; complete field
+notes; survey built on what
+you heard; fake names used
+Consent taken; small
+gaps in the records
+Records patchy;
+consent informal
+Missing, unverifiable
+or made up (this
+also zeroes the row
+above)
+Defining the problem
+(10)
+POV names a specific user
+and a real need, and traces
+to your evidence; HMW well
+sized
+Clear POV; some
+HMWs too big or too
+small
+POV vague, or really
+a solution
+The problem is
+written as a solution
+Coming up with ideas
+(10)
+30+ ideas, 3+ methods,
+groups named, matrix
+weights set before scoring
+20–29 ideas; choice
+explained but not
+scored
+10–19 ideas; choice
+just stated
+One idea, kept from
+day one
+Your prototype (15)
+Tests a stated question; the
+main path works fully; made
+neat only after testing;
+features link back to user
+needs
+Testable; main path
+mostly works
+Screens exist but the
+path breaks
+Cannot be tested, or
+only described
+Testing and fixing (15)
+5+ users; you stayed silent;
+matrices complete; issues
+rated; every change traces to
+feedback; re-tested
+Tested; some changes
+explained
+Testing shallow, or
+you led the users
+No real testing, or
+“everyone liked it”
+Idea quality and
+practicality (10)
+Not obvious, comes from a
+real insight; you explain why
+it beats doing nothing, and
+who has to run it
+Sensible; practicality
+partly explained
+Generic; practicality
+just claimed
+Impossible to run, or
+ignores the staff who
+would run it
+Documentation (5)
+Report complete; honest
+about failures; evidence easy
+to find
+Complete, small gaps
+Sections thin,
+evidence hard to find
+Incomplete
+Presentation (3)
+Story built on evidence; live
+demo; on time
+Clear story; demo
+partial
+Reads off the slides;
+no demo
+Unprepared
+Viva and personal
+contribution (2)
+Every member explains the
+POV, the choice, and their
+own work
+Most members can
+Some cannot explain
+the basics
+Contribution
+statements do not
+hold up
+What we look at
+(marks)
+Excellent (90–100%)
+Good (70–89%)
+OK (50–69%)
+Weak (<50%)
+TWO THINGS THAT WILL COST YOU BADLY
+1. Making up research. Invented interviews, fake participants or made-up survey answers
+set the first two rows and the testing row to zero — that is 45 of 100 marks — and the case is
+reported as academic misconduct.
+2. Not doing your share. Your personal mark can drop by up to 20% below your team’s mark.
+School of Computer Science & Engineering · Lovely Professional University
+43
+
+
+=== PAGE 44 ===
+9 · The Minimum You Must Do
+INT335 Design Thinking
+9
+The Minimum You Must Do
+These are floors, not targets. Hitting exactly these numbers gets you “OK” in the marking table, not
+“Excellent”.
+Interviews
+At least 5. We expect 8+. From at least 2 different groups, including at least one staff
+member if your project has one.
+Observation visits
+At least 2, at the real busy times, with notes and photos taken with permission.
+Survey
+At least 30 replies — only if your project entry asks for one, and only after your
+interviews.
+Ideas
+At least 30, using at least 3 different methods, all written down.
+Prototype versions
+At least 2 — your first rough one, plus one changed because of user feedback.
+Testing
+At least 5 users the first time, plus 2 more to check your fixes.
+Evidence
+Every claim in your report must point to something in your appendix. If we cannot find
+it, it scores zero.
+What counts as a
+prototype
+Anything a user can actually try: paper screens, clickable wireframes, a physical model,
+or you acting out the service. Working code is welcome but never required — and it
+never makes up for weak research.
+Item
+The minimum
+44
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 45 ===
+INT335 Design Thinking
+10 · Tools You Can Use
+10
+Tools You Can Use
+You do not need to buy anything. Use whatever your team already knows — the tool never earns
+marks, the work does. Paper and a phone camera are enough for most of this project.
+Surveys
+Google Forms, Microsoft Forms
+Notes and writing
+Google Docs, Word, Notion
+Empathy maps and journey
+maps
+FigJam, Miro, Canva Whiteboard, or paper plus a camera
+Mind maps and ideas
+FigJam, Miro, XMind, or sticky notes on a wall
+Designing screens
+Figma (free), pen and paper, Excalidraw
+Clickable prototypes
+Figma, Canva, Marvel (free)
+Numbers and analysis
+Google Sheets, Excel
+Working together
+Google Drive, GitHub if you write code, WhatsApp or Teams
+Slides
+Google Slides, PowerPoint, Canva
+Video demo
+Your phone camera, OBS Studio, Clipchamp
+What for
+Free tools
+School of Computer Science & Engineering · Lovely Professional University
+45
+
+
+=== PAGE 46 ===
+11 · Honesty Rules
+INT335 Design Thinking
+11
+Honesty Rules and Research Ethics
+You are going to talk to real people about their real problems. These rules protect them, and they
+protect you.
+1. Tell people who you are. Before any interview or survey, say your name, that you are an INT335
+student, what the research is for, and that they can say no. Nobody has to talk to you.
+2. Ask before recording. Never record audio, photos or video without asking first. If they say no
+to recording, you can still interview them — just take notes.
+3. Collect only what you need. Never ask for health details, money details, ID numbers or pass-
+words. Not for any reason.
+4. Use fake names everywhere. In every document you submit, write “Hosteller H3”, never a real
+name. Photos must not show the face of anyone who did not agree.
+5. Never invent research. Fake interviews, imaginary participants or made-up survey replies cost
+you 45 of 100 marks and are reported as academic misconduct. This is the single most serious
+thing you can do wrong in this course.
+6. Never copy. Do not use another team’s work, a previous year’s project, or an existing product’s
+design presented as your own idea.
+7. Credit your sources. Mention every website, template, image and reference you used.
+8. Respect the staff and their work. Ask permission before observing staff areas. Never block a
+mess queue, a security post or an oﬀice. Talk to working staff only when they are free.
+9. Be careful with sensitive topics. If your project entry sets limits (for example, safety or well-
+being projects), follow them. Never test a prototype during a real emergency.
+10. You are responsible. Whatever tools you used, your team is answerable for everything you
+submit.
+46
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 47 ===
+INT335 Design Thinking
+12 · Using AI
+12
+Using AI — What Is Allowed
+You may use AI tools like ChatGPT, Claude, Gemini or Copilot. The rule is simple:
+THE ONE RULE
+AI can help you think and write. AI can never replace your users.
+You may use AI to
+I Warm up your brainstorming — but your team still has to produce and log its own ideas.
+I Draft interview questions or survey wording, which you then change and try out on a real
+person.
+I Fix your grammar and improve how your report and slides read.
+I Help with code, if you choose to build a working prototype.
+I Summarise notes that you actually took.
+You may not use AI to
+I Invent interviews, survey answers, observation notes or test feedback.
+I Generate a persona, empathy map or journey map out of thin air instead of from your
+evidence.
+I Present anything AI wrote as if it were user research.
+I Write something you cannot explain yourself at the viva.
+JUST SAY WHAT YOU USED
+Put 3–5 lines in your report naming the AI tools you used and what for. Being honest about it
+never costs you marks. Hiding it is treated as cheating.
+Remember: at the viva you will be asked to explain your work with no help. If you cannot
+explain it, it does not count as yours.
+School of Computer Science & Engineering · Lovely Professional University
+47
+
+
+=== PAGE 48 ===
+13 · Your Final Report
+INT335 Design Thinking
+13
+What Goes In Your Final Report
+One report per team, 25–40 pages plus appendices, submitted as a single PDF. All 22 parts are
+needed. The right column tells you what we look for.
+1
+Cover page
+Project ID and title, all members with registration numbers, section, mentor, session.
+2
+Team details
+Who held which role, and everyone’s signed contribution statement.
+3
+Summary
+One page: the problem, the users, your key insight, your solution, what testing
+showed, and the impact. Write this part last.
+4
+Background
+The situation as you found it, what you covered, and what you assumed at the start.
+5
+Stakeholders
+Your stakeholder map, and who you actually researched.
+6
+Empathy research
+How you researched, who you spoke to (fake names), your interview and
+observation summaries, survey results, and real quotes.
+7
+Personas
+1–2 personas, with every detail traceable to your notes.
+8
+Journey map
+How the user’s experience works today, with their feelings and pain points.
+9
+Problem definition
+Your grouped findings, key insights, and final problem statement.
+10
+POV and HMW
+Your POV statement, the HMW questions you wrote, and which one you chose and
+why.
+11
+Ideation
+The methods you used, your idea log, your groups, and photos of the sessions.
+12
+Choosing the idea
+Screening matrix, why you weighted things that way, the idea you chose, and the
+ones you rejected.
+13
+Prototype
+How it developed from rough to final, the screens or photos, what your MVP is, and
+how each feature links to a user need.
+14
+Testing
+Your test plan, who tested, the feedback matrices, and the issue list with severity.
+15
+What you changed
+What changed, the evidence that made you change it, and before-and-after pictures.
+16
+Final solution
+Where your solution stands now, and what is still not working.
+17
+Impact
+Who benefits, by how much, how you would measure it, and why it beats doing
+nothing.
+18
+Limitations
+What you could not solve, and the real constraints you hit.
+19
+Future scope
+What you would do with one more semester.
+20
+Conclusion
+The story of your journey — including what you got wrong at first and how you
+found out.
+21
+References
+Every source you used, plus your AI-use statement.
+22
+Appendices
+All interview records, raw matrices, consent notes, and extra photos.
+#
+Part
+What to put in it
+48
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 49 ===
+INT335 Design Thinking
+14 · Your Final Presentation
+14
+Your Final Presentation
+10–12 slides · 10 minutes · plus a live demo
+Tell the story in order: the problem, the users, your evidence, your insight, your idea, your
+prototype, your testing, what you changed, the final solution, the impact. Show pictures of your
+actual work. Do not fill slides with paragraphs.
+1
+Title — project, team, and your problem in one line.
+2
+The problem — where it happens on campus, who it affects, and one striking piece of evidence.
+3
+The users — your persona(s), each with a real quote.
+4
+Your research — the numbers (interviews, visits, survey replies) and photos from the field.
+5
+Your insight — the thing that surprised you, and your POV statement.
+6
+Your challenge — your main How Might We question.
+7
+Your ideas — a photo of your idea wall, your groups, your matrix, and the idea you rejected.
+8
+Your prototype — how it grew from paper to final, and what it was testing.
+9
+Testing — what users actually did, and your feedback matrix highlights.
+10
+What you changed — before and after, and the feedback that forced each change.
+11
+Final solution and impact — hand over to your live demo; who benefits; why it beats doing nothing.
+12
+Honest reflection — what failed, what you would do next, and your one-line NABC close.
+Slide
+What goes on it
+School of Computer Science & Engineering · Lovely Professional University
+49
+
+
+=== PAGE 50 ===
+15 · The Seven Checkpoints
+INT335 Design Thinking
+15
+The Seven Checkpoints
+A checkpoint is a short review with your mentor, about 10–15 minutes, in class or during mentor
+hours. Each one is a gate: you cannot be marked on the next checkpoint until you clear the current
+one. If your mentor says “revise”, you get one week to fix it, with no marks lost.
+Four checkpoints fall before the Mid-Term Exams in Week 8, and three after. CP4 is the last one
+before the break — go into the exams with your idea already chosen.
+Where you record your progress
+You submit every checkpoint on one Google Form:
+INT335 Design Thinking — Project Checkpoint Submission
+forms.gle/3whaWAWZ3s6otVJ3A
+Scan the code or open the link. Fill your team details, pick which checkpoint you
+are submitting, and answer only that checkpoint’s questions. Submit once for each
+checkpoint, seven times in the semester.
+Below is exactly what each checkpoint asks for, what your mentor checks, and the mistakes that get
+teams sent back.
+CP1 · Project approval (Week 3)
+YOU BRING
+Your registration sheet: team members, project ID, target users, where you
+will do field work, and your answers to the five questions.
+MENTOR CHECKS
+That you can actually reach real users, that your user group is specific, that
+you have not already decided a solution, and that the research is safe to do.
+YOU PASS IF
+All five answers are YES and believable, you have named your field site, and
+you have not named any technology.
+SENT BACK FOR
+“An app for all students” — users you cannot reach — a solution dressed up
+as a problem.
+SUBMIT THIS ONLINE Open forms.gle/3whaWAWZ3s6otVJ3A and choose CP1 — Project approval.
+CP2 · Empathy research (Week 5)
+YOU BRING
+Your interview records, observation notes, empathy map, and survey sum-
+mary if you did one.
+MENTOR CHECKS
+How many people you talked to, whether they came from different groups,
+whether you wrote their actual words, and whether you took consent prop-
+erly.
+YOU PASS IF
+You have hit the minimums in Section 9, everything uses fake names, and
+your mentor can open and read it.
+SENT BACK FOR
+Interviews that are really just surveys — only your friends interviewed — no
+staff spoken to — “observation” written from memory instead of from a visit.
+SUBMIT THIS ONLINE Open forms.gle/3whaWAWZ3s6otVJ3A and choose CP2 — Empathy research.
+50
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 51 ===
+INT335 Design Thinking
+15 · The Seven Checkpoints
+CP3 · Problem definition (Week 6)
+YOU BRING
+Your persona(s), journey map, POV statement, and your HMW questions
+with the one you picked.
+MENTOR CHECKS
+Whether every detail in your persona and POV can be traced back to some-
+thing a real person said or did, and whether your HMW is the right size.
+YOU PASS IF
+Your POV names a specific user, a real need, and an insight from your evi-
+dence — and contains no solution.
+SENT BACK FOR
+Personas made from stereotypes — a POV that names an app — an HMW
+that is far too broad, like “improve campus life”.
+SUBMIT THIS ONLINE Open forms.gle/3whaWAWZ3s6otVJ3A and choose CP3 — Problem definition.
+CP4 · Ideas and choosing one (Week 7)
+YOU BRING
+Your idea log, your idea groups, your screening matrix, and the concept you
+chose with your reason.
+MENTOR CHECKS
+How many ideas you had, how many methods you used, whether the weights
+were set before scoring, and whether you wrote down what you rejected.
+YOU PASS IF
+30+ ideas logged, a matrix you can defend, and a choice argued from your
+criteria and evidence.
+SENT BACK FOR
+A matrix worked backwards to justify the idea you already liked — “ten ideas”
+that are really ten versions of one app.
+SUBMIT THIS ONLINE Open forms.gle/3whaWAWZ3s6otVJ3A and choose CP4 — Ideas and choosing one.
+CP5 · Prototype ready (Week 10)
+YOU BRING
+Your rough prototype, user flow, and test plan with users already lined up.
+MENTOR CHECKS
+Whether the main path works end to end, whether your test tasks are neutral,
+and whether you have said what the prototype is testing.
+YOU PASS IF
+A stranger could try your main task without anyone from your team explain-
+ing it.
+SENT BACK FOR
+A prototype that only works if nothing goes wrong — a test script that tells
+the user what to do — making it look pretty before testing it.
+SUBMIT THIS ONLINE Open forms.gle/3whaWAWZ3s6otVJ3A and choose CP5 — Prototype ready.
+CP6 · Testing and fixing (Week 12)
+YOU BRING
+Your test logs, feedback matrices, issue list with severity, your before-and-
+after record, and proof of your re-test.
+MENTOR CHECKS
+Whether you stayed silent during testing, whether you had 5+ real users, and
+whether your changes link to specific feedback.
+School of Computer Science & Engineering · Lovely Professional University
+51
+
+
+=== PAGE 52 ===
+15 · The Seven Checkpoints
+INT335 Design Thinking
+YOU PASS IF
+At least one real change driven by evidence, and a re-test of that change.
+SENT BACK FOR
+“All users loved it” — testing only your roommates — changes that have noth-
+ing to do with what users said.
+SUBMIT THIS ONLINE Open forms.gle/3whaWAWZ3s6otVJ3A and choose CP6 — Testing and fixing.
+CP7 · Final showcase (Week 14)
+YOU BRING
+Your final report, slides, live demo, and signed contribution statements.
+MENTOR CHECKS
+Whether everything in Section 7 is there, whether your account is honest, and
+whether each member understands the work.
+YOU PASS IF
+Your story is built on evidence, and every member passes the 2-minute viva.
+SENT BACK FOR
+Missing appendices — a polished story with the diﬀicult middle deleted —
+members who cannot explain the POV.
+SUBMIT THIS ONLINE Open forms.gle/3whaWAWZ3s6otVJ3A and choose CP7 — Final showcase.
+52
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 53 ===
+INT335 Design Thinking
+16 · Project Allocation Sheet
+16
+Project Allocation Sheet
+For faculty use: record which team took which project. Two teams in a section can share a project
+ID only if their user groups are clearly different — write those in the last column.
+P01
+Beat the Mess Rush
+Mess / food
+services
+3–4
+Moderate
+Hostellers
+P02
+Closing the Loop
+Hostel life
+3–4
+Moderate
+Hostellers
+P03
+First Fifteen Days
+New student
+onboarding
+3–4
+Easy–Moderate
+First-year
+students
+P04
+Lost on a 600-Acre
+Campus
+Campus
+services
+3–4
+Easy–Moderate
+Students who
+lose items
+P05
+Waiting for the
+Shuttle
+Campus
+transportation
+3–4
+Moderate
+Students without
+vehicles
+P06
+A Seat to Study
+Library
+services
+3–4
+Easy–Moderate
+Solo studiers
+P07
+Where Did I Park?
+Parking
+3–4
+Easy
+Student and staff
+two-wheeler
+riders
+P08
+Beyond the
+Rumour Mill
+Placements
+3–4
+Moderate
+Pre-final and
+final-year
+students
+P09
+Heard in Class,
+Lost After
+Faculty–
+student
+communica-
+tion
+3–4
+Moderate
+Students seeking
+help
+P10
+Which Block Is 34?
+Campus
+navigation
+3–4
+Easy–Moderate
+New students
+P11
+Far From Home
+International
+students
+3–4
+Challenging
+International
+students
+P12
+The Ramp That
+Ends at a Step
+Accessibility
+and inclusion
+3–4
+Challenging
+Students/staff
+with mobility
+constraints
+P13
+Exam Week
+Without the Crash
+Student
+well-being
+3–4
+Moderate
+Students in exam
+weeks
+P14
+Two Bins, One Bag
+Sustainability
+3–4
+Easy–Moderate
+Students
+P15
+Lights On, Nobody
+Home
+Energy
+conservation
+3–4
+Moderate
+Students
+P16
+The Empty Bottle
+Problem
+Water
+management
+3–4
+Easy
+Students moving
+between blocks
+P17
+Too Many Posters,
+Too Little Signal
+Event
+management
+3–4
+Easy–Moderate
+Students
+choosing events
+P18
+Ghost Members
+and Burnout Leads
+Clubs and
+societies
+3–4
+Moderate
+Club leads
+P19
+Courts After Dark
+Sports and
+fitness
+3–4
+Easy–Moderate
+Casual players
+ID
+Project title (short)
+Domain
+Team
+size
+Diﬀiculty
+Primary users
+Team allocated / user
+segment
+Continued on next page
+School of Computer Science & Engineering · Lovely Professional University
+53
+
+
+=== PAGE 54 ===
+16 · Project Allocation Sheet
+INT335 Design Thinking
+(Continued)
+P20
+Fifteen Minutes,
+One Samosa
+Canteens and
+food outlets
+3–4
+Moderate
+Students with
+short breaks
+P21
+Laundry Day
+Roulette
+Hostel life
+3–4
+Easy
+Hostellers
+P22
+Help at 2 A.M.
+Campus safety
+3–4
+Challenging
+Students in
+urgent situations
+P23
+Stuck at Question
+Three
+Academic
+experience
+3–4
+Easy–Moderate
+Students stuck on
+coursework
+P24
+Is This Internship
+Real?
+Internship
+experience
+3–4
+Moderate
+Students seeking
+internships
+P25
+Skills for Hire,
+Campus Edition
+Freelancing /
+entrepreneur-
+ship
+3–4
+Moderate
+Student
+freelancers
+P26
+One Student, Seven
+Portals
+Smart campus
+3–4
+Moderate
+All students,
+especially
+first-years
+P27
+Open Track
+(team-proposed)
+Any
+(approved)
+3–4
+Varies
+As proposed
+ID
+Project title (short)
+Domain
+Team
+size
+Diﬀiculty
+Primary users
+Team allocated / user
+segment
+54
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 55 ===
+INT335 Design Thinking
+17 · Ten Things To Know
+17
+Ten Things To Know Before You Start
+Read this before your first team meeting. It is short because the rules are simple — they are just not
+optional.
+1. Do not start by designing an app. Every year, teams decide their solution in week one and then
+spend the semester decorating it. They lose marks. Start by understanding the user.
+2. Your process is worth more than your prototype. A simple solution with honest research beats
+a slick app built on guesses. Look at the marking table if you do not believe it.
+3. Pick a problem you can walk to. If you cannot stand in that queue, ride that shuttle, or sit at
+that desk, choose a different project. We check this at registration.
+4. Talk to real people in week 4, not week 10. Your first interview will feel awkward. Do it anyway.
+Everything after it depends on it.
+5. Talk to the staff too. The mess worker, the technician, the guard and the librarian know things
+no student knows. Most projects here fail or succeed on this.
+6. Write things down as you go. Photograph your sticky notes. Save your interview notes the
+same day. Teams who document while working finish their report in days; teams who don’t lose
+a whole week rebuilding it from memory.
+7. Let your evidence kill your ideas. The best teams can point to the exact interview that killed
+their favourite idea. That is worth marks — it is not embarrassing.
+8. Stay silent while testing. Hand over the prototype and watch. If you have to explain it, your
+design already failed — and that is a useful finding, not a disaster.
+9. Submit every checkpoint on time. Checkpoints are gates. The timetable is built so a last-week
+project is impossible.
+10. Use AI honestly and say so. It can polish your writing. It cannot meet your users. You will
+defend everything alone at the viva.
+Where you record your progress
+You submit every checkpoint on one Google Form:
+INT335 Design Thinking — Project Checkpoint Submission
+forms.gle/3whaWAWZ3s6otVJ3A
+Scan the code or open the link. Fill your team details, pick which checkpoint you
+are submitting, and answer only that checkpoint’s questions. Submit once for each
+checkpoint, seven times in the semester.
+School of Computer Science & Engineering · Lovely Professional University
+55
+
+
+=== PAGE 56 ===
+18 · Notes for Faculty
+INT335 Design Thinking
+18
+Notes for Faculty
+Allocating projects
+I Release the project bank in Week 1. Ask each team to shortlist three and register one, with their
+five answers, by Week 3.
+I Spread allocations across domains within a section. Allow two teams on one project only if their
+user groups genuinely differ, and note it on the allocation sheet.
+I Point weaker teams to the Easy entries with easily reachable users (P04, P06, P07, P16, P21). Keep
+the Challenging ones (P11, P12, P22) for teams showing early initiative.
+Approving and rejecting topics
+I Apply the five questions strictly. The most common failure is a solution disguised as a problem
+— “students need an app that…”.
+I Reject in writing and name which question failed. Allow one revised registration within a week.
+Tracking teams
+I Checkpoint submissions arrive through the Google Form, so you can see each team’s evidence
+before the review. Hold the review as a 10–15 minute conversation, then record pass or revise on
+the team’s checkpoint card.
+I Watch for two patterns: the team that does nothing until Week 10, and the team that fixed its
+solution in Week 2. Both are visible at CP2 if you open the evidence instead of listening to the
+summary.
+I The Mid-Term Exams in Week 8 split the project in half. Teams that reach the break without a
+chosen concept usually lose Week 9 as well, so hold CP4 firmly in Week 7 rather than letting it
+drift.
+Checking that research is real
+I Ask them to tell the story. Pick one interview record at random and ask a member to describe
+the conversation — where it happened, what surprised them. Invented research falls apart here
+almost immediately.
+I Look for mess. Real notes contain hesitations, contradictions and irrelevant details. Fabricated
+ones are neat and all point the same way.
+I Cross-check. Interview dates against class timetables, photo details, and whether the same par-
+ticipant appears consistently across artefacts.
+I Insist on raw records in the appendix, with fake names. Summaries alone are not evidence.
+Judging prototypes
+I Judge whether the fidelity fits the stage, not how polished it looks. A paper prototype tested with
+five users beats an untested Figma showpiece.
+I Ask: “what was this prototype built to find out?” If there is no answer, the prototype criterion
+caps at OK.
+The viva and individual marks
+I Two minutes per member: one question on the POV and why they chose their idea (everyone
+must answer this), and one on a piece of work carrying their initials.
+I Apply the ±20% adjustment using the contribution statements, checkpoint attendance and ini-
+tials on artefacts. Write down the reason for any adjustment.
+56
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 57 ===
+INT335 Design Thinking
+19 · Final Submission Checklist
+19
+Final Submission Checklist (Week 13–14)
+Submit one PDF report, your prototype link, and your slides — all through the form, under CP7.
+Tick every line before you submit. Incomplete packages are returned unmarked.
+K Approved registration sheet included
+K 8+ interview records with fake names, in the appendix
+K 2+ observation records with photos
+K Empathy map, persona(s), journey map
+K POV, problem statement, main HMW
+K Idea log (30+), groups, screening matrix, your reason for choosing
+K Prototype evidence from every version you made
+K Test plan, 5+ test records, feedback matrices, issue list with severity
+K Before-and-after record and proof of your re-test
+K Final prototype, impact, limitations, future scope
+K AI-use statement and references
+K Signed contribution statements from every member
+K Slides and a working demo ready for the showcase
+ONE LAST CHECK BEFORE YOU SUBMIT
+Open your own PDF and click through it the way your evaluator will. If you cannot find the
+evidence behind any claim within ten seconds, fix the reference — do not delete the claim.
+Also check every link you pasted into the form opens without asking for permission. A link
+your mentor cannot open counts as evidence not submitted.
+Where you record your progress
+You submit every checkpoint on one Google Form:
+INT335 Design Thinking — Project Checkpoint Submission
+forms.gle/3whaWAWZ3s6otVJ3A
+Scan the code or open the link. Fill your team details, pick which checkpoint you
+are submitting, and answer only that checkpoint’s questions. Submit once for each
+checkpoint, seven times in the semester.
+School of Computer Science & Engineering · Lovely Professional University
+57
+
+
+=== PAGE 58 ===
+Annexures
+INT335 Design Thinking
+Annexures — printable forms
+Four forms used through the semester. Print one copy of Annexure A and C per team, one copy of Annexure B
+per team per checkpoint, and one copy of Annexure D per team for final marking. All four may be reproduced
+freely for INT335 sections.
+A
+Project Registration Sheet
+CP1 · Week 3
+Team, signed
+by mentor
+B
+Checkpoint Record Card
+CP1–CP7
+Mentor
+C
+Individual Contribution Statement
+Final report, Section
+2
+Each member
+D
+Faculty Evaluation Mark Sheet
+CP7 · Week 14
+Mentor
+Annexure
+Form
+Used at
+Filled in by
+58
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 59 ===
+INT335 Design Thinking
+Annexure A · Project Registration Sheet
+A
+Project Registration Sheet
+Fill this in, get it signed, and upload a scan of it through the form under CP1 (forms.gle/3whaWAWZ3s6otVJ3A).
+Your registration is approved only if all five answers are YES and believable, and no technology is named
+anywhere on this sheet.
+Section
+Team no.
+Mentor
+Date
+Project ID
+Session
+2026–27
+Project title
+Team roster
+#
+Name
+Registration no.
+Role held
+Signature
+1
+2
+3
+4
+Problem space (v1) — written as a problem, with no technology named
+Target user group — specific, not “all students”
+Field site(s) the team can physically reach
+School of Computer Science & Engineering · Lovely Professional University
+59
+
+
+=== PAGE 60 ===
+Annexure A · Project Registration Sheet
+INT335 Design Thinking
+The five questions
+#
+The question — answer with your evidence, not just the word
+YES
+NO
+1
+Can you reach it? Name the users you can watch and interview by the end of Week 5.
+K
+K
+2
+Who exactly? Name the specific group of people.
+K
+K
+3
+Problem, not solution? Confirm no app, website or system is named above.
+K
+K
+4
+Safe to research? No personal details collected, and consent can be asked for in the
+person’s own language.
+K
+K
+5
+Can you prototype it? Something testable could be built on paper in one sitting.
+K
+K
+Mentor decision
+K Approved
+K Revise and resubmit within one week
+K Rejected
+Failed test(s) and reason (mandatory if not approved):
+Team Lead — signature and date
+Mentor — signature and date
+60
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 61 ===
+INT335 Design Thinking
+Annexure B · Checkpoint Record Card
+B
+Checkpoint Record Card
+One card per team. The mentor records the result of each 10–15 minute review. A team that has not cleared
+one checkpoint cannot be marked on the next one. Teams upload the evidence itself through the online form
+before the review.
+Section
+Team no.
+Project ID
+Mentor
+CP
+Focus
+Week
+Date held
+Members
+present
+Pass / Revise
+Evidence gap or action required
+CP1
+Project approval
+3
+CP2
+Empathy research
+5
+CP3
+Problem definition
+6
+CP4
+Ideas & selection
+7
+CP5
+Prototype readiness
+10
+CP6
+Testing & fixes
+12
+CP7
+Final showcase
+14
+FAILURE PATTERNS TO NOTE HERE EARLY
+The sprint team (nothing until Week 10) and the decoration team (solution fixed in Week 2).
+Both are visible by CP2 if the evidence is inspected rather than described.
+Mentor observations across the semester
+Mentor — signature and date
+School of Computer Science & Engineering · Lovely Professional University
+61
+
+
+=== PAGE 62 ===
+Annexure C · Individual Contribution Statement
+INT335 Design Thinking
+C
+Individual Contribution Statement
+One statement per member, signed, reproduced in Section 2 of the final report. You will be asked to defend this
+statement at the viva, alone. Individual marks may be moderated by up to ±20% against it.
+Name
+Reg. no.
+Project ID
+Team no.
+Role held
+Minimum contribution — tick only what you can evidence
+Done
+Requirement
+Where the evidence sits (appendix / page / artefact
+ID)
+K
+Conducted or co-conducted at least 2 user interviews
+K
+Attended at least 1 field observation session
+K
+Contributed ideas in every ideation session (initials
+in the idea log)
+K
+Ran or observed at least 1 user-testing session
+K
+Wrote at least one section of the final report
+K
+Spoke in the final presentation
+My specific contribution, in my own words
+The team’s POV statement, and why this concept was selected over the rejected ones
+Every member must be able to answer this at the viva.
+62
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 63 ===
+INT335 Design Thinking
+Annexure C · Individual Contribution Statement
+DECLARATION
+I confirm that the work described above is my own, that the research evidence I contributed
+comes from real participants who consented, and that any AI assistance I used is disclosed in
+the report’s AI-use statement. I understand that fabricated research voids 45 of 100 marks and
+is referred as academic misconduct.
+Member — signature and date
+Team Lead — countersignature
+School of Computer Science & Engineering · Lovely Professional University
+63
+
+
+=== PAGE 64 ===
+Annexure D · Faculty Evaluation Mark Sheet
+INT335 Design Thinking
+D
+Faculty Evaluation Mark Sheet
+Scored against the rubric in Section 8. The team total is the base; individual marks are moderated by up to
+±20% using the contribution statements, checkpoint attendance and the 2-minute viva.
+Section
+Team no.
+Project ID
+Date
+Team score
+Criterion
+Max
+Awarded
+Evidence noted
+Problem understanding &
+empathy
+15
+User research quality
+15
+Problem definition
+10
+Ideation & creativity
+10
+Prototype development
+15
+User testing & iteration
+15
+Innovation & feasibility
+10
+Documentation
+5
+Final presentation
+3
+Viva / individual contribution
+2
+Team total
+100
+Individual moderation
+#
+Member
+CPs attended
+Viva (POV +
+artefact)
+Moderation
+Reason for adjustment
+1
+2
+3
+4
+64
+School of Computer Science & Engineering · Lovely Professional University
+
+
+=== PAGE 65 ===
+INT335 Design Thinking
+Annexure D · Faculty Evaluation Mark Sheet
+INTEGRITY CHECK BEFORE RELEASING MARKS
+If research evidence is missing, unverifiable or fabricated, the empathy, research-quality and
+testing criteria score zero (45 of 100) and the case is referred as academic misconduct. Record
+the specific artefact that failed the check.
+Evaluator — signature and date
+Head of Department / Course Coordinator
+School of Computer Science & Engineering · Lovely Professional University
+65
+
+

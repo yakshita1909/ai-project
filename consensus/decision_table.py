@@ -66,6 +66,15 @@ def rule_1_critical_objective_phishing(evidence: List[EvidenceItem], reports: Li
     return has_crit_ev and has_agent_alert
 
 
+def rule_10_bec_payment_fraud(evidence: List[EvidenceItem], reports: List[AgentReport]) -> bool:
+    """RULE-10: Business Email Compromise (BEC) executive/vendor impersonation or lookalike domain
+    combined with payment fraud, bank detail changes, or urgent money transfer patterns."""
+    sev = get_evidence_severity_counts(evidence)
+    has_bec = any(e.category in {EvidenceCategory.BEC_IMPERSONATION, EvidenceCategory.LOOKALIKE_DOMAIN} for e in evidence)
+    has_payment = any(e.category == EvidenceCategory.PAYMENT_FRAUD for e in evidence)
+    return has_bec and (has_payment or sev["CRITICAL"] > 0 or sev["HIGH"] >= 2)
+
+
 def rule_2_unanimous_phishing(evidence: List[EvidenceItem], reports: List[AgentReport]) -> bool:
     """RULE-02: All available agents (at least 2) independently flag PHISHING, corroborated by High/Medium evidence."""
     avail = get_available_reports(reports)
@@ -153,6 +162,20 @@ DECISION_TABLE: List[DecisionRule] = [
             "Deterministic parser identified CRITICAL threat evidence (e.g. credential harvesting link or executable attachment).",
             "At least one available agent confirmed active threat patterns.",
             "Objective cryptographic and structural evidence supersedes pure probabilistic heuristics.",
+        ],
+    ),
+    DecisionRule(
+        rule_id="RULE-10",
+        name="BEC Impersonation & Financial Fraud Corroboration",
+        description="Executive/vendor impersonation or lookalike domain combined with payment or wire fraud patterns",
+        outcome=ConsensusVerdict.PHISHING,
+        confidence=0.92,
+        partial=False,
+        predicate=rule_10_bec_payment_fraud,
+        reason_generator=lambda ev, rep: [
+            "Deterministic parser identified executive/vendor display-name impersonation or lookalike domain.",
+            "Urgent payment redirection, wire demand, or bank detail alteration patterns matched in content.",
+            "Corroborated Business Email Compromise (BEC) attack structure supersedes generic heuristics.",
         ],
     ),
     DecisionRule(

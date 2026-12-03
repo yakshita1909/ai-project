@@ -1,0 +1,82 @@
+# Offline Training, Validation, Sanity Control & Final Evaluation Config
+#
+# Strict separation guarantees:
+# - Training & validation use ONLY train_reserved_records from eval/splits/locked_test_split.json.
+# - The locked held-out test set is NEVER touched until eval-trained runs once at the end.
+
+config_version: "1.0.0"
+
+prerequisites:
+  locked_split_file: "eval/splits/locked_test_split.json"
+  baseline_runs_dir: "eval/runs"
+  baseline_reports_dir: "eval/reports"
+
+validation:
+  seed: 101
+  val_fraction: 0.15
+  split_file: "eval/splits/train_val_split.json"
+  near_duplicate:
+    method: "char_ngram_jaccard"
+    shingle_size: 5
+    num_perm: 64
+    bands: 16
+    threshold: 0.85
+
+sanity_control:
+  # Shuffled-label validation macro-F1 must stay near chance (<= 1/K + margin).
+  # If exceeded, training aborts immediately to prevent data leakage.
+  max_macro_f1_above_chance: 0.15
+  laya_shuffled_max_examples: 400
+  laya_shuffled_epochs: 1
+
+ml:
+  models_root: "models/ml"
+  cv_folds: 3
+  selection_metric: "macro_f1"
+  seed: 42
+  grid:
+    ngram_range: [[1, 1], [1, 2]]
+    min_df: [2, 5]
+    alpha: [0.1, 0.5, 1.0]
+    max_features: [25000, 50000]
+    class_prior_mode: ["empirical", "uniform", "balanced_weights"]
+  fit_val_calibration: true
+  calibration_method: "sigmoid"
+
+laya:
+  models_root: "models/laya"
+  questions_config_path: "config/laya_questions.v1.json"
+  expected_questions_version: "1.0.0"
+  # Option A (Recommended for 6 GB RTX 4050 VRAM): native laya.train freeze_encoder=True
+  # Supported modes: "freeze_encoder" (head-only, ~2.7 GB VRAM) | "top_k_layers" (~4.1 GB VRAM)
+  training_mode: "freeze_encoder"
+  unfreeze_top_k_layers: 4
+  loss: "soft-ce"
+  micro_batch: 8
+  grad_accum: 8
+  max_len: 512
+  head_max_len: 256
+  head_lr: 1.0e-4
+  encoder_lr: 2.0e-5
+  weight_decay: 0.01
+  grad_clip: 1.0
+  max_epochs: 5
+  early_stopping_patience: 2
+  max_wall_clock_minutes: 25
+  seed: 42
+  imbalance_strategy: "inverse_frequency_oversample"
+  max_train_examples: 4500
+  max_val_examples: 900
+  fit_val_temperature: true
+  loso_max_train_examples: 1200
+  loso_max_epochs: 2
+
+validation_policy:
+  # Policy governing whether calibration_status may promote from DEMO_ONLY/UNVALIDATED to VALIDATED.
+  # User-approved relaxation: require_not_limited=false allows VALIDATED strictly for the evaluated
+  # historical 2000-2008 same-source corpus scope; explicit historical-corpus limitations remain
+  # attached to every agent report and models are never claimed to be production-grade.
+  min_test_examples: 200
+  min_per_class_examples: 30
+  min_sources: 2
+  require_not_limited: false

@@ -1,0 +1,52 @@
+{
+  "headings_match_template": true,
+  "expected_h1_count": 16,
+  "actual_h1_count": 16,
+  "tables_count": 9,
+  "tables_sequential_ok": true,
+  "uncited_tables": [],
+  "figures_count": 5,
+  "figures_sequential_ok": true,
+  "uncited_figures": [],
+  "abstract_word_count": 257,
+  "abstract_range_ok": true,
+  "allowed_placeholders_present": [
+    "[2026\u20132027, confirm]",
+    "[ADD ANY OTHER TEAM MEMBERS WITH REGISTRATION NUMBER AND SECTION, OR DELETE THIS LINE]",
+    "[DESIGNATION]"
+  ],
+  "unexpected_placeholders": [],
+  "numbers_cross_check": {
+    "locked_test_count_918": true,
+    "backend_tests_138": true,
+    "frontend_tests_39": true,
+    "api_routes_39": true,
+    "consensus_rules_10": true,
+    "trained_ml_acc_96.1": true,
+    "trained_laya_acc_79.2": true,
+    "e2e_short_median": true,
+    "laya_params_421": true,
+    "gemini_acc_94.0": true,
+    "gemini_model": true
+  },
+  "all_numbers_matched": true,
+  "privacy_scan": {
+    "non_synthetic_emails": [],
+    "username_leak": false,
+    "api_key_leak": false,
+    "banned_unnegated_claims": []
+  },
+  "reference_verbatim_10gram_overlaps": [
+    "13 applications and scope 13 1 applications and beneficiaries primary",
+    "5 aim and objectives 5 1 aim to design implement",
+    "aim and objectives 5 1 aim to design implement and",
+    "fulfillment of the requirements for the degree of b tech",
+    "of the requirements for the degree of b tech submitted",
+    "partial fulfillment of the requirements for the degree of b",
+    "the requirements for the degree of b tech submitted by"
+  ],
+  "pdf_render_ok": true,
+  "pdf_render_note": "Rendered via local Microsoft Word COM",
+  "exact_page_count": 19,
+  "page_limit_ok": true
+}

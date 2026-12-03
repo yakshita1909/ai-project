@@ -146,6 +146,8 @@ class ThreatInvestigationEngine:
             email_sha256=parsed_meta["email_sha256"],
             source=source,
             parser_version=self.parser.parser_version,
+            geo_status=parsed_meta.get("geo_status"),
+            parsed_metadata=parsed_meta,
         )
         state.add_evidence(evidence_items)
 

@@ -108,6 +108,62 @@ def clean_laya_body_text(text: str) -> str:
     return t.strip()
 
 
+ACTIVE_MODELS_CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "config", "active_models.json")
+TRAINED_LAYA_MODELS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "models", "laya"))
+
+
+def _resolve_active_laya_config(
+    explicit_model_path: Optional[str] = None,
+    active_config_path: str = ACTIVE_MODELS_CONFIG_PATH,
+) -> Tuple[Optional[str], Optional[str], CalibrationStatus, bool, Dict[str, Any]]:
+    """Resolve optional fine-tuned Laya checkpoint path, run_id, calibration_status, use_calibrated, and manifest metadata.
+
+    Returns (None, None, CalibrationStatus.UNVALIDATED, False, {}) when configured to use the original
+    official pinned checkpoint (the default).
+    """
+    meta: Dict[str, Any] = {}
+    if explicit_model_path:
+        abs_p = os.path.abspath(explicit_model_path)
+        run_id = os.path.basename(os.path.dirname(abs_p)) if os.path.basename(abs_p).startswith("checkpoint") else os.path.basename(abs_p)
+        use_cal = os.path.basename(abs_p) == "checkpoint_val_calibrated"
+        cal = CalibrationStatus.UNVALIDATED
+        manifest_p = os.path.join(os.path.dirname(abs_p), "manifest.json")
+        if os.path.isfile(manifest_p):
+            try:
+                m = json.load(open(manifest_p, "r", encoding="utf-8"))
+                run_id = m.get("run_id") or run_id
+                cal_str = str(m.get("calibration_status", "UNVALIDATED")).upper()
+                if cal_str in CalibrationStatus._value2member_map_:
+                    cal = CalibrationStatus(cal_str)
+                meta = m
+            except Exception:
+                pass
+        return abs_p, run_id, cal, use_cal, meta
+
+    if active_config_path and os.path.isfile(active_config_path):
+        try:
+            doc = json.load(open(active_config_path, "r", encoding="utf-8"))
+            laya_entry = doc.get("laya") or {}
+            if laya_entry.get("mode") == "trained" and laya_entry.get("run_id"):
+                rid = str(laya_entry["run_id"]).strip()
+                use_cal = bool(laya_entry.get("use_calibrated", False))
+                cal_ckpt_dir = os.path.join(TRAINED_LAYA_MODELS_DIR, rid, "checkpoint_val_calibrated")
+                raw_ckpt_dir = os.path.join(TRAINED_LAYA_MODELS_DIR, rid, "checkpoint")
+                ckpt_dir = cal_ckpt_dir if (use_cal and os.path.isdir(cal_ckpt_dir)) else raw_ckpt_dir
+                cal = CalibrationStatus.UNVALIDATED
+                manifest_p = os.path.join(TRAINED_LAYA_MODELS_DIR, rid, "manifest.json")
+                if os.path.isfile(manifest_p):
+                    m = json.load(open(manifest_p, "r", encoding="utf-8"))
+                    cal_str = str(m.get("calibration_status", "UNVALIDATED")).upper()
+                    if cal_str in CalibrationStatus._value2member_map_:
+                        cal = CalibrationStatus(cal_str)
+                    meta = m
+                return ckpt_dir, rid, cal, bool(ckpt_dir == cal_ckpt_dir), meta
+        except Exception:
+            pass
+    return None, None, CalibrationStatus.UNVALIDATED, False, meta
+
+
 class LayaAgent(BaseAgent):
     """Local typed-decision agent powered by the official laya package."""
 
@@ -116,6 +172,8 @@ class LayaAgent(BaseAgent):
         config_path: str = CONFIG_PATH,
         device: Optional[str] = None,
         auto_load: bool = True,
+        model_path: Optional[str] = None,
+        active_models_config: str = ACTIVE_MODELS_CONFIG_PATH,
     ):
         super().__init__(agent_id="laya")
         self.config_path = os.path.abspath(config_path)
@@ -123,10 +181,32 @@ class LayaAgent(BaseAgent):
         self.agent_instance = None
         self.questions_config: Dict[str, Any] = {}
         self.load_error: Optional[str] = None
-        
+
+        resolved_path, resolved_run_id, resolved_cal, use_cal, manifest_meta = _resolve_active_laya_config(
+            explicit_model_path=model_path,
+            active_config_path=active_models_config,
+        )
+        self.custom_model_path: Optional[str] = resolved_path
+        self.trained_run_id: Optional[str] = resolved_run_id
+        self.is_fine_tuned: bool = bool(resolved_path)
+        self.use_calibrated: bool = bool(use_cal and self.is_fine_tuned)
+        self.calibration_status: CalibrationStatus = resolved_cal
+        self.calibration_scope: Optional[str] = manifest_meta.get("calibration_scope")
+        self.calibration_eval_run_id: Optional[str] = manifest_meta.get("calibration_eval_run_id")
+        self.calibration_limitations: List[str] = list(manifest_meta.get("calibration_limitations") or [])
+        self.display_label: str = (
+            f"Fine-tuned from {PINNED_CHECKPOINT} (run {resolved_run_id})"
+            if self.is_fine_tuned and resolved_run_id
+            else f"Official {PINNED_CHECKPOINT} ({PINNED_REVISION[:8]})"
+        )
+        self._decision_verified: bool = False
+
         self._load_questions()
-        if auto_load and is_laya_model_cached():
-            self._load_model_weights()
+        if auto_load:
+            if self.is_fine_tuned and self.custom_model_path and os.path.isdir(self.custom_model_path):
+                self._load_model_weights()
+            elif not self.is_fine_tuned and is_laya_model_cached():
+                self._load_model_weights()
 
     def _resolve_device(self, requested_device: Optional[str]) -> str:
         dev = (requested_device or os.environ.get("LAYA_DEVICE", "")).strip().lower()
@@ -149,26 +229,52 @@ class LayaAgent(BaseAgent):
             self.questions_config = cfg.get("questions", {})
 
     def _load_model_weights(self):
-        """Load pinned Laya model once and keep resident."""
+        """Load pinned Laya model (or explicitly configured fine-tuned checkpoint) once and keep resident."""
         try:
             import laya
-            logger.info(
-                f"Loading Laya agent: model={PINNED_CHECKPOINT}, revision={PINNED_REVISION}, device={self.device}"
-            )
-            # laya.Agent loads weights using resolve_revision
-            self.agent_instance = laya.Agent(
-                model_id_or_path=PINNED_CHECKPOINT,
-                revision=PINNED_REVISION,
-                device=self.device,
-            )
+            if self.is_fine_tuned and self.custom_model_path:
+                if not os.path.isdir(self.custom_model_path):
+                    raise FileNotFoundError(f"Configured fine-tuned Laya checkpoint directory missing: {self.custom_model_path}")
+                logger.info(
+                    f"Loading fine-tuned Laya agent: run_id={self.trained_run_id}, device={self.device}"
+                )
+                self.agent_instance = laya.Agent(
+                    model_id_or_path=self.custom_model_path,
+                    device=self.device,
+                )
+                # Readiness requires a real successful local decision on the loaded checkpoint
+                smoke = self.agent_instance.predict(
+                    {"subject": "Readiness check", "body": "Verify local typed decision inference."},
+                    self.questions_config,
+                )
+                if not isinstance(smoke, dict) or not smoke.get("answers", smoke):
+                    raise RuntimeError("Fine-tuned Laya checkpoint failed local typed-decision readiness check.")
+                self._decision_verified = True
+            else:
+                logger.info(
+                    f"Loading Laya agent: model={PINNED_CHECKPOINT}, revision={PINNED_REVISION}, device={self.device}"
+                )
+                self.agent_instance = laya.Agent(
+                    model_id_or_path=PINNED_CHECKPOINT,
+                    revision=PINNED_REVISION,
+                    device=self.device,
+                )
+                self._decision_verified = True
             self.load_error = None
         except Exception as e:
             self.agent_instance = None
+            self._decision_verified = False
             self.load_error = str(e)
             logger.error(f"Failed to load Laya model: {e}")
 
     def check_availability(self) -> Tuple[AvailabilityStatus, Optional[str]]:
-        if not is_laya_model_cached():
+        if self.is_fine_tuned:
+            if not self.custom_model_path or not os.path.isdir(self.custom_model_path):
+                return (
+                    AvailabilityStatus.UNAVAILABLE,
+                    f"Configured fine-tuned Laya checkpoint (run {self.trained_run_id}) not found on disk.",
+                )
+        elif not is_laya_model_cached():
             return (
                 AvailabilityStatus.UNAVAILABLE,
                 "Model weights not downloaded (approx 803 MB). Ask user before downloading, or run 'python scripts/manage.py prepare-models' after verifying sufficient RAM and disk.",
@@ -176,7 +282,6 @@ class LayaAgent(BaseAgent):
         if self.load_error:
             return AvailabilityStatus.UNAVAILABLE, f"Laya initialization failed: {self.load_error}"
         if self.agent_instance is None:
-            # Attempt load now that weights are confirmed
             self._load_model_weights()
             if self.agent_instance is None:
                 return AvailabilityStatus.UNAVAILABLE, f"Laya initialization failed: {self.load_error}"
@@ -476,11 +581,17 @@ class LayaAgent(BaseAgent):
 
         chunk_record = f"analyzed in {num_chunks} chunks; {excluded_tokens} tokens excluded as attachment/markup"
 
-        limitations = [
-            "Official pinned laya-typed-decisions model run locally with single forward-pass System 1 inference",
-            "Confidence is UNVALIDATED for email threat detection until evaluated on labeled email benchmark",
-            chunk_record,
-        ]
+        if self.is_fine_tuned:
+            limitations = list(self.calibration_limitations) or [
+                f"{self.display_label} run locally with single forward-pass System 1 inference; NOT production-grade",
+            ]
+            limitations.append(chunk_record)
+        else:
+            limitations = [
+                "Official pinned laya-typed-decisions model run locally with single forward-pass System 1 inference",
+                "Confidence is UNVALIDATED for email threat detection until evaluated on labeled email benchmark",
+                chunk_record,
+            ]
 
         async with _LAYA_SEMAPHORE:
             def run_sync_inference():
@@ -563,13 +674,19 @@ class LayaAgent(BaseAgent):
             round=1,
             verdict=mapped_verdict,
             confidence=round(verdict_prob, 3),
-            calibration_status=CalibrationStatus.UNVALIDATED,
+            calibration_status=self.calibration_status,
             findings=findings,
             limitations=limitations,
             availability=AvailabilityStatus.AVAILABLE,
             model_identifiers={
-                "model": PINNED_CHECKPOINT,
+                "model": self.display_label if self.is_fine_tuned else PINNED_CHECKPOINT,
+                "base_checkpoint": PINNED_CHECKPOINT,
                 "pinned_revision": PINNED_REVISION,
+                "is_fine_tuned": self.is_fine_tuned,
+                "trained_run_id": self.trained_run_id,
+                "use_calibrated": self.use_calibrated,
+                "calibration_status": self.calibration_status.value,
+                "calibration_scope": self.calibration_scope,
                 "device": self.device,
                 "chunked": num_chunks > 1,
                 "num_chunks": num_chunks,
@@ -677,7 +794,7 @@ class LayaAgent(BaseAgent):
             round=2,
             verdict=mapped_verdict,
             confidence=round(verdict_prob, 3),
-            calibration_status=CalibrationStatus.UNVALIDATED,
+            calibration_status=self.calibration_status,
             findings=findings,
             limitations=limitations,
             availability=AvailabilityStatus.AVAILABLE,

@@ -1,0 +1,960 @@
+{
+  "agent": {
+    "agent_id": "gemini",
+    "calibration_status": "UNVALIDATED",
+    "metrics": {
+      "accuracy": 0.94,
+      "accuracy_on_answered": 0.94,
+      "binary_threat_vs_legitimate": {
+        "accuracy": 0.96,
+        "answered_evaluated": 100,
+        "f1": 0.9592,
+        "fn": 1,
+        "fnr": 0.0208,
+        "fp": 3,
+        "fpr": 0.0577,
+        "precision": 0.94,
+        "recall": 0.9792,
+        "rule": "Binary Threat vs LEGITIMATE view: PHISHING, SPAM, and SUSPICIOUS count as Threat (flagged); LEGITIMATE counts as Benign. ABSTAIN and ERROR are tracked separately in coverage and excluded from answered binary precision/recall.",
+        "tn": 49,
+        "tp": 47
+      },
+      "bootstrap_ci_95": {
+        "accuracy": {
+          "ci_high": 0.98,
+          "ci_low": 0.89,
+          "point": 0.94
+        },
+        "binary_accuracy": {
+          "ci_high": 0.99,
+          "ci_low": 0.92,
+          "point": 0.96
+        },
+        "binary_f1": {
+          "ci_high": 0.9907,
+          "ci_low": 0.9136,
+          "point": 0.9592
+        },
+        "brier_score": {
+          "ci_high": 0.0692,
+          "ci_low": 0.0182,
+          "point": 0.0403
+        },
+        "ece": {
+          "ci_high": 0.0952,
+          "ci_low": 0.044,
+          "point": 0.0598
+        },
+        "legitimate_fp_rate": {
+          "ci_high": 0.1316,
+          "ci_low": 0.0,
+          "point": 0.0577
+        },
+        "macro_f1": {
+          "ci_high": 0.9793,
+          "ci_low": 0.8733,
+          "point": 0.9333
+        },
+        "phishing_fn_rate_missed_as_legitimate": {
+          "ci_high": 0.1667,
+          "ci_low": 0.0,
+          "point": 0.05
+        }
+      },
+      "calibration": {
+        "available": true,
+        "binary_threat_brier_score": 0.0403,
+        "binary_threat_ece": 0.0598,
+        "calibration_label": "UNCALIBRATED",
+        "ece_bins": 10,
+        "evaluated_count": 100,
+        "note": "Reported separately from classification accuracy. Scores are uncalibrated unless independently validated.",
+        "predicted_class_brier_score": 0.0591,
+        "predicted_class_ece": 0.0398
+      },
+      "confusion_matrix": {
+        "columns": [
+          "PHISHING",
+          "SPAM",
+          "SUSPICIOUS",
+          "LEGITIMATE",
+          "ABSTAIN",
+          "ERROR"
+        ],
+        "rows": {
+          "LEGITIMATE": {
+            "ABSTAIN": 0,
+            "ERROR": 0,
+            "LEGITIMATE": 49,
+            "PHISHING": 0,
+            "SPAM": 3,
+            "SUSPICIOUS": 0
+          },
+          "PHISHING": {
+            "ABSTAIN": 0,
+            "ERROR": 0,
+            "LEGITIMATE": 1,
+            "PHISHING": 19,
+            "SPAM": 0,
+            "SUSPICIOUS": 0
+          },
+          "SPAM": {
+            "ABSTAIN": 0,
+            "ERROR": 0,
+            "LEGITIMATE": 0,
+            "PHISHING": 2,
+            "SPAM": 26,
+            "SUSPICIOUS": 0
+          }
+        }
+      },
+      "coverage": {
+        "abstained": 0,
+        "abstained_ids": [],
+        "answered": 100,
+        "coverage_rate": 1.0,
+        "error_ids": [],
+        "errors": 0
+      },
+      "latency": {
+        "device": "cloud:gemini-3.5-flash-lite",
+        "median_ms": 2675.688,
+        "p95_ms": 5949.656
+      },
+      "legitimate_false_positives": {
+        "false_positive_count": 3,
+        "false_positive_ids": [
+          "spamassassin_2002-000845-a8e929c8",
+          "enron_spam_2006-003372-41dd30da",
+          "spamassassin_2002-004000-de55a17c"
+        ],
+        "false_positive_rate": 0.0577,
+        "flagged_as_breakdown": {
+          "SPAM": 3
+        },
+        "legitimate_support": 52
+      },
+      "macro_f1": 0.9333,
+      "per_class": {
+        "LEGITIMATE": {
+          "f1": 0.9608,
+          "fn": 3,
+          "fp": 1,
+          "precision": 0.98,
+          "recall": 0.9423,
+          "support": 52,
+          "tp": 49
+        },
+        "PHISHING": {
+          "f1": 0.9268,
+          "fn": 1,
+          "fp": 2,
+          "precision": 0.9048,
+          "recall": 0.95,
+          "support": 20,
+          "tp": 19
+        },
+        "SPAM": {
+          "f1": 0.9123,
+          "fn": 2,
+          "fp": 3,
+          "precision": 0.8966,
+          "recall": 0.9286,
+          "support": 28,
+          "tp": 26
+        }
+      },
+      "phishing_false_negatives": {
+        "missed_as_legitimate_count": 1,
+        "missed_as_legitimate_ids": [
+          "nazario_phishing_2005-000399-dc52462e"
+        ],
+        "missed_as_legitimate_rate": 0.05,
+        "not_predicted_phishing_count": 1,
+        "not_predicted_phishing_rate": 0.05,
+        "phishing_support": 20,
+        "predicted_instead_breakdown": {
+          "LEGITIMATE": 1
+        }
+      },
+      "scored_count": 100,
+      "total_examples": 100
+    },
+    "model_name": "gemini-3.5-flash-lite",
+    "per_source": {
+      "CEAS_08": {
+        "accuracy": 1.0,
+        "accuracy_on_answered": 1.0,
+        "binary_threat_vs_legitimate": {
+          "accuracy": 1.0,
+          "answered_evaluated": 20,
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "rule": "Binary Threat vs LEGITIMATE view: PHISHING, SPAM, and SUSPICIOUS count as Threat (flagged); LEGITIMATE counts as Benign. ABSTAIN and ERROR are tracked separately in coverage and excluded from answered binary precision/recall.",
+          "tn": 9,
+          "tp": 11
+        },
+        "bootstrap_ci_95": {
+          "accuracy": {
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "point": 1.0
+          },
+          "binary_accuracy": {
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "point": 1.0
+          },
+          "binary_f1": {
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "point": 1.0
+          },
+          "brier_score": {
+            "ci_high": 0.0186,
+            "ci_low": 0.0096,
+            "point": 0.0143
+          },
+          "ece": {
+            "ci_high": 0.1325,
+            "ci_low": 0.0875,
+            "point": 0.11
+          },
+          "legitimate_fp_rate": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "point": 0.0
+          },
+          "macro_f1": {
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "point": 1.0
+          },
+          "phishing_fn_rate_missed_as_legitimate": null
+        },
+        "calibration": {
+          "available": true,
+          "binary_threat_brier_score": 0.0143,
+          "binary_threat_ece": 0.11,
+          "calibration_label": "UNCALIBRATED",
+          "ece_bins": 10,
+          "evaluated_count": 20,
+          "note": "Reported separately from classification accuracy. Scores are uncalibrated unless independently validated.",
+          "predicted_class_brier_score": 0.0143,
+          "predicted_class_ece": 0.11
+        },
+        "confusion_matrix": {
+          "columns": [
+            "PHISHING",
+            "SPAM",
+            "SUSPICIOUS",
+            "LEGITIMATE",
+            "ABSTAIN",
+            "ERROR"
+          ],
+          "rows": {
+            "LEGITIMATE": {
+              "ABSTAIN": 0,
+              "ERROR": 0,
+              "LEGITIMATE": 9,
+              "PHISHING": 0,
+              "SPAM": 0,
+              "SUSPICIOUS": 0
+            },
+            "SPAM": {
+              "ABSTAIN": 0,
+              "ERROR": 0,
+              "LEGITIMATE": 0,
+              "PHISHING": 0,
+              "SPAM": 11,
+              "SUSPICIOUS": 0
+            }
+          }
+        },
+        "coverage": {
+          "abstained": 0,
+          "abstained_ids": [],
+          "answered": 20,
+          "coverage_rate": 1.0,
+          "error_ids": [],
+          "errors": 0
+        },
+        "latency": {
+          "device": "cloud:gemini-3.5-flash-lite",
+          "median_ms": 2147.026,
+          "p95_ms": 4180.525
+        },
+        "legitimate_false_positives": {
+          "false_positive_count": 0,
+          "false_positive_ids": [],
+          "false_positive_rate": 0.0,
+          "flagged_as_breakdown": {},
+          "legitimate_support": 9
+        },
+        "macro_f1": 1.0,
+        "per_class": {
+          "LEGITIMATE": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 9,
+            "tp": 9
+          },
+          "SPAM": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 11,
+            "tp": 11
+          }
+        },
+        "phishing_false_negatives": {
+          "missed_as_legitimate_count": 0,
+          "missed_as_legitimate_ids": [],
+          "missed_as_legitimate_rate": null,
+          "not_predicted_phishing_count": 0,
+          "not_predicted_phishing_rate": null,
+          "phishing_support": 0,
+          "predicted_instead_breakdown": {}
+        },
+        "scored_count": 20,
+        "total_examples": 20
+      },
+      "Enron": {
+        "accuracy": 0.85,
+        "accuracy_on_answered": 0.85,
+        "binary_threat_vs_legitimate": {
+          "accuracy": 0.95,
+          "answered_evaluated": 20,
+          "f1": 0.9474,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 1,
+          "fpr": 0.0909,
+          "precision": 0.9,
+          "recall": 1.0,
+          "rule": "Binary Threat vs LEGITIMATE view: PHISHING, SPAM, and SUSPICIOUS count as Threat (flagged); LEGITIMATE counts as Benign. ABSTAIN and ERROR are tracked separately in coverage and excluded from answered binary precision/recall.",
+          "tn": 10,
+          "tp": 9
+        },
+        "bootstrap_ci_95": {
+          "accuracy": {
+            "ci_high": 1.0,
+            "ci_low": 0.65,
+            "point": 0.85
+          },
+          "binary_accuracy": {
+            "ci_high": 1.0,
+            "ci_low": 0.85,
+            "point": 0.95
+          },
+          "binary_f1": {
+            "ci_high": 1.0,
+            "ci_low": 0.8,
+            "point": 0.9474
+          },
+          "brier_score": {
+            "ci_high": 0.1235,
+            "ci_low": 0.0128,
+            "point": 0.051
+          },
+          "ece": {
+            "ci_high": 0.195,
+            "ci_low": 0.0615,
+            "point": 0.0905
+          },
+          "legitimate_fp_rate": {
+            "ci_high": 0.3,
+            "ci_low": 0.0,
+            "point": 0.0909
+          },
+          "macro_f1": {
+            "ci_high": 1.0,
+            "ci_low": 0.7172,
+            "point": 0.888
+          },
+          "phishing_fn_rate_missed_as_legitimate": null
+        },
+        "calibration": {
+          "available": true,
+          "binary_threat_brier_score": 0.051,
+          "binary_threat_ece": 0.0905,
+          "calibration_label": "UNCALIBRATED",
+          "ece_bins": 10,
+          "evaluated_count": 20,
+          "note": "Reported separately from classification accuracy. Scores are uncalibrated unless independently validated.",
+          "predicted_class_brier_score": 0.145,
+          "predicted_class_ece": 0.1195
+        },
+        "confusion_matrix": {
+          "columns": [
+            "PHISHING",
+            "SPAM",
+            "SUSPICIOUS",
+            "LEGITIMATE",
+            "ABSTAIN",
+            "ERROR"
+          ],
+          "rows": {
+            "LEGITIMATE": {
+              "ABSTAIN": 0,
+              "ERROR": 0,
+              "LEGITIMATE": 10,
+              "PHISHING": 0,
+              "SPAM": 1,
+              "SUSPICIOUS": 0
+            },
+            "SPAM": {
+              "ABSTAIN": 0,
+              "ERROR": 0,
+              "LEGITIMATE": 0,
+              "PHISHING": 2,
+              "SPAM": 7,
+              "SUSPICIOUS": 0
+            }
+          }
+        },
+        "coverage": {
+          "abstained": 0,
+          "abstained_ids": [],
+          "answered": 20,
+          "coverage_rate": 1.0,
+          "error_ids": [],
+          "errors": 0
+        },
+        "latency": {
+          "device": "cloud:gemini-3.5-flash-lite",
+          "median_ms": 4206.772,
+          "p95_ms": 7612.363
+        },
+        "legitimate_false_positives": {
+          "false_positive_count": 1,
+          "false_positive_ids": [
+            "enron_spam_2006-003372-41dd30da"
+          ],
+          "false_positive_rate": 0.0909,
+          "flagged_as_breakdown": {
+            "SPAM": 1
+          },
+          "legitimate_support": 11
+        },
+        "macro_f1": 0.888,
+        "per_class": {
+          "LEGITIMATE": {
+            "f1": 0.9524,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.9091,
+            "support": 11,
+            "tp": 10
+          },
+          "SPAM": {
+            "f1": 0.8235,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.875,
+            "recall": 0.7778,
+            "support": 9,
+            "tp": 7
+          }
+        },
+        "phishing_false_negatives": {
+          "missed_as_legitimate_count": 0,
+          "missed_as_legitimate_ids": [],
+          "missed_as_legitimate_rate": null,
+          "not_predicted_phishing_count": 0,
+          "not_predicted_phishing_rate": null,
+          "phishing_support": 0,
+          "predicted_instead_breakdown": {}
+        },
+        "scored_count": 20,
+        "total_examples": 20
+      },
+      "Ling": {
+        "accuracy": 1.0,
+        "accuracy_on_answered": 1.0,
+        "binary_threat_vs_legitimate": {
+          "accuracy": 1.0,
+          "answered_evaluated": 20,
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "rule": "Binary Threat vs LEGITIMATE view: PHISHING, SPAM, and SUSPICIOUS count as Threat (flagged); LEGITIMATE counts as Benign. ABSTAIN and ERROR are tracked separately in coverage and excluded from answered binary precision/recall.",
+          "tn": 17,
+          "tp": 3
+        },
+        "bootstrap_ci_95": {
+          "accuracy": {
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "point": 1.0
+          },
+          "binary_accuracy": {
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "point": 1.0
+          },
+          "binary_f1": {
+            "ci_high": 1.0,
+            "ci_low": 0.0,
+            "point": 1.0
+          },
+          "brier_score": {
+            "ci_high": 0.0167,
+            "ci_low": 0.0079,
+            "point": 0.012
+          },
+          "ece": {
+            "ci_high": 0.12,
+            "ci_low": 0.08,
+            "point": 0.1
+          },
+          "legitimate_fp_rate": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "point": 0.0
+          },
+          "macro_f1": {
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "point": 1.0
+          },
+          "phishing_fn_rate_missed_as_legitimate": null
+        },
+        "calibration": {
+          "available": true,
+          "binary_threat_brier_score": 0.012,
+          "binary_threat_ece": 0.1,
+          "calibration_label": "UNCALIBRATED",
+          "ece_bins": 10,
+          "evaluated_count": 20,
+          "note": "Reported separately from classification accuracy. Scores are uncalibrated unless independently validated.",
+          "predicted_class_brier_score": 0.012,
+          "predicted_class_ece": 0.1
+        },
+        "confusion_matrix": {
+          "columns": [
+            "PHISHING",
+            "SPAM",
+            "SUSPICIOUS",
+            "LEGITIMATE",
+            "ABSTAIN",
+            "ERROR"
+          ],
+          "rows": {
+            "LEGITIMATE": {
+              "ABSTAIN": 0,
+              "ERROR": 0,
+              "LEGITIMATE": 17,
+              "PHISHING": 0,
+              "SPAM": 0,
+              "SUSPICIOUS": 0
+            },
+            "SPAM": {
+              "ABSTAIN": 0,
+              "ERROR": 0,
+              "LEGITIMATE": 0,
+              "PHISHING": 0,
+              "SPAM": 3,
+              "SUSPICIOUS": 0
+            }
+          }
+        },
+        "coverage": {
+          "abstained": 0,
+          "abstained_ids": [],
+          "answered": 20,
+          "coverage_rate": 1.0,
+          "error_ids": [],
+          "errors": 0
+        },
+        "latency": {
+          "device": "cloud:gemini-3.5-flash-lite",
+          "median_ms": 2253.861,
+          "p95_ms": 5429.802
+        },
+        "legitimate_false_positives": {
+          "false_positive_count": 0,
+          "false_positive_ids": [],
+          "false_positive_rate": 0.0,
+          "flagged_as_breakdown": {},
+          "legitimate_support": 17
+        },
+        "macro_f1": 1.0,
+        "per_class": {
+          "LEGITIMATE": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 17,
+            "tp": 17
+          },
+          "SPAM": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 3,
+            "tp": 3
+          }
+        },
+        "phishing_false_negatives": {
+          "missed_as_legitimate_count": 0,
+          "missed_as_legitimate_ids": [],
+          "missed_as_legitimate_rate": null,
+          "not_predicted_phishing_count": 0,
+          "not_predicted_phishing_rate": null,
+          "phishing_support": 0,
+          "predicted_instead_breakdown": {}
+        },
+        "scored_count": 20,
+        "total_examples": 20
+      },
+      "Nazario": {
+        "accuracy": 0.95,
+        "accuracy_on_answered": 0.95,
+        "binary_threat_vs_legitimate": {
+          "accuracy": 0.95,
+          "answered_evaluated": 20,
+          "f1": 0.9744,
+          "fn": 1,
+          "fnr": 0.05,
+          "fp": 0,
+          "fpr": null,
+          "precision": 1.0,
+          "recall": 0.95,
+          "rule": "Binary Threat vs LEGITIMATE view: PHISHING, SPAM, and SUSPICIOUS count as Threat (flagged); LEGITIMATE counts as Benign. ABSTAIN and ERROR are tracked separately in coverage and excluded from answered binary precision/recall.",
+          "tn": 0,
+          "tp": 19
+        },
+        "bootstrap_ci_95": {
+          "accuracy": {
+            "ci_high": 1.0,
+            "ci_low": 0.85,
+            "point": 0.95
+          },
+          "binary_accuracy": {
+            "ci_high": 1.0,
+            "ci_low": 0.85,
+            "point": 0.95
+          },
+          "binary_f1": {
+            "ci_high": 1.0,
+            "ci_low": 0.9189,
+            "point": 0.9744
+          },
+          "brier_score": {
+            "ci_high": 0.1163,
+            "ci_low": 0.0053,
+            "point": 0.0438
+          },
+          "ece": {
+            "ci_high": 0.2,
+            "ci_low": 0.0625,
+            "point": 0.116
+          },
+          "legitimate_fp_rate": null,
+          "macro_f1": {
+            "ci_high": 1.0,
+            "ci_low": 0.9189,
+            "point": 0.9744
+          },
+          "phishing_fn_rate_missed_as_legitimate": {
+            "ci_high": 0.15,
+            "ci_low": 0.0,
+            "point": 0.05
+          }
+        },
+        "calibration": {
+          "available": true,
+          "binary_threat_brier_score": 0.0438,
+          "binary_threat_ece": 0.116,
+          "calibration_label": "UNCALIBRATED",
+          "ece_bins": 10,
+          "evaluated_count": 20,
+          "note": "Reported separately from classification accuracy. Scores are uncalibrated unless independently validated.",
+          "predicted_class_brier_score": 0.0438,
+          "predicted_class_ece": 0.041
+        },
+        "confusion_matrix": {
+          "columns": [
+            "PHISHING",
+            "SPAM",
+            "SUSPICIOUS",
+            "LEGITIMATE",
+            "ABSTAIN",
+            "ERROR"
+          ],
+          "rows": {
+            "PHISHING": {
+              "ABSTAIN": 0,
+              "ERROR": 0,
+              "LEGITIMATE": 1,
+              "PHISHING": 19,
+              "SPAM": 0,
+              "SUSPICIOUS": 0
+            }
+          }
+        },
+        "coverage": {
+          "abstained": 0,
+          "abstained_ids": [],
+          "answered": 20,
+          "coverage_rate": 1.0,
+          "error_ids": [],
+          "errors": 0
+        },
+        "latency": {
+          "device": "cloud:gemini-3.5-flash-lite",
+          "median_ms": 2635.707,
+          "p95_ms": 5685.287
+        },
+        "legitimate_false_positives": {
+          "false_positive_count": 0,
+          "false_positive_ids": [],
+          "false_positive_rate": null,
+          "flagged_as_breakdown": {},
+          "legitimate_support": 0
+        },
+        "macro_f1": 0.9744,
+        "per_class": {
+          "PHISHING": {
+            "f1": 0.9744,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.95,
+            "support": 20,
+            "tp": 19
+          }
+        },
+        "phishing_false_negatives": {
+          "missed_as_legitimate_count": 1,
+          "missed_as_legitimate_ids": [
+            "nazario_phishing_2005-000399-dc52462e"
+          ],
+          "missed_as_legitimate_rate": 0.05,
+          "not_predicted_phishing_count": 1,
+          "not_predicted_phishing_rate": 0.05,
+          "phishing_support": 20,
+          "predicted_instead_breakdown": {
+            "LEGITIMATE": 1
+          }
+        },
+        "scored_count": 20,
+        "total_examples": 20
+      },
+      "SpamAssassin": {
+        "accuracy": 0.9,
+        "accuracy_on_answered": 0.9,
+        "binary_threat_vs_legitimate": {
+          "accuracy": 0.9,
+          "answered_evaluated": 20,
+          "f1": 0.8333,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 2,
+          "fpr": 0.1333,
+          "precision": 0.7143,
+          "recall": 1.0,
+          "rule": "Binary Threat vs LEGITIMATE view: PHISHING, SPAM, and SUSPICIOUS count as Threat (flagged); LEGITIMATE counts as Benign. ABSTAIN and ERROR are tracked separately in coverage and excluded from answered binary precision/recall.",
+          "tn": 13,
+          "tp": 5
+        },
+        "bootstrap_ci_95": {
+          "accuracy": {
+            "ci_high": 1.0,
+            "ci_low": 0.75,
+            "point": 0.9
+          },
+          "binary_accuracy": {
+            "ci_high": 1.0,
+            "ci_low": 0.75,
+            "point": 0.9
+          },
+          "binary_f1": {
+            "ci_high": 1.0,
+            "ci_low": 0.5,
+            "point": 0.8333
+          },
+          "brier_score": {
+            "ci_high": 0.1874,
+            "ci_low": 0.0083,
+            "point": 0.0806
+          },
+          "ece": {
+            "ci_high": 0.2501,
+            "ci_low": 0.0525,
+            "point": 0.1175
+          },
+          "legitimate_fp_rate": {
+            "ci_high": 0.3333,
+            "ci_low": 0.0,
+            "point": 0.1333
+          },
+          "macro_f1": {
+            "ci_high": 1.0,
+            "ci_low": 0.6865,
+            "point": 0.881
+          },
+          "phishing_fn_rate_missed_as_legitimate": null
+        },
+        "calibration": {
+          "available": true,
+          "binary_threat_brier_score": 0.0806,
+          "binary_threat_ece": 0.1175,
+          "calibration_label": "UNCALIBRATED",
+          "ece_bins": 10,
+          "evaluated_count": 20,
+          "note": "Reported separately from classification accuracy. Scores are uncalibrated unless independently validated.",
+          "predicted_class_brier_score": 0.0806,
+          "predicted_class_ece": 0.0875
+        },
+        "confusion_matrix": {
+          "columns": [
+            "PHISHING",
+            "SPAM",
+            "SUSPICIOUS",
+            "LEGITIMATE",
+            "ABSTAIN",
+            "ERROR"
+          ],
+          "rows": {
+            "LEGITIMATE": {
+              "ABSTAIN": 0,
+              "ERROR": 0,
+              "LEGITIMATE": 13,
+              "PHISHING": 0,
+              "SPAM": 2,
+              "SUSPICIOUS": 0
+            },
+            "SPAM": {
+              "ABSTAIN": 0,
+              "ERROR": 0,
+              "LEGITIMATE": 0,
+              "PHISHING": 0,
+              "SPAM": 5,
+              "SUSPICIOUS": 0
+            }
+          }
+        },
+        "coverage": {
+          "abstained": 0,
+          "abstained_ids": [],
+          "answered": 20,
+          "coverage_rate": 1.0,
+          "error_ids": [],
+          "errors": 0
+        },
+        "latency": {
+          "device": "cloud:gemini-3.5-flash-lite",
+          "median_ms": 3000.637,
+          "p95_ms": 5992.164
+        },
+        "legitimate_false_positives": {
+          "false_positive_count": 2,
+          "false_positive_ids": [
+            "spamassassin_2002-000845-a8e929c8",
+            "spamassassin_2002-004000-de55a17c"
+          ],
+          "false_positive_rate": 0.1333,
+          "flagged_as_breakdown": {
+            "SPAM": 2
+          },
+          "legitimate_support": 15
+        },
+        "macro_f1": 0.881,
+        "per_class": {
+          "LEGITIMATE": {
+            "f1": 0.9286,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.8667,
+            "support": 15,
+            "tp": 13
+          },
+          "SPAM": {
+            "f1": 0.8333,
+            "fn": 0,
+            "fp": 2,
+            "precision": 0.7143,
+            "recall": 1.0,
+            "support": 5,
+            "tp": 5
+          }
+        },
+        "phishing_false_negatives": {
+          "missed_as_legitimate_count": 0,
+          "missed_as_legitimate_ids": [],
+          "missed_as_legitimate_rate": null,
+          "not_predicted_phishing_count": 0,
+          "not_predicted_phishing_rate": null,
+          "phishing_support": 0,
+          "predicted_instead_breakdown": {}
+        },
+        "scored_count": 20,
+        "total_examples": 20
+      }
+    },
+    "status": "EVALUATED"
+  },
+  "body_char_cap": 6000,
+  "created_at_utc": "2026-11-18T04:00:03.734436+00:00",
+  "limitations": {
+    "limited": true,
+    "reasons": [
+      "Small test set: 100 evaluated examples is below configured threshold (200).",
+      "Small per-class sample size (< 30): PHISHING=20, SPAM=28.",
+      "Old corpus: dataset 'spamassassin_2002' is from 2002 (age 24 years > 5-year threshold).",
+      "Old corpus: dataset 'enron_spam_2006' is from 2006 (age 20 years > 5-year threshold).",
+      "Old corpus: dataset 'ling_spam_2000' is from 2000 (age 26 years > 5-year threshold).",
+      "Old corpus: dataset 'ceas_2008' is from 2008 (age 18 years > 5-year threshold).",
+      "Old corpus: dataset 'nazario_phishing_2005' is from 2005 (age 21 years > 5-year threshold).",
+      "Stratified subset evaluation (100/918 locked test emails) to respect cloud API rate limits."
+    ],
+    "thresholds_applied": {
+      "flag_same_source_as_training": true,
+      "flag_synthetic": true,
+      "max_age_years": 5,
+      "min_per_class_examples": 30,
+      "min_test_examples": 200
+    }
+  },
+  "offline_verified": false,
+  "redaction_applied": true,
+  "run_id": "EVAL-GEMINI-20261118T040003Z-BDB92E",
+  "run_type": "gemini_cloud_evaluation",
+  "schema_version": "1.0.0",
+  "split": {
+    "class_counts": {
+      "LEGITIMATE": 52,
+      "PHISHING": 20,
+      "SPAM": 28
+    },
+    "evaluated_count": 100,
+    "full_locked_test_count": 918,
+    "scope_note": "stratified subset (100/918, seed=42, 20 per source) of locked test split",
+    "seed": 42,
+    "split_file": "locked_test_split.json",
+    "split_hash": "5dd79708ddfe4c9099379a5dca9e079ac2b4a6d040f6f01475bf4801702163a0"
+  },
+  "third_party_api_used": true
+}

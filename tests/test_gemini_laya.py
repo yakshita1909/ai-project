@@ -36,7 +36,7 @@ async def test_gemini_unavailable_report():
 
 
 def test_laya_availability_and_unvalidated_calibration():
-    agent = LayaAgent(auto_load=True)
+    agent = LayaAgent(auto_load=True, active_models_config="")
     avail, reason = agent.check_availability()
     if is_laya_model_cached():
         assert avail == AvailabilityStatus.AVAILABLE
@@ -48,7 +48,7 @@ def test_laya_availability_and_unvalidated_calibration():
 
 @pytest.mark.asyncio
 async def test_laya_real_inference_round1():
-    agent = LayaAgent(auto_load=True)
+    agent = LayaAgent(auto_load=True, active_models_config="")
     avail, _ = agent.check_availability()
     if avail == AvailabilityStatus.AVAILABLE:
         report = await agent.analyze_round1(

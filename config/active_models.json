@@ -1,0 +1,12 @@
+{
+  "ml": {
+    "mode": "trained",
+    "run_id": "ML-20261117T202137Z-04DE6C",
+    "use_calibrated": true
+  },
+  "laya": {
+    "mode": "trained",
+    "run_id": "LAYA-20261117T212250Z-011B44",
+    "use_calibrated": true
+  }
+}

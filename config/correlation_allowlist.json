@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "description": "Allowlist of common high-volume shared indicators (large free-mail domains, major CDNs/cloud ranges, common ESPs) that never count as strong correlation on their own.",
+  "freemail_domains": [
+    "gmail.com",
+    "yahoo.com",
+    "hotmail.com",
+    "outlook.com",
+    "aol.com",
+    "icloud.com",
+    "proton.me",
+    "protonmail.com",
+    "mail.com",
+    "zoho.com",
+    "gmx.com",
+    "yandex.com"
+  ],
+  "common_esps": [
+    "sendgrid.net",
+    "mailgun.org",
+    "mailgun.net",
+    "constantcontact.com",
+    "mailchimp.com",
+    "hubspot.com",
+    "amazonses.com",
+    "postmarkapp.com",
+    "mandrillapp.com",
+    "sparkpostmail.com"
+  ],
+  "cloud_cdn_keywords": [
+    "cloudflare",
+    "amazon",
+    "google",
+    "microsoft",
+    "fastly",
+    "akamai",
+    "digitalocean"
+  ]
+}

@@ -63,7 +63,7 @@ def test_gemini_unavailable_when_api_key_missing():
 
 def test_laya_unavailable_when_weights_missing(monkeypatch):
     monkeypatch.setattr("agents.laya_agent.is_laya_model_cached", lambda: False)
-    agent = LayaAgent(auto_load=False)
+    agent = LayaAgent(auto_load=False, active_models_config="")
     avail, reason = agent.check_availability()
     assert avail == AvailabilityStatus.UNAVAILABLE
     assert "Model weights not downloaded" in (reason or "")

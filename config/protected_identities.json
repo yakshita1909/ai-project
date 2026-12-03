@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "description": "Configurable protected executive, VIP, and vendor identities for offline BEC impersonation and lookalike domain detection.",
+  "identities": [
+    {
+      "name": "Jane Smith",
+      "titles": [
+        "Chief Executive Officer",
+        "CEO",
+        "President"
+      ],
+      "legitimate_domains": [
+        "acme-corp.com",
+        "acme.com"
+      ]
+    },
+    {
+      "name": "Robert Vance",
+      "titles": [
+        "Chief Financial Officer",
+        "CFO",
+        "Treasurer",
+        "VP of Finance"
+      ],
+      "legitimate_domains": [
+        "acme-corp.com",
+        "acme.com"
+      ]
+    },
+    {
+      "name": "Alice Johnson",
+      "titles": [
+        "Chief Information Security Officer",
+        "CISO",
+        "VP of HR",
+        "Head of People"
+      ],
+      "legitimate_domains": [
+        "acme-corp.com",
+        "acme.com"
+      ]
+    },
+    {
+      "name": "Apex Global Logistics",
+      "titles": [
+        "Key Vendor",
+        "Authorized Supplier",
+        "Accounts Receivable"
+      ],
+      "legitimate_domains": [
+        "apex-logistics.com"
+      ]
+    }
+  ],
+  "protected_domains": [
+    "acme-corp.com",
+    "acme.com",
+    "apex-logistics.com"
+  ],
+  "freemail_domains": [
+    "gmail.com",
+    "yahoo.com",
+    "hotmail.com",
+    "outlook.com",
+    "aol.com",
+    "icloud.com",
+    "mail.com",
+    "zoho.com",
+    "proton.me",
+    "protonmail.com",
+    "gmx.com",
+    "yandex.com"
+  ]
+}
