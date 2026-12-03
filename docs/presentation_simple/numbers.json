@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "architecture": {
+    "consensus_rules": {
+      "value": 10,
+      "source": "consensus/decision_table.py"
+    },
+    "laya_version": {
+      "value": "0.4.34",
+      "source": "importlib.metadata"
+    },
+    "laya_questions": {
+      "value": 4,
+      "source": "config/laya_questions.v1.json"
+    },
+    "laya_chunk_tokens": {
+      "value": 380,
+      "source": "agents/laya_agent.py"
+    },
+    "laya_overlap_tokens": {
+      "value": 80,
+      "source": "agents/laya_agent.py"
+    },
+    "laya_max_tokens": {
+      "value": 512,
+      "source": "agents/laya_agent.py"
+    },
+    "ml_train_count": {
+      "value": 53590,
+      "source": "models/ml/.../manifest.json"
+    },
+    "laya_train_count": {
+      "value": 4500,
+      "source": "models/laya/.../manifest.json"
+    },
+    "locked_test_count": {
+      "value": 918,
+      "source": "eval/splits/locked_test_split.json"
+    },
+    "corpora_years": {
+      "value": "2000-2008",
+      "source": "eval/datasets.yaml"
+    },
+    "e2e_offline_median_ms": {
+      "value": 189.1,
+      "source": "docs/report/assets/benchmark_results.json"
+    }
+  },
+  "tests": {
+    "backend_pytest": {
+      "passed": 148,
+      "failed": 0,
+      "test_files": 24,
+      "exit_code": 0,
+      "source": "python -m pytest tests -p no:cacheprovider -q (offline)"
+    },
+    "frontend_vitest": {
+      "passed": 41,
+      "failed": 0,
+      "test_files": 12,
+      "exit_code": 0,
+      "source": "npm.cmd --prefix frontend test -- --run (offline)"
+    },
+    "total_passed": 189,
+    "total_failed": 0
+  },
+  "safety_checks": {
+    "passed": 7,
+    "total": 7,
+    "source": "docs/report/assets/safety_checks.json"
+  },
+  "evaluation": {
+    "ml_trained": {
+      "source": "eval/runs/EVAL-TRAINED-20261118T002834Z-E84BA7.json",
+      "calibration_status": "VALIDATED (2000-2008)",
+      "total_tested": 918,
+      "scam_caught": 176,
+      "scam_total": 184,
+      "recall": 0.9565,
+      "false_alarms": 11,
+      "safe_total": 479,
+      "false_alarm_rate": 0.023,
+      "accuracy": 0.9608
+    },
+    "laya_trained": {
+      "source": "eval/runs/EVAL-TRAINED-20261118T002834Z-E84BA7.json",
+      "calibration_status": "VALIDATED (2000-2008)",
+      "total_tested": 918,
+      "scam_caught": 159,
+      "scam_total": 184,
+      "recall": 0.8641,
+      "false_alarms": 87,
+      "safe_total": 479,
+      "false_alarm_rate": 0.1816,
+      "accuracy": 0.7919
+    },
+    "gemini_n100": {
+      "source": "eval/runs/EVAL-GEMINI-20261118T040003Z-BDB92E.json",
+      "calibration_status": "UNVALIDATED",
+      "total_tested": 100,
+      "scam_caught": 19,
+      "scam_total": 20,
+      "recall": 0.95,
+      "false_alarms": 3,
+      "safe_total": 52,
+      "false_alarm_rate": 0.0577,
+      "accuracy": 0.94
+    },
+    "ml_before_macro_f1": {
+      "value": 0.5433,
+      "source": "eval/runs/EVAL-20261117T162620Z-CD0A9F.json"
+    },
+    "laya_before_macro_f1": {
+      "value": 0.5783,
+      "source": "eval/runs/EVAL-20261117T162620Z-CD0A9F.json"
+    },
+    "loso_unseen_nazario": {
+      "ml_caught": 0,
+      "ml_total": 184,
+      "laya_caught": 55,
+      "laya_total": 184,
+      "source": "eval/runs/EVAL-TRAINED-20261118T002834Z-E84BA7.json"
+    }
+  },
+  "screenshots": {
+    "simple_01_upload.png": {
+      "path": "docs/presentation_simple/assets/simple_01_upload.png",
+      "width": 1024,
+      "height": 640,
+      "synthetic_domain": "example.com / RFC 5737 198.51.100.77"
+    },
+    "simple_02_result.png": {
+      "path": "docs/presentation_simple/assets/simple_02_result.png",
+      "width": 1024,
+      "height": 640,
+      "synthetic_domain": "example.com / RFC 5737 198.51.100.77"
+    },
+    "simple_03_agents_notes.png": {
+      "path": "docs/presentation_simple/assets/simple_03_agents_notes.png",
+      "width": 1024,
+      "height": 640,
+      "synthetic_domain": "example.com / RFC 5737 198.51.100.77"
+    },
+    "simple_04_evidence_export.png": {
+      "path": "docs/presentation_simple/assets/simple_04_evidence_export.png",
+      "width": 1024,
+      "height": 640,
+      "synthetic_domain": "example.com / RFC 5737 198.51.100.77"
+    }
+  }
+}
