@@ -143,11 +143,11 @@ HOST=127.0.0.1
 PORT=8000
 
 # Agent 2: Gemini API (OFF by default for privacy)
-ENABLE_GEMINI=false
+ENABLE_GEMINI=TRUE
 GEMINI_API_KEY=
 
 # Agent 3: Laya System 1
-LAYA_DEVICE=cpu
+LAYA_DEVICE=CUDA
 LAYA_SEMAPHORE_LIMIT=2
 ```
 
